@@ -20,7 +20,9 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 
 ## Task 1: Register the local MCP server
 
-1. In the desktop client, open **Settings → MCP servers → Add server**. Add a local **STDIO** server using the following values. Menu labels may vary by release; see the [official MCP setup guide](https://learn.chatgpt.com/docs/extend/mcp).
+1. In the desktop client, open **Settings → Plugins → MCPs → Add → Add MCP server**. Add a local **STDIO** server using the following values. Menu labels may vary by release; see the [official MCP setup guide](https://learn.chatgpt.com/docs/extend/mcp).
+
+    ![Connect SQLcl MCP](images/mcp-plugin.png)
 
     | Field | Value |
     | --- | --- |
@@ -30,6 +32,8 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     | Command on Windows | `C:\Tools\sqlcl\bin\sql.exe` |
     | Arguments | `-mcp` |
 
+    ![1795624495326](images/configure-sqlcl-mcp.png)
+
     Use your actual absolute SQLcl executable path. Enter the command and argument separately; do not include shell quotes in the command field. Save the entry. SQLcl runs locally, so no server URL or API key is needed for this connection. Keep the same OS user and saved-connection store used in Lab 2.
 
 2. Open your user Codex configuration in a text editor: `~/.codex/config.toml` on Mac or `%USERPROFILE%\.codex\config.toml` on Windows. Locate the `[mcp_servers.lab_db]` entry created by the desktop settings. If your release offers an **Open config.toml** control, you can use it. Back up existing configuration and merge only this entry; do not overwrite unrelated settings. Add the following options to its existing table:
@@ -37,6 +41,7 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     ```toml
     <copy>
     enabled_tools = ["connections_list", "connect", "disconnect", "sql_run", "schema_information"]
+    required = true
     startup_timeout_sec = 60
     tool_timeout_sec = 60
     </copy>
@@ -49,17 +54,20 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     command = "/Users/YOUR_USER/tools/sqlcl/bin/sql"
     args = ["-mcp"]
     enabled_tools = ["connections_list", "connect", "disconnect", "sql_run", "schema_information"]
+    required = true
     startup_timeout_sec = 60
     tool_timeout_sec = 60
     ```
 
     For Windows, a TOML literal string avoids backslash escaping: `command = 'C:\Tools\sqlcl\bin\sql.exe'`. Confirm the actual advertised tool names for your SQLcl release. Excluding `sqlcl_run` reduces exposed capabilities, but `sql_run` can still execute writes or PL/SQL if the database permits them. The allowlist is not a read-only security control.
 
-3. Save the configuration, return to **Settings → MCP servers**, and select **Restart** to apply the changes. Reopen the local `vibe-agent-lab` project chat. Enter `/mcp` in the desktop chat composer and confirm that `lab_db` is connected and the intended tools are listed. A configured entry alone is not proof of a successful server handshake.
+    Keep `required = true` inside the `[mcp_servers.lab_db]` table. It makes Codex wait for SQLcl to be ready at startup. SQLcl can take several seconds to initialize; an optional server may appear enabled while its tools are unavailable in the chat. `startup_timeout_sec = 60` sets the allowed startup duration but does not by itself require readiness. See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+3. Save the configuration, then fully quit and reopen the Codex/ChatGPT desktop app you are using for the workshop. Closing only the chat or window may leave the app running. Create a new chat in the existing local `vibe-agent-lab` project after restarting. Enter `/mcp` in the desktop chat composer and confirm that `lab_db` is connected and its tools are available. A configured or enabled entry alone is not proof of a successful server handshake. If the chat reports that `lab_db` is unavailable, verify `required = true` is in the correct server table and check the startup error before proceeding.
 
     ![MCP registration, server handshake and database identity checkpoint](images/mcp-checkpoint.svg)
 
-    > *Screenshot placeholder — Open the Codex MCP server list and show lab_db connected with its available tools.*
+    > ![Lab_DB MCP](images/mcp-lab-db.png)
 
 ## Task 2: Verify the database identity
 
@@ -74,9 +82,10 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     </copy>
     ```
 
+    ![MCP Connection](images/mcp-connection.png)
+
 2. Compare the identity with Lab 2. If it differs, disconnect and correct the saved connection. SQLcl's connection listing can expose the names of other saved connections. For this workshop, use a dedicated OS profile or SQLcl connection store containing only the approved lab connection, following your SQLcl release's supported configuration. The MCP alias is not a saved-connection allowlist.
 
-    > *Screenshot placeholder — Show the approved account/service identity returned by the MCP check, with identifying values redacted.*
 
 ## Task 3: Confirm the project checkpoint
 
@@ -93,4 +102,4 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 ## Acknowledgements
 
 * Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+* Last updated: November 25, 2026.

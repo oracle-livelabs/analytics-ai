@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc"><title id="title">Give the lab only the data it needs</title><desc id="desc">Original instructional illustration. 01 · APPROVE — Data owner — Objects + allowed outputs Then 02 · PROVISION — DBA-managed access — CREATE SESSION + SELECT Then 03 · STORE — Local protected wallet — Outside the code project Then 04 · VERIFY — Saved SQLcl connection — Fresh-process reconnect.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc"><title id="title">Give the lab only the data it needs</title><desc id="desc">Original instructional illustration. 01 · APPROVE — Data owner — Objects + allowed outputs Then 02 · PROVISION — Create restricted user — CREATE SESSION + SELECT Then 03 · CONNECT — TLS or mTLS setup — Wallet only for mTLS Then 04 · VERIFY — Saved SQLcl connection — Fresh-process reconnect.</desc>
 <rect width="1200" height="610" rx="20" fill="#f6f4ef"/><rect width="1200" height="12" fill="#c74634"/>
 <g font-family="Arial, Helvetica, sans-serif"><text x="48" y="65" font-size="16" font-weight="bold" fill="#9b3b2d">ORACLE LIVELABS · VIBE CODE YOUR AI AGENT</text>
 <text x="48" y="122" font-size="32" font-weight="bold" fill="#252b2d">Give the lab only the data it needs</text>
@@ -12,14 +12,14 @@
 <rect x="330" y="225" width="258" height="224" rx="14" fill="white" stroke="#d9ddd8"/>
 <rect x="330" y="225" width="258" height="7" rx="3" fill="#317568"/>
 <text x="348" y="274" font-size="16" font-weight="bold" fill="#317568">02 · PROVISION</text>
-<text x="348" y="326" font-size="18" font-weight="bold" fill="#252b2d">DBA-managed access</text>
+<text x="348" y="326" font-size="18" font-weight="bold" fill="#252b2d">Create restricted user</text>
 <text x="348" y="365" font-size="15" fill="#606966">CREATE SESSION + SELECT</text>
 <path d="M592 334h15m-6-6 6 6-6 6" fill="none" stroke="#317568" stroke-width="2"/>
 <rect x="612" y="225" width="258" height="224" rx="14" fill="white" stroke="#d9ddd8"/>
 <rect x="612" y="225" width="258" height="7" rx="3" fill="#317568"/>
-<text x="630" y="274" font-size="16" font-weight="bold" fill="#317568">03 · STORE</text>
-<text x="630" y="326" font-size="18" font-weight="bold" fill="#252b2d">Local protected wallet</text>
-<text x="630" y="365" font-size="15" fill="#606966">Outside the code project</text>
+<text x="630" y="274" font-size="16" font-weight="bold" fill="#317568">03 · CONNECT</text>
+<text x="630" y="326" font-size="18" font-weight="bold" fill="#252b2d">TLS or mTLS setup</text>
+<text x="630" y="365" font-size="15" fill="#606966">Wallet only for mTLS</text>
 <path d="M874 334h15m-6-6 6 6-6 6" fill="none" stroke="#317568" stroke-width="2"/>
 <rect x="894" y="225" width="258" height="224" rx="14" fill="white" stroke="#d9ddd8"/>
 <rect x="894" y="225" width="258" height="7" rx="3" fill="#317568"/>

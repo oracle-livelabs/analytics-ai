@@ -2,57 +2,84 @@
 
 ## Introduction
 
-Create a dedicated least-privilege connection and verify it before adding AI tooling. The DBA completes access provisioning; the learner completes local wallet and connection setup.
+Create a dedicated least-privilege connection and verify it before adding AI tooling. You create the restricted lab user when you have authorized administrative access, then configure the default wallet-free TLS connection. Optional Task 4 provides the wallet-based mTLS alternative for databases that require it.
 
-Estimated Time: 25 minutes, excluding DBA and network changes.
+Estimated Time: 25 minutes, excluding access approvals and network changes.
 
 ### Objectives
 
 * Scope the workshop to approved tables or views.
-* Verify the client-to-database route and wallet.
+* Create a restricted lab user and verify the client-to-database route.
+* Configure wallet-free TLS, the default workshop path.
+* Use the optional mTLS alternative only when required by your database or organization.
 * Save a SQLcl connection for noninteractive MCP use.
 
 ### Prerequisites
 
-An existing database, DBA assistance, and your organization's approval for metadata and result sharing.
+An existing database, approval for metadata and result sharing, and access to its connection details. To create the lab user yourself, you also need an authorized ADMIN session or delegated user-management privileges and authority to grant the required access. OCI tenancy permissions alone do not grant these database privileges. If you lack them, have your database administrator complete only the provisioning steps below.
 
-## Task 1: Agree the access scope with the DBA
+## Task 1: Create the restricted lab user
 
-1. Ask the DBA for a dedicated `LAB_READER` account, `CREATE SESSION`, and direct `SELECT` grants on only approved reporting views or tables. Do not grant broad roles, `SELECT ANY TABLE`, DDL or DML. Prefer masked aggregate views without personal data. Use a second similarly restricted account for the app when available.
+1. Select the tables or reporting views needed for your application and confirm which metadata and aggregate outputs may be shared. Prefer masked reporting views without personal data. The database user will be `LAB_READER`; `lab_reader` will be the local SQLcl saved-connection name.
 
-    The following is a pattern for the DBA to adapt, not a learner copy/paste script. Replace the identifiers with real approved names and provision the password through the organization's normal secure process:
+2. Open a SQL worksheet in Database Actions using your authorized ADMIN account, or use an existing authorized administrative connection in SQLcl or SQL Developer. If you are setting up SQLcl for the first time, obtain the connection details in Task 2 first; connect as ADMIN only for provisioning, without saving that administrative connection for MCP.
+
+    ![SQL Web Developer](images/sql-developer.png)
+
+    Create the user directly with SQL. Replace the password placeholder locally with a unique password that meets your database's password policy; retain the double quotes. Do not run the placeholder unchanged. Execute this yourself in the administrative SQL session, outside Codex:
+
+    ```sql
+    create user LAB_READER identified by "REPLACE_WITH_YOUR_OWN_PASSWORD";
+    ```
+
+    ![Create User](images/create-user.png)
+
+    Keep the real password out of saved scripts, source control, chat and screenshots, and follow your organization's SQL-client history and logging policy. If `LAB_READER` already exists, verify its intended use and privileges rather than dropping it or resetting its password. See [Oracle's SQL user-creation instructions](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/manage-users-create.html). If you lack the required privileges, have an authorized administrator perform this step.
+
+3. Grant `CREATE SESSION` and direct `SELECT` access only to the approved objects. Run the following pattern in the authorized SQL session, substituting the actual owner and object. The object owner or another account authorized to grant that object's access may need to issue the object grant:
 
     ```sql
     grant create session to LAB_READER;
     grant select on APPROVED_OWNER.APPROVED_REPORTING_VIEW to LAB_READER;
     ```
 
-2. Agree which schema names, comments and fields Codex may inspect. Object grants and read-only transactions enforce parts of the boundary; prompt instructions alone do not enforce permissions. Have the DBA check inherited roles and PUBLIC privileges too. A SELECT can invoke functions, so review the report SQL even for a restricted account.
+    Do not grant broad roles such as `DBA` or `DWROLE`, `SELECT ANY TABLE`, object-creation privileges or write access. This reporting account needs no object-creation quota. Review inherited roles and PUBLIC privileges as well. A SELECT can invoke functions, so review the report SQL even for a restricted account. Use a second similarly restricted account for the app when available.
 
-    ![DBA approval to restricted reporting view and local wallet flow](images/access-scope.svg)
+4. Close the administrative session when provisioning is complete. Use only the restricted account for the remaining labs. Do not save ADMIN credentials in the SQLcl connection store used by MCP or provide them to Codex or the generated app.
 
-## Task 2: Obtain the connection details and wallet
+    ![Approved scope, restricted user, TLS or mTLS connection and saved SQLcl verification](images/access-scope.svg)
 
-1. In the OCI Console, open your Autonomous AI Database and its **Database connection** page. If you are not authorized to download the wallet, ask your tenancy administrator to grant the required permissions for this database. Once access is granted, download an instance wallet and retain its download password in your password manager.
+    ![Grant Select](images/grant-select.png)
 
-2. Store the ZIP and extracted contents outside your project, for example `~/adb-wallets/agent-lab` or `C:\Users\YOUR_USER\adb-wallets\agent-lab`. Restrict the folder to your OS user. Do not upload the wallet to Codex or commit it. Python Thin mode needs `tnsnames.ora` and `ewallet.pem` from the extracted wallet.
+## Task 2: Get the wallet-free TLS connection details
 
-3. Record the database username, an alias from `tnsnames.ora` such as `YOUR_DATABASE_low`, the wallet paths, and the approved owner/view names in private local notes. The wallet download password and the database account password are different credentials.
+Wallet-free TLS is the default path for this workshop. Complete this task and Task 3. If your database or organization requires mTLS, use optional Task 4 instead of this task and Task 3, Step 1, then return to Task 3, Step 2 for the shared verification checks.
 
-4. Confirm the route with the DBA. If a public endpoint uses an access control list, allow only the approved client egress address. For private endpoints, use the existing approved private route. Do not disable network controls to make the lab connect.
+1. In the OCI Console, open your Autonomous AI Database and its **Database connection** page. Select **TLS** in the connection-string selector. This route requires TLS to be permitted by the database's approved configuration. If TLS is unavailable, use optional Task 4 or have the database administrator review an approved configuration change using [Oracle's TLS settings guide](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/support-tls-mtls-authentication.html).
 
-    > *Screenshot placeholder — Open the OCI Database connection page and select Download wallet after permissions are granted. Hide passwords and database identifiers.*
+![Database Connection](images/database-connection.png)
+
+2. Copy the full TLS descriptor for an approved service, such as the low service. Keep its TCPS protocol, host, port, service name and certificate-verification settings unchanged. TLS still encrypts the connection and requires authentication; no wallet download or wallet password is needed. See [Oracle's connection guidance](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-introduction.html).
+
+![TNS Low](images/connection-low.png)
+
+3. Verify the network route. For wallet-free TLS on a public endpoint, the ACL must allow your approved client egress address; use the approved private route for a private endpoint. Obtain any necessary network changes through the authorized administrator. Keep network restrictions and certificate validation enabled.
+
+![Disable mTLS](images/disable-mtls.png)
+
+Disable the mTLS by enabling the access control list and adding your local client ip to the access list. 
+
+4. Record your database username, connection method (`TLS without a wallet`), service, full descriptor and approved owner/object names in private local notes. Use this method for the independent Python connection in Lab 6 as well.
 
 ## Task 3: Save and test a SQLcl connection
 
-1. Start SQLcl with `/nolog` as in Lab 1. Enter the following at the `SQL>` prompt, replacing paths, account and alias. Use the wallet ZIP for `cloudconfig`; Python will use the extracted directory later.
+1. Start SQLcl with `/nolog` as in Lab 1. At the `SQL>` prompt, save the wallet-free TLS connection as `lab_reader`. Replace `PASTE_FULL_TLS_CONNECTION_STRING_HERE` with the complete descriptor copied in Task 2, on a single line. Do not use a wallet-only TNS alias or run `set cloudconfig` for this route.
 
     ```sql
-    set cloudconfig /Users/YOUR_USER/adb-wallets/agent-lab/Wallet_YOUR_DATABASE.zip
-    connect -save lab_reader -savepwd LAB_READER@YOUR_DATABASE_low
+    connect -save lab_reader -savepwd LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE
     ```
 
-    On Windows use the actual Windows ZIP path, for example `C:\Users\YOUR_USER\adb-wallets\agent-lab\Wallet_YOUR_DATABASE.zip`. Quote paths containing spaces according to your installed SQLcl help. Enter the database password at SQLcl's password prompt, never in a shell command or chat. Check `help connect` if the installed release differs.
+    Enter the database password at SQLcl's hidden password prompt, never in a shell command or chat. Check `help connect` if the installed release differs. If you followed optional Task 4, your saved connection is already configured; continue with Step 2.
 
 2. Verify the account and service:
 
@@ -76,17 +103,40 @@ An existing database, DBA assistance, and your organization's approval for metad
     </copy>
     ```
 
-    Success means the connection works in a fresh process without reentering a database password or manually setting cloud configuration. If your SQLcl release does not retain the wallet association, edit the named connection with SQL Developer for VS Code's connection manager and save its wallet and password there; repeat this fresh-process test. Do not proceed until it passes. Saved passwords are required for SQLcl MCP's unattended connection, so protect the local connection store.
+    Success means the connection works in a fresh process without reentering a database password or manually setting cloud configuration. If reconnect fails, verify that the saved entry includes the complete TLS descriptor or, for mTLS, the wallet association. If needed, use SQL Developer for VS Code's connection manager to save the appropriate connection details and password, then repeat this fresh-process test. Do not proceed until it passes. Saved passwords are required for SQLcl MCP's unattended connection, so protect the local connection store.
 
-    > *Screenshot placeholder — Reconnect in a fresh SQLcl session and show the successful connection check. Hide account and service identifiers.*
+    ![Connection Success](images/connection-success.png)
+
+## Task 4: Optional — Use mTLS with a wallet
+
+Skip this task if you completed the wallet-free TLS path. Use it when the database requires mutual TLS or your organization requires client certificates. This replaces Task 2 and Task 3, Step 1; the remaining verification checks are shared.
+
+1. On the database's **Database connection** page, select the mTLS connection strings and download an instance wallet. Retain its download password in your password manager. If you lack download authorization, obtain the required permissions from your tenancy administrator.
+
+2. Store the ZIP and extracted contents outside the project, for example `~/adb-wallets/agent-lab` or `C:\Users\YOUR_USER\adb-wallets\agent-lab`, accessible only to your OS user. Do not upload them to Codex or commit them. Record an alias from `tnsnames.ora`, such as `YOUR_DATABASE_low`, and the connection method (`mTLS with a wallet`) in private notes. The wallet download password differs from the database password. Python Thin mode uses the extracted `tnsnames.ora` and `ewallet.pem` files. Verify your approved network route as in Task 2, Step 3.
+
+    ![Download Wallet](images/download-wallet.png)
+
+3. Start SQLcl with `/nolog`. Replace the ZIP path and alias below with your values, then save the restricted connection:
+
+    ```sql
+    set cloudconfig /Users/YOUR_USER/adb-wallets/agent-lab/Wallet_YOUR_DATABASE.zip
+    connect -save lab_reader -savepwd LAB_READER@YOUR_DATABASE_low
+    ```
+
+    On Windows use the actual ZIP path, for example `C:\Users\YOUR_USER\adb-wallets\agent-lab\Wallet_YOUR_DATABASE.zip`. Quote file paths containing spaces according to your installed SQLcl help. Enter the database password only at SQLcl's hidden password prompt.
+
+4. Return to **Task 3, Step 2** to verify the account, service and fresh-process saved reconnect. After those checks pass, continue to Lab 3. Retain the wallet settings for the mTLS runtime connection in Lab 6.
 
 ## Learn More
 
+* [Oracle SQLcl TLS connections without a wallet](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-sqlcl-tls.html)
+* [Create database users](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/manage-users-create.html)
 * [Oracle SQLcl wallet connection procedure](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-sqlcl.html)
 * [SQLcl saved connections for MCP](https://docs.oracle.com/en/database/oracle/sql-developer-vscode/26.3/sqdnx/configuring-database-connections.html)
-* [Python Thin mode wallet requirements](https://python-oracledb.readthedocs.io/en/stable/user_guide/connection_handling.html#connecting-to-oracle-cloud-autonomous-databases)
+* [Python Thin mode TLS and mTLS connections](https://python-oracledb.readthedocs.io/en/stable/user_guide/connection_handling.html#connecting-to-oracle-cloud-autonomous-databases)
 
 ## Acknowledgements
 
 * Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+* Last updated: November 25, 2026.

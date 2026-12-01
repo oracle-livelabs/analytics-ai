@@ -47,6 +47,19 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
     ```
 
 
+4. Complete certificate setup for the **Python.org macOS installer**. In Finder, open **Applications → Python 3.x**, using the version you just installed, and double-click **Install Certificates.command**. For Python 3.13, the file is at:
+
+    `/Applications/Python 3.13/Install Certificates.command`
+
+    This installer step downloads or updates **Certifi**, a bundle of trusted public CA certificates, and configures that Python installation to find it. These certificates let Python verify TLS server identities. Follow the [official Python macOS installation instructions](https://docs.python.org/3.13/using/mac.html#installation-steps) and confirm that the command reports successful completion.
+
+    This step applies to the Python.org installer; other Python distributions manage certificate trust differently. If your organization supplies Python or requires a different trust source, use its supported certificate setup instead.
+
+    > *Screenshot placeholder — Open the matching Python folder in Applications, run Install Certificates.command, and show successful completion.*
+
+    Lab 6 checks certificate trust again using the application's actual Python environment before connecting to the database. If verification succeeds using default trust, leave `ADB_TLS_CA_FILE` empty.
+
+
 ## Task 2: Install on Windows
 
 1. Open the [official Windows guide](https://learn.chatgpt.com/docs/windows/windows-app), follow its download link, complete the installer, launch ChatGPT, and sign in. Use a native local Windows workspace for this lab.
@@ -158,9 +171,9 @@ Visual Studio Code provides an editor for reviewing generated Python files, conf
 
 4. Open the **Codex** sidebar. If the icon is not visible, open the Command Palette with **Cmd+Shift+P** on macOS or **Ctrl+Shift+P** on Windows and run **Codex: Open Codex Sidebar**. Complete sign-in with your approved account if prompted. Keep the same local project folder open.
 
-![Codex Extension](images/codex-extension.png)
+    ![Codex Extension](images/codex-extension.png)
 
-![Chat with Codex in VS Code](images/vs-code-codex.png)
+    ![Chat with Codex in VS Code](images/vs-code-codex.png)
 
 5. Return to the project's Codex desktop chat to continue with Lab 2. You can keep VS Code open for file review. If you later choose to run workshop prompts in the extension, verify the project folder, MCP tools and database identity in that client before using database tools; Lab 3 covers those checks. Avoid running simultaneous edits to the same files from both clients.
 
@@ -174,4 +187,4 @@ Visual Studio Code provides an editor for reviewing generated Python files, conf
 ## Acknowledgements
 
 * Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+* Last updated: November 30, 2026.

@@ -53,16 +53,22 @@ In the metadata-export route, obtain live check evidence from the data owner and
     | Command not found | Reopen terminal; check actual executable path and install environment |
     | Wrong project or missing files | Select the local vibe-agent-lab desktop project and verify its recorded folder path |
     | Java class/version error | Match the JDK to the installed SQLcl release and check `java -version` |
-    | SQLcl connection fails | Test outside Codex; verify wallet ZIP, alias, password and approved route |
+    | SQLcl connection fails | Test outside Codex; verify the TLS descriptor or mTLS wallet/alias, password and approved route |
     | ORA-01017 | Verify the restricted account password locally; do not print it |
-    | ORA-12154 / unknown alias | Check exact alias and wallet configuration in the same environment |
+    | ORA-12154 / unknown alias | For TLS, use the full descriptor; for mTLS, check the exact alias and wallet configuration |
     | Timeout / network error | Check database status, ACL egress address or private VPN route with DBA |
     | MCP startup timeout | Check absolute path, `-mcp`, Java and startup logs; no banners on stdio |
+    | MCP enabled but tools unavailable in chat | Set required = true inside [mcp_servers.lab_db], retain startup_timeout_sec = 60, fully quit/reopen the desktop app and start a new project chat; inspect startup errors if readiness fails |
     | MCP cannot find connection | Same OS user/store? Was password saved? Does fresh-process reconnect work? |
     | Desktop has no tools | Check Settings → MCP servers, restart lab_db and verify /mcp in the local project chat; check organization policy if local STDIO servers are unavailable |
     | Empty metadata | Use owner-filtered ALL_* views; account may own no tables; verify direct grants |
+    | Missing or invalid app settings | Edit the project-root .env locally using .env.example; check filename and quoting; share variable names or redacted error codes only |
+    | DPY-6005 with certificate verification failure | Run Lab 6's Python trust check in the same app/.venv; use existing approved CA trust or the local mTLS wallet fallback; preserve verification and report only sanitized causes |
     | Python wallet failure | Use extracted directory and `ewallet.pem`; supply wallet password, not DB password |
     | OCI authentication / authorization error | Check profile, signer type, token expiry, IAM policy and compartment; Codex sign-in is separate |
+    | OCI_PREFLIGHT_SDK_NOT_INSTALLED | Verify oci imports in app/.venv; install the declared dependency using that interpreter's -m pip, then run pip check |
+    | OCI_PREFLIGHT_PROFILE_INVALID | Check generated client configuration before changing credentials; retain required API-key profile fields instead of passing only region; preserve the security-token signer path |
+    | Model request or tool-call format error | Have Codex verify the selected model ID/name against official SDK examples, correct the generated family/API adapter and rerun preflight and native tool-call checks; no manual family/format setting is required |
     | OCI model unavailable / throttled | Check region, endpoint, model/serving-mode availability, service limits and budget; use bounded retries |
     | Report unavailable | Run reviewed SQL locally; inspect grants, column names and result size without publishing details |
     | Wrong total | Check row grain, join multiplication, filters, nulls and units against the contract |
@@ -73,7 +79,7 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
 1. Stop Streamlit with Ctrl+C in the terminal running the app, or stop the app process through the desktop task controls if Codex launched it. Ask Codex in the project chat to disconnect the `lab_reader` session. If `lab_db` was created solely for the lab, open **Settings → MCP servers** and disable or remove that entry. If your release does not expose removal, back up `config.toml` and remove only its `[mcp_servers.lab_db]` table and any nested settings, then restart the MCP service. Keep unrelated MCP entries intact. This configuration can also be used by other local Codex clients.
 
-2. For a disposable lab account, ask the DBA to expire or remove its access under the organization's process. Remove only the lab's saved connection using your SQLcl release's connection manager. Delete wallet copies using the organization's retention rules; never remove the entire shared connection store. Clear any secrets you manually exported or close the terminal.
+2. For a disposable lab account you created, use an authorized administrative session to expire or remove its access under the organization's process. If you lack that authority, ask the database administrator to complete the cleanup. Remove only the lab's saved connection using your SQLcl release's connection manager. If you used mTLS, delete wallet copies using the organization's retention rules; never remove the entire shared connection store. Remove the lab-only populated `.env` when you no longer need the app, following your organization's retention rules. Clear any secrets you manually exported or close the terminal.
 
     Expire or remove the lab-only OCI authentication session using your organization's approved process. Keep unrelated OCI profiles and signing keys intact. Record OCI model usage against the approved workshop budget.
 

@@ -26,8 +26,10 @@ Documentation reviewed November 6, 2026. Reverify before publication.
 | SQLcl launch | [Oracle MCP launch](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/starting-and-managing-sqlcl-mcp-server.html) | Local SQLcl process with `-mcp` |
 | SQLcl tools | [Oracle MCP tools](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/sqlcl-mcp-server-tools.html) | Tool names and capabilities |
 | Saved connections | [Oracle MCP connections](https://docs.oracle.com/en/database/oracle/sql-developer-vscode/26.3/sqdnx/configuring-database-connections.html) | Saved password and connection store |
+| Wallet-free connection | [Oracle SQLcl TLS](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-sqlcl-tls.html) | TLS descriptor without a wallet |
+| User provisioning | [Oracle database users](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/manage-users-create.html) | Participant creates a restricted user with authorized administrative access |
 | Wallet connection | [Oracle SQLcl mTLS](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/connect-sqlcl.html) | SQLcl cloud configuration and wallet ZIP |
-| Python connection | [python-oracledb connection guide](https://python-oracledb.readthedocs.io/en/stable/user_guide/connection_handling.html) | Thin mode, extracted wallet and connection arguments |
+| Python connection | [python-oracledb connection guide](https://python-oracledb.readthedocs.io/en/stable/user_guide/connection_handling.html) | Thin mode TLS and mTLS connection arguments |
 | Runtime model | [OCI Generative AI SDK](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference.html) | Native chat and tool request/response classes |
 | Model capability | [GenericChatRequest](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference/models/oci.generative_ai_inference.models.GenericChatRequest.html) | Tool definitions for compatible model families; check the chosen family |
 | Region and hosting | [OCI model availability](https://docs.oracle.com/en-us/iaas/Content/generative-ai/model-endpoint-regions.htm) | Approved model, serving mode and processing region |
@@ -46,7 +48,7 @@ For a publication-ready screenshot edition, capture the following on a clean sup
 | --- | --- | --- |
 | Lab 1 Mac | Official download, installer, sign-in landing and selected local project | Verify hardware requirements; redact account and home path |
 | Lab 1 Windows | Download, installer completion, local project and terminal version checks | Verify native environment; redact account/path |
-| Lab 2 | OCI Database connection page and successful saved reconnect | Redact database identifiers, wallet location and credentials |
+| Lab 2 | OCI Database connection page and successful saved reconnect | Capture restricted-user creation and TLS/mTLS selection; redact database identifiers, wallet location and credentials |
 | Lab 3 | MCP server entry, active tools and identity result | Use a disposable sanitized connection |
 | Lab 4 | Metadata-only discovery and completed data map | Use approved metadata |
 | Lab 5 | Reviewed plan and two report definitions | Use sanitized business terminology |
@@ -63,11 +65,13 @@ The rehearsal ended by logging out the isolated Codex profile, terminating the t
 
 SQLcl releases advertise different tool names. The tested release used underscore names such as `sql_run`. Its schema-information response did not establish nullability or constraints reliably; confirm those facts with bounded, owner/object-filtered dictionary queries. Keep all private logs, credentials, generated application files and dependency locks outside the workshop.
 
+The wallet-free TLS route and participant-led user provisioning were added after that rehearsal. Validate both before publication, including saved SQLcl reconnect and the independent Python TLS connection.
+
 ## Publication gates
 
 * Run the repository Markdown validator and check manifest targets, local links, prompt fences, copy tags and SVG dimensions. Confirm that no application source, executable tests or dependency manifests are included in the distributed workshop.
 * Preview the tenancy launcher through HTTP with the Oracle CDN available; check image sizing, task navigation and copy buttons.
-* Rehearse desktop installation and sign-in, local project creation, SQLcl startup and saved-wallet reconnect on both operating systems. Record exact versions and installer requirements.
+* Rehearse desktop installation and sign-in, local project creation, SQLcl startup and saved reconnect for TLS and mTLS on both operating systems. Record exact versions and installer requirements.
 * Verify Settings → MCP servers registration, restart, tool discovery and cleanup in the desktop client on both platforms. The earlier CLI rehearsal does not validate this desktop workflow.
 * Run against at least two different approved schemas, including one cross-schema view-only account. Confirm no hardcoded schema object names remain in reusable files.
 * Confirm the direct Python connection and two report SQL reports before enabling API calls.

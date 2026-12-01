@@ -51,9 +51,7 @@ An approved application brief and data map with resolved measure definitions.
 
     This is a planning pattern, not a promise that your schema has dates, categories or financial measures. Choose two different supported aggregates if a time series is unavailable.
 
-    ![Approved plan progresses through reports, interface and bounded agent validation](images/plan-flow.svg)
-
-    > *Screenshot placeholder — Review the three application ideas in Codex and open app-plan.md with the two proposed reports and screen layout.*
+    ![App Plan](images/app-plan.png)
 
 ## Task 2: Approve the application contract
 
@@ -72,7 +70,7 @@ An approved application brief and data map with resolved measure definitions.
     </copy>
     ```
 
-    > *Screenshot placeholder — Review the final application scope and record plan approval before generating code.*
+    ![Plan Approved](images/app-plan-approved.png)
 
 ## Acknowledgements
 

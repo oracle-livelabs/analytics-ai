@@ -4,7 +4,7 @@
 
 Build an application around the data you already have. You will give Codex a narrowly scoped Oracle connection, inspect the actual tables and fields, approve a plan, and iteratively create a local Python app. Your final app will answer business questions by choosing approved database reports and explaining the observed results.
 
-Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation and DBA provisioning.
+Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, account provisioning and any access approvals.
 
 ![Workshop flow from client installation to a tailored Python agent](images/workshop-flow.svg)
 
@@ -20,7 +20,7 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation and 
 
 * A supported Windows or Mac client, permission to install software, and internet access.
 * An organization-approved ChatGPT/Codex account with access enabled. Check current account eligibility; this workshop makes no free-access guarantee.
-* An existing Autonomous AI Database with approved tables or views, a DBA contact, and a working network route from your client. A private endpoint requires an approved VPN or other private route.
+* An existing Autonomous AI Database with approved tables or views and a working network route from your client. To create the lab user yourself, use authorized administrative access; otherwise arrange provisioning with your database administrator. A private endpoint requires an approved VPN or other private route.
 * Permission to send the selected metadata and aggregate results to the chosen AI service. Use sanitized views or a non-production copy if required by your organization.
 * For the final app: an OCI compartment with permission to call OCI Generative AI, an approved OCI model/region with native tool calling, available service budget, and an approved local OCI authentication profile. Lab 6 covers setup. The local report viewer and database check can run without model calls.
 * The desktop client with local Codex project access, Python 3.11 or later, and a supported JDK/SQLcl combination. Lab 1 covers installation; the standalone Codex CLI is not required.
@@ -44,7 +44,7 @@ The development connection is `Codex → local SQLcl MCP → Autonomous AI Datab
 
 For the full live workflow, SQLcl MCP is the workshop recommendation because it provides an existing Oracle connector for both inspection and SQL checks. If you already use SQL Developer for VS Code, its connection manager can prepare the saved connection; Codex still needs its own MCP configuration. Choose the export route when avoiding connection setup is more valuable than immediate live validation.
 
-This workshop connects an existing SQLcl MCP server. It does not require a custom MCP implementation or a hosted server. Start with approved aggregates and read access. Database administrator credentials are used only by the DBA during access setup, never by Codex or the application.
+This workshop connects an existing SQLcl MCP server. It does not require a custom MCP implementation or a hosted server. Start with approved aggregates and read access. You may use authorized database administrator credentials locally to create the restricted lab user. Codex and the application use only the restricted account.
 
 The workshop distributes prompts and inline planning outlines, not a completed application. You generate and review code locally in stages: connection check, two reports, interface, then agent and tests. Completion requires verifying two reports against trusted SQL results. If live MCP access is unavailable, use the metadata-export discovery route in Lab 4 and arrange SQL verification with the data owner.
 
