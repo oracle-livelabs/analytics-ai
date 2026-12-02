@@ -43,10 +43,10 @@ In this step, you will set up access to the two buckets on Oracle Object Store t
 
    ```
     <copy>
-    https://objectstorage.us-ashburn-1.oraclecloud.com/p/MrXrC32uBxa-qVtTMct6TiX9kIAkjivzSh9Q6QHPNlq4zq1CgCivlH-apJAHPzMC/n/c4u04/b/livelabsfiles/o/data_lakehouse/movieload/
+    https://objectstorage.us-ashburn-1.oraclecloud.com/p/MrXrC32uBxa-qVtTMct6TiX9kIAkjivzSh9Q6QHPNlq4zq1CgCivlH-apJAHPzMC/n/c4u04/b/livelabsfiles/o/
     </copy>
     ```
-    Select **No Credential** because the pre-authenticated request (PAR) authorizes file listing and downloads, then click **Create**.
+    Use the PAR URL exactly as shown; it already lists the `movieload` files. Select **No Credential** because the PAR authorizes file listing and downloads, then click **Create**.
 
 
 ## Task 2: Load data from files in Object Storage using Data Tools
