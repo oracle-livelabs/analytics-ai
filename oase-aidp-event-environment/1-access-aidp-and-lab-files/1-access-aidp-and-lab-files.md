@@ -2,15 +2,14 @@
 
 ## Introduction
 
-This area provides instructions on how to access your own AIDP instance for the event. For Hackathon attendees, you are also directed to access the Zoom meeting for the event, where lab files and other information will be distributed. If you are a hands-on lab or bootcamp attendee, your instructor will distribute lab files to you.
+This area provides instructions on how to access your own AIDP instance from the OCI Console.
 
-Estimated Time: 10 minutes
+Estimated Time: 5 minutes
 
 ### Objectives
 
 You will:
 
-- Access the Zoom meeting if attending the Hackathon.
 - Access your AIDP instance.
 
 ### Prerequisites
@@ -21,11 +20,7 @@ This event assumes you have:
 
 Click expand all tasks to continue.
 
-## Task 1: Access Zoom Meeting (Only for Hackathon attendees)
-
-1. You can access the Zoom meeting by [clicking this hyperlink](https://oracle.zoom.us/webinar/register/WN_XnmKUqR1R82xnG_HX93MWQ). Lab files and other information will be distributed from this zoom meeting.
-
-## Task 2: Login to OCI and Access your AIDP Instance
+## Task 1: Login to OCI and Access your AIDP Instance
 
 1. Click **View Login Info** at the top left of this page in the yellow bar. This will launch your **Reservation Information** on the right side of the screen.
 
@@ -51,7 +46,7 @@ Click expand all tasks to continue.
 
     ![aidp homepage](images/aidp-homepage.png)
 
-7. You have successfully accessed your instance! Hackathon attendees continue from this point using the lab files distributed via Zoom. Hands-on lab and bootcamp attendees continue with the lab documents supplied by your instructor.
+7. You have successfully accessed your instance! From here you will continue with instructions provided by your instructor.
 
 ## Learn More
 
@@ -64,4 +59,4 @@ Click expand all tasks to continue.
 
 ## Acknowledgements
 * **Author** - Miles Novotny, Senior Product Manager, Oracle Analytics Service Excellence
-* **Last Updated By/Date** - Miles Novotny, October 2026
+* **Last Updated By/Date** - Miles Novotny, November 2026

@@ -2,7 +2,7 @@
 
 ## About this Workshop
 
-In this short livelabs section, you will access the AIDP instance created by your reservation. After accessing the instance, you will download and follow the provided pdf lab guide. Continue to the next section to see how to access your instance.
+In this short livelab, you will access the AIDP instance created by your reservation. After accessing your instance further instructions will be provided by your instructor.
 
 Estimated Workshop Time: 10 minutes
 
@@ -11,7 +11,6 @@ Estimated Workshop Time: 10 minutes
 In this lab, you will:
 
 - Access your AIDP instance.
-- Continue from here with the lab guide
 
 ## Learn More
 
@@ -21,4 +20,4 @@ In this lab, you will:
 
 ## Acknowledgements
 * **Author** - Miles Novotny, Senior Product Manager, Oracle Analytics Service Excellence
-* **Last Updated By/Date** - Miles Novotny, August 2026
+* **Last Updated By/Date** - Miles Novotny, December 2026
