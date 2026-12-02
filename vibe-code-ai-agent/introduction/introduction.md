@@ -1,4 +1,4 @@
-# Vibe code your own AI Agent Application on Autonomous AI Database
+# Accelerate Application Development on Autonomous AI Database using Codex
 
 ## About this Workshop
 

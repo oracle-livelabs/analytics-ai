@@ -1,5 +1,5 @@
 {
-  "workshoptitle": "Vibe code your own AI Agent Application on Autonomous AI Database",
+  "workshoptitle": "Accelerate Application Development on Autonomous AI Database using Codex",
   "help": "livelabs-help-adbs_us@oracle.com",
   "tutorials": [
     {"title": "Introduction", "description": "Scope, data flow and prerequisites", "filename": "../../introduction/introduction.md"},

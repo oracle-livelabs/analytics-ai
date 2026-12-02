@@ -1,4 +1,4 @@
-# Vibe code your own AI Agent Application on Autonomous AI Database
+# Accelerate Application Development on Autonomous AI Database using Codex
 
 Estimated Time: 3 hours 15 minutes, plus prerequisite installation and database access provisioning.
 

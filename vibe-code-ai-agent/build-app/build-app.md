@@ -49,7 +49,7 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
 
 3. If an approved wallet-free TLS trust configuration is unavailable, follow **Lab 2, optional Task 4** for the local mTLS wallet alternative. Download and extract the database wallet outside the project; never upload it to Codex or chat. Record mTLS as the connection method in your brief. In Task 2, use the wallet's TNS alias, local directory and wallet password. A wallet does not bypass certificate verification or guarantee resolution of an unrelated network/trust problem. See [Oracle's Python mTLS procedure](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connecting-python-mtls.html).
 
-    > *Screenshot placeholder — Show the Python trust diagnostic summary with no credentials, certificate contents or private database identifiers.*
+    ![TLS Config](images/tls-config.png)
 
 ## Task 1: Generate the project and review the proposed files
 
@@ -136,6 +136,19 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     | `ADB_WALLET_DIR` | mTLS only: extracted wallet directory containing tnsnames.ora and ewallet.pem |
     | `ADB_WALLET_PASSWORD` | mTLS only: wallet download password, separate from the database password |
 
+    The same `.env.example` should also contain the OCI Generative AI settings below. You can fill in values you already know now; otherwise leave them blank until **Task 4: Prepare OCI Generative AI access**, where you select the model and configure OCI authentication. They are not required for this task's database-only connection check.
+
+    | Variable | Value |
+    | --- | --- |
+    | `OCI_REGION` | OCI Generative AI service region |
+    | `OCI_COMPARTMENT_ID` | Compartment OCID used for inference |
+    | `OCI_MODEL_ID` | Exact identifier for the selected model |
+    | `OCI_MODEL_NAME` | Exact model name/version shown in the Console |
+    | `OCI_CONFIG_PROFILE` | Local OCI configuration profile name |
+    | `OCI_AUTH_METHOD` | Authentication method supported by the generated loader, matching the selected profile |
+
+    If these placeholders are missing, ask Codex to add them to `.env.example` and document them in the README without reading or modifying your populated `.env`; then add the missing entries to `.env` locally. No model-family or API-format variable is needed: Codex verifies those implementation details from the model ID/name during OCI setup. Keep OCI signing keys and session tokens in the OCI profile store, outside `.env`.
+
     For the default wallet-free TLS path, leave wallet settings unset. Keep the file accessible only to your OS account; on macOS you can run `chmod 600 .env` from the project folder. Save and close `.env` before returning to chat. Do not paste its contents into Codex, include it in screenshots, or attach it to a prompt. The Python connection remains independent of SQLcl's saved connection.
 
     ![Env Example](images/env-example.png)
@@ -207,13 +220,41 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     ![SQL Review](images/sql-review.png)
 
-3. Ask Codex to compare reviewed reports with the plan's independent SQL checks using the approved MCP connection. In the metadata-export route, have the data owner run the checks in the approved database tool and provide approved aggregate evidence. Resolve mismatches before proceeding. Generated SQL remains unvalidated until executed and reviewed.
+3. **Optional now: validate the report SQL early.** You can skip this step and continue building the interface; the final validation in Task 5 includes these checks. Until they pass, keep the reports marked as unvalidated. To check them now, paste this prompt:
+
+    ```text
+    <copy>
+    Validate the two reports defined in app-plan.md and the generated report
+    catalog against the approved objects and columns in data-map.md.
+    Show the report SQL and independent read-only comparison queries, explain
+    what each comparison checks, and identify any missing business choices.
+    Reuse recorded reviews and execution approvals where they still apply;
+    ask me to approve any remaining scope before database access, then wait.
+
+    After approval, run the reviewed queries using lab_db and the saved
+    lab_reader connection. Use validated bind parameters for any lookup values;
+    ask for non-secret sample values in chat if needed. Compare actual row counts,
+    values, null handling and relevant date boundaries. Do not treat a second
+    execution of the same report SQL as an independent correctness check.
+    Stay within the approved objects, filters and result bounds. Make no OCI
+    model calls, and do not inspect .env or credential files.
+
+    If this project uses exported metadata rather than a live MCP connection,
+    give me the exact SQL to have run in an approved database tool and wait for
+    the permitted results. Do not claim live validation from metadata alone.
+    Record the executed checks, comparisons and passed/failed/pending status
+    in the project so later validation can reuse them. Explain any mismatch
+    and leave the affected report unvalidated until it is resolved.
+    </copy>
+    ```
 
 4. Generate the interface:
 
     ```text
     <copy>
-    Build the approved Streamlit screens around the verified reports. Use your business
+    Build the approved Streamlit screens around the report catalog. Preserve each
+    report's current validation status; label pending checks clearly and do not
+    enable execution beyond recorded approvals. Use the project's business
     terminology, show units and scope, and add a useful chart or table per report.
     Include a local report viewer that works without model calls. Show empty
     results, truncation and unavailable states clearly. Never fabricate fallback
@@ -245,25 +286,35 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
 2. Ask the OCI administrator to grant only the inference permissions needed in that compartment, using the [Generative AI IAM policy reference](https://docs.oracle.com/en-us/iaas/Content/generative-ai/iam-policies.htm). Database grants do not authorize model calls. Confirm available service limits and an approved budget; the workshop does not promise free model usage.
 
-3. Use an existing organization-approved local OCI authentication profile if available. For an interactive workshop, a temporary browser-authenticated CLI session is an option: install the [OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) through the approved vendor instructions, then run this setup command with your selected region:
+3. **Default: OCI API-signing-key authentication.** Use an existing approved API-key profile, or follow these steps to create one.
+
+    In the OCI Console, open your profile's **User settings → API Keys → Add API Key**. Generate a key pair or upload an existing public key according to the [API signing key instructions](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm). Keep the private key outside the project, in your local `.oci` directory.
+
+    Save the Console's configuration preview as a named profile such as `[VIBE_LAB]` in your [OCI configuration file](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdkconfig.htm): `~/.oci/config` on macOS or `%USERPROFILE%\.oci\config` on Windows. Create the directory/file if needed; preserve existing profiles. Set `key_file` to the private key's actual local path. The API-key profile includes `user`, `tenancy`, `fingerprint`, `key_file` and `region`. Restrict private-key access to your OS account using the linked instructions.
+
+    For this path, set `OCI_CONFIG_PROFILE` to your profile name and `OCI_AUTH_METHOD` to `api_key` in `.env`. Tell Codex only the profile name and method so it can generate the matching SDK authentication path. The OCI CLI is not required for this option.
+
+    **Alternative: temporary session authentication.** If you prefer a browser-authenticated session, install the [OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) through the approved vendor instructions, then run this command with your selected region. Choose a separate profile name so you preserve the API-key profile:
 
     ```bash
     <copy>
-    oci session authenticate --profile-name VIBE_LAB --region YOUR_OCI_REGION
+    oci session authenticate --profile-name VIBE_LAB_SESSION --region YOUR_OCI_REGION
     </copy>
     ```
 
-    Complete sign-in in your browser. Keep the resulting configuration, signing key and token outside the project. Never paste their contents into Codex. A session-token profile requires the OCI SDK's `SecurityTokenSigner`; an API-signing profile uses a different signer. Tell Codex the profile name and authentication method only. The generated application may load the approved files locally at runtime; the coding agent should not inspect them. Reauthenticate when the temporary session expires. See [CLI sessions](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/clitoken.htm) and [SDK signers](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/signing.html).
+    Complete sign-in in your browser, then use `OCI_CONFIG_PROFILE=VIBE_LAB_SESSION` and `OCI_AUTH_METHOD=security_token` in `.env`. This path requires the OCI SDK's `SecurityTokenSigner` and reauthentication when the session expires. See [CLI sessions](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/clitoken.htm) and [SDK signers](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/signing.html).
+
+    For either method, keep signing keys and tokens outside the project and never paste their contents into Codex. The generated application may load the approved files locally at runtime; the coding agent should not inspect them. Have Codex document and support the `api_key` and `security_token` method names in the configuration loader and `.env.example`.
 
 4. Fill in the remaining OCI entries in the same project-root `.env`, using `.env.example` and the following table. Preserve your working database settings. Record only non-secret choices in the brief and application plan. Let the OCI SDK derive the inference service endpoint from the configured region. Supply an explicit endpoint override only if your environment requires it, using the official [SDK endpoint reference](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference/client/oci.generative_ai_inference.GenerativeAiInferenceClient.html).
 
     | Setting | Value to record locally |
     | --- | --- |
-    | OCI authentication | OCI_CONFIG_PROFILE and OCI_AUTH_METHOD: profile name and signer method |
-    | OCI region | OCI_REGION: approved service region |
-    | Compartment | OCI_COMPARTMENT_ID: compartment OCID used for inference |
-    | Model ID | OCI_MODEL_ID: exact model ID from the selected model's code example |
-    | Model name | OCI_MODEL_NAME: exact model name/version shown in the Console |
+    | OCI authentication | OCI\_CONFIG\_PROFILE: selected profile name; OCI\_AUTH\_METHOD: `api_key` (default) or `security_token` (alternative) |
+    | OCI region | OCI\_REGION: approved service region |
+    | Compartment | OCI\_COMPARTMENT\_ID: compartment OCID used for inference |
+    | Model ID | OCI\_MODEL\_ID: exact model ID from the selected model's code example |
+    | Model name | OCI\_MODEL\_NAME: exact model name/version shown in the Console |
 
     Replace the placeholders below with the selected model's non-secret details, then paste the prompt into the same Codex project chat to update the brief:
 
@@ -518,13 +569,11 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     ![Codex Follow Up](images/codex-follow-up.png)
 
+    Open the review documents Codex links, confirm the business choices and reply to its scope-approval question. Codex should then record your approval and update the local settings for you. Follow any browser steps it provides and review the comparison before continuing. 
+
+    > **Note**: This example comes from the Mac QA rehearsal. Your app, reports and results will reflect your approved data and plan.
+
     If validation stops because a sample value or review decision is missing, use the next prompt to complete the remaining checks. The prompts use your project files and approved reports, so you do not need to substitute the example app's table names or report IDs.
-
-    Open the review documents Codex links, confirm the business choices and reply to its scope-approval question. Codex should then record your approval and update the local settings for you. Follow any browser steps it provides and review the comparison before continuing. Codex sign-in does not authenticate the app to OCI; an expired OCI session may require separate browser sign-in.
-
-    ![An example generated app answers a question with OCI Generative AI, shows a successful tool call and displays matching report evidence.](images/app-agent-answer.png)
-
-    This example comes from the Mac QA rehearsal. Your app, reports and results will reflect your approved data and plan.
 
 4. Complete any remaining live checks with this prompt. Codex should reuse completed checks and approvals rather than repeat the entire setup:
 

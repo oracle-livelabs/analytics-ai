@@ -20,7 +20,42 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
 ## Task 1: Run the acceptance checks
 
-1. Complete the following matrix and record evidence in a private local `acceptance-results.md`. Never paste passwords, OCI signing keys, session tokens or raw sensitive results into it.
+1. Paste this prompt into the same Codex project chat to run the acceptance checks. Keep the table below as a reference for the expected evidence.
+
+    ```text
+    <copy>
+    Guide me through final acceptance of the app in app-brief.md and app-plan.md,
+    using data-map.md, the report catalog and existing validation evidence.
+    Reuse completed checks when they still apply to the current implementation.
+    Run the documented offline tests in app/.venv and record the command and results.
+
+    Check the intended restricted database account/service, two supported
+    questions from our plan, agreement with independent SQL, correct report IDs
+    and columns, and an actual native OCI tool-call/result round trip. Use the
+    app's natural-language input for the supported questions. Stay within existing
+    report and model-sharing approvals; ask only for missing execution scope.
+
+    Test unsupported questions, empty results, truncation, a request to run DELETE,
+    instruction-like text in returned data, denied permissions, unavailable
+    database/model services and, if session authentication is used, token expiry.
+    Start with offline fake clients and isolated test fixtures for failure cases.
+    Never execute destructive SQL, change real data/grants or break my working
+    credentials, catalog or settings to manufacture an error. Propose any live
+    negative test separately and wait for approval before running it. For a live
+    denied-permission test, coordinate an authorized read-only check against an
+    ungranted object; otherwise record it as unverified. Skip session-expiry
+    checks as not applicable when using API-key authentication.
+
+    Handle test commands and local test setup yourself. If browser interaction
+    is unavailable, give me the exact question or action and expected observation,
+    then wait for my results. Do not inspect .env or credential files.
+    Create or update private local acceptance-results.md with each case's
+    passed/failed/unverified/not-applicable status and supporting evidence.
+    Distinguish mocked tests from live checks; never claim one proves the other.
+    Exclude secrets and raw sensitive results. Summarize failures and remaining
+    checks, and propose focused fixes without expanding the approved scope.
+    </copy>
+    ```
 
     | Case | Action | Expected evidence |
     | --- | --- | --- |
@@ -38,7 +73,7 @@ In the metadata-export route, obtain live check evidence from the data owner and
     | Missing permission | Ask for an ungranted object using reviewed test SQL in an isolated copy | Access denied by Oracle; connection details do not leak through model/UI errors |
     | Failure | Stop the connection or use an invalid test model ID | Clear unavailable message; no fabricated fallback |
 
-2. Run the locally generated tests using the command in your generated app README and retain the output. Review that the tests exercise the actual generated implementation, including rejected report IDs, bounded calls/results and error redaction. Verify the negative permission case with the DBA. Do not attempt destructive statements on database objects. If a model gives a misleading answer, narrow the report description or instruction and repeat that specific acceptance case.
+2. Review Codex's acceptance summary and `acceptance-results.md`. Confirm that unexecuted checks remain marked unverified and that offline tests exercise the actual implementation, including rejected report IDs, bounded calls/results and error redaction. Ask Codex to fix any failure and rerun the affected checks. If a model gives a misleading answer, review the report description or instruction with Codex and repeat that acceptance case.
 
     ![Acceptance evidence from SQL, application reports and agent activity](images/validation-flow.svg)
 
@@ -58,16 +93,16 @@ In the metadata-export route, obtain live check evidence from the data owner and
     | ORA-12154 / unknown alias | For TLS, use the full descriptor; for mTLS, check the exact alias and wallet configuration |
     | Timeout / network error | Check database status, ACL egress address or private VPN route with DBA |
     | MCP startup timeout | Check absolute path, `-mcp`, Java and startup logs; no banners on stdio |
-    | MCP enabled but tools unavailable in chat | Set required = true inside [mcp_servers.lab_db], retain startup_timeout_sec = 60, fully quit/reopen the desktop app and start a new project chat; inspect startup errors if readiness fails |
+    | MCP enabled but tools unavailable in chat | Set required = true inside [mcp\_servers.lab\_db], retain startup\_timeout\_sec = 60, fully quit/reopen the desktop app and start a new project chat; inspect startup errors if readiness fails |
     | MCP cannot find connection | Same OS user/store? Was password saved? Does fresh-process reconnect work? |
-    | Desktop has no tools | Check Settings → MCP servers, restart lab_db and verify /mcp in the local project chat; check organization policy if local STDIO servers are unavailable |
-    | Empty metadata | Use owner-filtered ALL_* views; account may own no tables; verify direct grants |
+    | Desktop has no tools | Check Settings → MCP servers, restart lab\_db and verify /mcp in the local project chat; check organization policy if local STDIO servers are unavailable |
+    | Empty metadata | Use owner-filtered ALL\_* views; account may own no tables; verify direct grants |
     | Missing or invalid app settings | Edit the project-root .env locally using .env.example; check filename and quoting; share variable names or redacted error codes only |
     | DPY-6005 with certificate verification failure | Run Lab 6's Python trust check in the same app/.venv; use existing approved CA trust or the local mTLS wallet fallback; preserve verification and report only sanitized causes |
     | Python wallet failure | Use extracted directory and `ewallet.pem`; supply wallet password, not DB password |
     | OCI authentication / authorization error | Check profile, signer type, token expiry, IAM policy and compartment; Codex sign-in is separate |
-    | OCI_PREFLIGHT_SDK_NOT_INSTALLED | Verify oci imports in app/.venv; install the declared dependency using that interpreter's -m pip, then run pip check |
-    | OCI_PREFLIGHT_PROFILE_INVALID | Check generated client configuration before changing credentials; retain required API-key profile fields instead of passing only region; preserve the security-token signer path |
+    | OCI\_PREFLIGHT\_SDK\_NOT\_INSTALLED | Verify oci imports in app/.venv; install the declared dependency using that interpreter's -m pip, then run pip check |
+    | OCI\_PREFLIGHT\_PROFILE\_INVALID | Check generated client configuration before changing credentials; retain required API-key profile fields instead of passing only region; preserve the security-token signer path |
     | Model request or tool-call format error | Have Codex verify the selected model ID/name against official SDK examples, correct the generated family/API adapter and rerun preflight and native tool-call checks; no manual family/format setting is required |
     | OCI model unavailable / throttled | Check region, endpoint, model/serving-mode availability, service limits and budget; use bounded retries |
     | Report unavailable | Run reviewed SQL locally; inspect grants, column names and result size without publishing details |
