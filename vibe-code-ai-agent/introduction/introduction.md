@@ -27,11 +27,27 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, acc
 
 ## What you will build
 
-> *Screenshot placeholder — Preview the finished app with two report views, a business question, an evidence-based answer and the expanded tool-activity panel.*
+The following example shows an application built around a development orders dataset. Your screens, reports and questions will reflect your own approved tables and application plan.
+
+Look up a record and inspect the returned values and report details:
+
+![Example application showing an order lookup and its result](../build-app/images/run-app-1.png)
+
+![Expanded report details showing the report scope, returned row count and execution time](../build-app/images/run-app-2.png)
+
+Switch to the summary view to explore report results:
+
+![Example operations summary with status counts and a bar chart](../build-app/images/review-report.png)
+
+Ask a natural-language question and review the answer alongside its supporting report evidence:
+
+![Natural-language chat showing an order-status question, answer and tool-activity panel](../build-app/images/order-status.png)
 
 Your application contains a report browser, question input, evidence-based answers, and a visible tool activity panel. The model selects a report ID from a reviewed catalog. Application code runs its fixed SQL through python-oracledb and returns bounded results. The model does not receive an arbitrary SQL execution tool.
 
-![Development MCP connection and independent runtime database connection](images/connection-boundaries.svg)
+## Notional solution architecture
+
+![Notional architecture showing Codex and local SQLcl MCP for development, and a local Python app connecting independently to Autonomous AI Database and OCI Generative AI at runtime](images/solution-architecture.svg)
 
 The development connection is `Codex → local SQLcl MCP → Autonomous AI Database`. The runtime connection is `Python → python-oracledb → database`, with selected report results passed to OCI Generative AI through the OCI Python SDK for the answer. Codex remains the development assistant; its account and data handling are separate from OCI runtime authentication. Neither local stdio MCP nor a local app URL needs to be published to the internet.
 
