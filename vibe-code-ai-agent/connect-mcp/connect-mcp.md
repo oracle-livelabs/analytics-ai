@@ -101,5 +101,10 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 
 ## Acknowledgements
 
-* Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 25, 2026.
+**Authors**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience
+
+**Last Updated By/Date:**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience December 2026

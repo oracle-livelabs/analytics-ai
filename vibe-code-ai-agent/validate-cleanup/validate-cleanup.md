@@ -49,11 +49,15 @@ In the metadata-export route, obtain live check evidence from the data owner and
     Handle test commands and local test setup yourself. If browser interaction
     is unavailable, give me the exact question or action and expected observation,
     then wait for my results. Do not inspect .env or credential files.
-    Create or update private local acceptance-results.md with each case's
-    passed/failed/unverified/not-applicable status and supporting evidence.
+    Write the results to a private local Markdown file named acceptance-results.md
+    in the project root, updating any existing results without losing relevant
+    evidence. Include each case's passed/failed/unverified/not-applicable status,
+    expected versus observed outcome, test command or evidence reference, and
+    any remaining action. Confirm the saved file's path in your response.
     Distinguish mocked tests from live checks; never claim one proves the other.
-    Exclude secrets and raw sensitive results. Summarize failures and remaining
-    checks, and propose focused fixes without expanding the approved scope.
+    Exclude secrets and raw sensitive results. Also show a concise results table
+    in your chat response, with totals for each status and failures or remaining
+    checks. Propose focused fixes without expanding the approved scope.
     </copy>
     ```
 
@@ -77,7 +81,7 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
     ![Acceptance evidence from SQL, application reports and agent activity](images/validation-flow.svg)
 
-    > *Screenshot placeholder — Compare an app answer with the independently checked SQL result and record the acceptance outcome.*
+    ![Acceptance Validation](images/validation-test.png)
 
 ## Task 2: Troubleshoot at the failing layer
 
@@ -120,9 +124,14 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
 3. Hand off the code, reviewed query catalog, application plan, data map, acceptance results and tested dependency versions through the organization's approved channel. Before production use, add authentication, user-specific authorization, managed secrets, hosting controls, monitoring, query/resource limits and a model evaluation set. The app generated during this lab is intended for local single-user learning; it is not a reviewed Oracle-distributed sample or a production release.
 
-    > *Screenshot placeholder — Stop the local app and disconnect the lab MCP connection; show the completed acceptance checklist without sensitive values.*
+    ![Validation Pass](images/validation-pass.png)
 
 ## Acknowledgements
 
-* Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+**Authors**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience
+
+**Last Updated By/Date:**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience December 2026

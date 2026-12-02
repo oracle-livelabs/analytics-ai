@@ -20,7 +20,7 @@ An existing database, approval for metadata and result sharing, and access to it
 
 ## Task 1: Create the restricted lab user
 
-1. Select the tables or reporting views needed for your application and confirm which metadata and aggregate outputs may be shared. Prefer masked reporting views without personal data. The database user will be `LAB_READER`; `lab_reader` will be the local SQLcl saved-connection name.
+1. Select the development/UAT tables or reporting views needed for your application and confirm which metadata and aggregate outputs may be shared. Do not connect the workshop to production tables. If this is your only dataset, create a separate development/UAT copy first, retain the original and use only the copy throughout the workshop. Prefer masked reporting views without personal data. The database user will be `LAB_READER`; `lab_reader` will be the local SQLcl saved-connection name.
 
 2. Open a SQL worksheet in Database Actions using your authorized ADMIN account, or use an existing authorized administrative connection in SQLcl or SQL Developer. If you are setting up SQLcl for the first time, obtain the connection details in Task 2 first; connect as ADMIN only for provisioning, without saving that administrative connection for MCP.
 
@@ -57,17 +57,17 @@ Wallet-free TLS is the default path for this workshop. Complete this task and Ta
 
 1. In the OCI Console, open your Autonomous AI Database and its **Database connection** page. Select **TLS** in the connection-string selector. This route requires TLS to be permitted by the database's approved configuration. If TLS is unavailable, use optional Task 4 or have the database administrator review an approved configuration change using [Oracle's TLS settings guide](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/support-tls-mtls-authentication.html).
 
-![Database Connection](images/database-connection.png)
+    ![Database Connection](images/database-connection.png)
 
 2. Copy the full TLS descriptor for an approved service, such as the low service. Keep its TCPS protocol, host, port, service name and certificate-verification settings unchanged. TLS still encrypts the connection and requires authentication; no wallet download or wallet password is needed. See [Oracle's connection guidance](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-introduction.html).
 
-![TNS Low](images/connection-low.png)
+    ![TNS Low](images/connection-low.png)
 
 3. Verify the network route. For wallet-free TLS on a public endpoint, the ACL must allow your approved client egress address; use the approved private route for a private endpoint. Obtain any necessary network changes through the authorized administrator. Keep network restrictions and certificate validation enabled.
 
-![Disable mTLS](images/disable-mtls.png)
+    ![Disable mTLS](images/disable-mtls.png)
 
-Disable the mTLS by enabling the access control list and adding your local client ip to the access list. 
+    Disable the mTLS by enabling the access control list and adding your local client ip to the access list.
 
 4. Record your database username, connection method (`TLS without a wallet`), service, full descriptor and approved owner/object names in private local notes. Use this method for the independent Python connection in Lab 6 as well.
 
@@ -138,5 +138,10 @@ Skip this task if you completed the wallet-free TLS path. Use it when the databa
 
 ## Acknowledgements
 
-* Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 25, 2026.
+**Authors**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience
+
+**Last Updated By/Date:**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience December 2026

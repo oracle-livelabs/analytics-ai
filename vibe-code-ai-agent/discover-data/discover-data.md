@@ -187,5 +187,10 @@ Skip this task if you completed live discovery in Task 2. Use it only when a liv
 
 ## Acknowledgements
 
-* Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+**Authors**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience
+
+**Last Updated By/Date:**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience December 2026

@@ -20,8 +20,8 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, acc
 
 * A supported Windows or Mac client, permission to install software, and internet access.
 * An organization-approved ChatGPT/Codex account with access enabled. Check current account eligibility; this workshop makes no free-access guarantee.
-* An existing Autonomous AI Database with approved tables or views and a working network route from your client. To create the lab user yourself, use authorized administrative access; otherwise arrange provisioning with your database administrator. A private endpoint requires an approved VPN or other private route.
-* Permission to send the selected metadata and aggregate results to the chosen AI service. Use sanitized views or a non-production copy if required by your organization.
+* An existing development or UAT Autonomous AI Database with approved non-production tables or views and a working network route from your client. Do not use production data or tables for this workshop. If you have only one copy of your dataset, create a separate development/UAT copy before starting and retain the original to protect against accidental data loss. Mask sensitive data in the copy as needed; a copy of production data still needs sanitization and approval before use. To create the lab user yourself, use authorized administrative access; otherwise arrange provisioning with your database administrator. A private endpoint requires an approved VPN or other private route.
+* Permission to send the selected metadata and aggregate results from the approved development/UAT dataset to the chosen AI service.
 * For the final app: an OCI compartment with permission to call OCI Generative AI, an approved OCI model/region with native tool calling, available service budget, and an approved local OCI authentication profile. Lab 6 covers setup. The local report viewer and database check can run without model calls.
 * The desktop client with local Codex project access, Python 3.11 or later, and a supported JDK/SQLcl combination. Lab 1 covers installation; the standalone Codex CLI is not required.
 
@@ -56,5 +56,10 @@ The workshop distributes prompts and inline planning outlines, not a completed a
 
 ## Acknowledgements
 
-* Prepared for the analytics-ai workshop maintainers.
-* Last updated: November 6, 2026.
+**Authors**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience
+
+**Last Updated By/Date:**
+
+* **Luke Farley**, Senior Cloud Engineer, ONA Data Platform Dev Experience December 2026
