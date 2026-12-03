@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Use Codex in the desktop client to create a local project and work through the workshop prompts. Use Terminal or PowerShell for installing and verifying dependencies, setting up SQLcl connections, and running the generated app. Keep these tools in the same operating-system environment. A hosted chat does not automatically see your laptop's wallet or local MCP configuration.
+Use Codex in the desktop client to create a local project and work through the workshop prompts. Use Terminal on macOS or Git Bash on Windows for installing and verifying dependencies, setting up SQLcl connections, and running the generated app. Keep these tools in the same operating-system environment. A hosted chat does not automatically see your laptop's wallet or local MCP configuration.
 
 Estimated Time: 25 minutes, excluding software downloads.
 
@@ -14,17 +14,21 @@ Estimated Time: 25 minutes, excluding software downloads.
 
 ### Prerequisites
 
-An approved account, installation rights, and a supported client. Follow your organization's software-distribution process where required.
+An approved account, installation rights, and a supported client. Follow your organization's software-distribution process where required. Windows learners use Git Bash with native Windows Python 3.13, Java and SQLcl; WSL is not required.
 
 Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 and 4. Task 5 is optional.
 
 ## Task 1: Install on macOS
 
-1. Open the [official desktop guide](https://learn.chatgpt.com/docs/app) and follow its download link. Confirm the current hardware and OS requirements, download the Mac installer, open it, and complete the installation. If the installer shows an Applications folder target, drag the app there, then launch ChatGPT from Applications. Sign in with your approved account.
+1. Open the [official desktop guide](https://learn.chatgpt.com/docs/app) and follow its download link. Confirm the current hardware and OS requirements, download the Mac installer, open it, and complete the installation. If the installer shows an Applications folder target, drag the app there, then launch ChatGPT from Applications. 
 
-    ![Illustrated Mac download, installation and sign-in sequence](images/install-macos.svg)
+    ![Download ChatGPT](images/download-chatgpt.png)
 
-    > *Screenshot placeholder — Download ChatGPT on macOS, complete installation, and open the signed-in local workspace.*
+    Open the dmg file and drag the ChatGPT icon to Applications 
+
+    ![Move to Applications](images/chatgpt-apps.png)
+
+    Open the application and sign in with your approved account.
 
 2. Open Codex in the desktop client and create a new local project named **vibe-agent-lab**. Installing the chat app alone does not register a database MCP server.
 
@@ -55,7 +59,7 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
 
     This step applies to the Python.org installer; other Python distributions manage certificate trust differently. If your organization supplies Python or requires a different trust source, use its supported certificate setup instead.
 
-    > *Screenshot placeholder — Open the matching Python folder in Applications, run Install Certificates.command, and show successful completion.*
+    ![Install Certificates](images/install-certs.png)
 
     Lab 6 checks certificate trust again using the application's actual Python environment before connecting to the database. If verification succeeds using default trust, leave `ADB_TLS_CA_FILE` empty.
 
@@ -68,18 +72,25 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
 
     > *Screenshot placeholder — Complete the Windows installer and open the signed-in local workspace.*
 
-2. Install Python 3.11+ from [Python](https://www.python.org/downloads/windows/) and a supported JDK from [Oracle Java](https://www.oracle.com/java/technologies/downloads/) using their Windows installers. Include Python's launcher/PATH option if offered. Close and reopen PowerShell, then verify those tools:
+2. Install [Git for Windows](https://gitforwindows.org/) using your organization's approved installer and include Git Bash. Open **Git Bash** from the Start menu for every Windows shell command in this workshop. It provides Bash and Unix-style utilities while launching native Windows executables; it does not require WSL or a separate Linux installation.
 
-    ```powershell
+3. Install native Windows **Python 3.13** from [Python](https://www.python.org/downloads/windows/) and a supported Windows JDK from [Oracle Java](https://www.oracle.com/java/technologies/downloads/). Include Python's launcher/PATH option if offered. Match the JDK to the SQLcl release selected in Task 3. Close and reopen Git Bash after installation, then verify:
+
+    ```bash
     <copy>
-    py -3 --version
+    git --version
+    py -3.13 --version
     java -version
     </copy>
     ```
 
-3. Open Codex in the desktop client and create a new local project named **vibe-agent-lab**. Record its actual folder location and create a new chat in that project with local execution selected. Keep wallets outside the project. The standalone Codex CLI is not required for this workshop.
+    If a command is missing, correct the Windows installation/PATH using your approved installation process, then reopen Git Bash. Do not install a Linux or MSYS2 Python/Java distribution for this lab. Fully quit and reopen the desktop client after changing Windows PATH or Java settings; a shell-only `export` does not update an already-running desktop process.
 
-    Use native Windows execution for this walkthrough. SQLcl, Java, Python and the desktop project's local agent must use the same Windows environment. WSL has separate paths and credential stores; do not mix a WSL agent with the native Windows SQLcl setup shown here.
+4. Open Codex in the desktop client and create a new local project named **vibe-agent-lab**. Record its actual folder location and create a new chat in that project with local execution selected. Keep wallets outside the project. The standalone Codex CLI is not required for this workshop.
+
+    Use native Windows execution for this walkthrough. SQLcl, Java, Python and the desktop project's local agent must use the same Windows OS account and environment. Git Bash is the learner's shell; MCP launches the Windows SQLcl executable directly. Do not mix a WSL agent, Linux tools or WSL credential stores into this setup.
+
+    In Git Bash, `C:\Tools` is `/c/Tools`, and a Windows project such as `C:\Users\YOUR_USER\Documents\ChatGPT\vibe-agent-lab` is `/c/Users/YOUR_USER/Documents/ChatGPT/vibe-agent-lab`. Use `cd` with your actual path in double quotes, then `pwd` to check the folder. Use native Windows paths in desktop/MCP settings and application configuration; Bash paths belong in Bash commands. Keep configuration and saved connections under the same Windows user profile; if Git Bash's home has been customized, verify it matches the intended profile without displaying credential files.
 
 ## Task 3: Install Oracle SQLcl
 
@@ -99,15 +110,17 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
     </copy>
     ```
 
-    Windows — open PowerShell and run:
+    Windows — open Git Bash and run. Adjust the Downloads path if your browser uses another location:
 
-    ```powershell
+    ```bash
     <copy>
-    New-Item -ItemType Directory -Force "C:\Tools"
-    Copy-Item "$env:USERPROFILE\Downloads\sqlcl-YOUR_VERSION.zip" "C:\Tools\sqlcl.zip"
-    Expand-Archive -Path "C:\Tools\sqlcl.zip" -DestinationPath "C:\Tools"
+    mkdir -p /c/Tools
+    cp "$(cygpath -u "$USERPROFILE")/Downloads/sqlcl-YOUR_VERSION.zip" /c/Tools/sqlcl.zip
+    unzip /c/Tools/sqlcl.zip -d /c/Tools
     </copy>
     ```
+
+    If your organization blocks writing to `C:\Tools`, use an approved user-writable tools folder and substitute its actual path in every SQLcl command and the Lab 3 MCP entry. Use a fresh extraction directory; do not merge a new release into an existing installation.
 
 3. Verify the executable directly:
 
@@ -120,14 +133,16 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
     </copy>
     ```
 
-    Windows PowerShell:
+    Windows Git Bash:
 
-    ```powershell
+    ```bash
     <copy>
-    & "C:\Tools\sqlcl\bin\sql.exe" -version
-    & "C:\Tools\sqlcl\bin\sql.exe" /nolog
+    /c/Tools/sqlcl/bin/sql.exe -version
+    MSYS_NO_PATHCONV=1 /c/Tools/sqlcl/bin/sql.exe /nolog
     </copy>
     ```
+
+    Git Bash can rewrite slash-prefixed arguments such as `/nolog` as paths. The command-scoped `MSYS_NO_PATHCONV=1` preserves this SQLcl argument; do not set it globally. Use `sql.exe` explicitly, rather than the Unix `sql` launcher. Once the `SQL>` prompt appears, enter SQLcl commands there, without Bash syntax. See the [Git for Windows notes on argument conversion](https://github.com/git-for-windows/build-extra/blob/main/ReleaseNotes.md) and [terminal compatibility FAQ](https://gitforwindows.org/faq.html).
 
     Use the actual executable supplied by your SQLcl distribution. Exit with `exit`. Record installed versions in your local workshop notes.
 
@@ -151,7 +166,7 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
 
     Review the proposed file operation and approve it once. Keep normal approval controls enabled; review subsequent operations as they appear.
 
-3. Confirm `README.md` appears inside `vibe-agent-lab`. Keep using this project folder for the remaining labs. Continue only when the desktop chat can work with files in this project and Terminal or PowerShell can launch SQLcl at its installed path. Retain normal approval controls; approve specific setup operations when you understand them.
+3. Confirm `README.md` appears inside `vibe-agent-lab`. Keep using this project folder for the remaining labs. Continue only when the desktop chat can work with files in this project and Terminal or Git Bash can launch SQLcl at its installed path. Retain normal approval controls; approve specific setup operations when you understand them.
 
     ![Open README](images/open-readme.png)
 

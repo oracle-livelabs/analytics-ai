@@ -89,14 +89,18 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
     | Symptom | Check and action |
     | --- | --- |
-    | Command not found | Reopen terminal; check actual executable path and install environment |
+    | Command not found | On Windows reopen Git Bash after installation; check git --version, py -3.13 --version and java -version individually, and use the explicit /c/Tools/sqlcl/bin/sql.exe path. Correct native Windows installations/PATH; do not add Linux/MSYS2 runtimes |
+    | SQLcl treats /nolog as a file/path | In Git Bash use MSYS_NO_PATHCONV=1 /c/Tools/sqlcl/bin/sql.exe /nolog for that invocation only; do not apply the prefix to the desktop MCP command |
+    | SQLcl password input, editing or Ctrl+C fails in Git Bash | Check the Git for Windows terminal compatibility FAQ. Test winpty /c/Tools/sqlcl/bin/sql.exe for interactive use if available; never wrap stdio MCP in winpty. Record the terminal, Git, JDK and SQLcl versions; stop after three failed attempts and escalate to the workshop maintainer |
+    | Windows path fails or points to the wrong home | Quote paths containing spaces. Use /c/... in Git Bash commands and native C:/... or correctly escaped Windows paths in app/config files. Verify the intended Windows user profile and saved store without displaying credentials |
+    | Python uses the wrong environment or cannot find bin/python | Create the Windows venv with py -3.13, then use ./app/.venv/Scripts/python.exe directly for -m pip, tests and -m streamlit. Bash does not change Windows venv layout; activation is unnecessary |
     | Wrong project or missing files | Select the local vibe-agent-lab desktop project and verify its recorded folder path |
     | Java class/version error | Match the JDK to the installed SQLcl release and check `java -version` |
     | SQLcl connection fails | Test outside Codex; verify the TLS descriptor or mTLS wallet/alias, password and approved route |
     | ORA-01017 | Verify the restricted account password locally; do not print it |
     | ORA-12154 / unknown alias | For TLS, use the full descriptor; for mTLS, check the exact alias and wallet configuration |
     | Timeout / network error | Check database status, ACL egress address or private VPN route with DBA |
-    | MCP startup timeout | Check absolute path, `-mcp`, Java and startup logs; no banners on stdio |
+    | MCP startup timeout | Check native absolute executable path, -mcp, Java and startup logs; no banners on stdio. On Windows register sql.exe directly, without Bash/winpty; fully restart the desktop client after Windows PATH/JDK changes. Shell exports do not update the desktop process |
     | MCP enabled but tools unavailable in chat | Set required = true inside [mcp\_servers.lab\_db], retain startup\_timeout\_sec = 60, fully quit/reopen the desktop app and start a new project chat; inspect startup errors if readiness fails |
     | MCP cannot find connection | Same OS user/store? Was password saved? Does fresh-process reconnect work? |
     | Desktop has no tools | Check Settings → MCP servers, restart lab\_db and verify /mcp in the local project chat; check organization policy if local STDIO servers are unavailable |

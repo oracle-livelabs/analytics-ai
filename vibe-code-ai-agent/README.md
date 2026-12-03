@@ -4,7 +4,7 @@ Estimated Time: 3 hours 15 minutes, plus prerequisite installation and database 
 
 ### Objectives
 
-Deliver a reusable bring-your-own-data LiveLab: install ChatGPT/Codex on Windows or Mac, connect Codex to Oracle SQLcl MCP, discover an approved schema, agree an application plan, and build a Python application with a bounded report agent.
+Deliver a reusable bring-your-own-data LiveLab: install ChatGPT/Codex on Windows or Mac, connect Codex to Oracle SQLcl MCP, discover an approved schema, agree an application plan, and build a Python application with a bounded report agent. Windows learners use Git Bash with native Windows Python 3.13, Java and SQLcl; macOS learners use Terminal. WSL is not required.
 
 ## Preview
 

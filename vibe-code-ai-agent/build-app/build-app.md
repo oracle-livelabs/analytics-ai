@@ -4,7 +4,7 @@
 
 Build your application locally from the approved plan. This workshop supplies prompts and acceptance criteria; it does not distribute application source, dependencies, a query catalog or executable tests. Codex generates those artifacts in your private workspace, where you review them before running them.
 
-Use the same local desktop project throughout this lab. Review generated files in the desktop client or open that project folder in Visual Studio Code or another editor. For commands you run yourself, open Terminal or PowerShell in the actual project folder recorded in Lab 1 and follow the generated README. You do not need to launch the standalone Codex CLI.
+Use the same local desktop project throughout this lab. Review generated files in the desktop client or open that project folder in Visual Studio Code or another editor. For commands you run yourself, open Terminal on macOS or Git Bash on Windows in the actual project folder recorded in Lab 1 and follow the generated README. You do not need to launch the standalone Codex CLI.
 
 Estimated Time: 50 minutes; allow extra time for generated-code review and corrections.
 
@@ -29,6 +29,10 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
     Check Python certificate trust before building the application. Use the existing
     app/.venv interpreter; if it does not exist, create that virtual environment
     with the project's supported Python interpreter documented in the README.
+    On Windows, use native Windows Python 3.13 via py -3.13, with Git Bash syntax
+    for learner commands. The venv interpreter is app/.venv/Scripts/python.exe;
+    on macOS it is app/.venv/bin/python. Call the interpreter directly without
+    requiring activation. Do not install WSL or an MSYS2 Python distribution.
     If none is documented, identify the installed version and confirm compatibility
     with the planned dependencies before creating it. Reuse it for this project.
     Use only Python's standard-library ssl diagnostics. Report the interpreter and
@@ -51,6 +55,12 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
 
     ![TLS Config](images/tls-config.png)
 
+## Windows command convention
+
+On Windows, run learner commands in Git Bash from the actual project root. The generated README must select Python 3.13 with `py -3.13 -m venv app/.venv` when creating the environment, then use `./app/.venv/Scripts/python.exe` directly for installation, tests, preflight and app launch. On macOS the corresponding interpreter is `./app/.venv/bin/python`. Activation is unnecessary; follow the generated README for the reviewed dependency file and actual app entry point. See [Python's virtual environment documentation](https://docs.python.org/3.13/library/venv.html).
+
+This is a native Windows Python environment: its directory is `Scripts`, not `bin`, even when using Bash. In `.env`, use Windows paths accepted by the generated loader, for example `C:/Users/YOUR_USER/adb-wallets/agent-lab`, rather than `/c/Users/...`. Follow `.env.example` quoting and keep populated settings local. Fully restart the desktop client after Windows installation/PATH changes; Bash exports affect only that shell and its child processes.
+
 ## Task 1: Generate the project and review the proposed files
 
 1. Open the local `vibe-agent-lab` project chat in Codex desktop and send this prompt:
@@ -62,7 +72,11 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
     python-oracledb Thin mode and the OCI Python SDK for runtime model calls.
     Generate files locally; there is no supplied starter.
     First show a proposed file list, dependencies with their purposes, and exact
-    setup commands for my OS. Use published library APIs. Keep schema metadata,
+    setup commands for my OS. For Windows learner instructions use Git Bash
+    syntax with native Windows tools, and app/.venv/Scripts/python.exe directly
+    for -m pip, tests, preflight and -m streamlit; no activation is required.
+    For macOS use app/.venv/bin/python. Keep paths containing spaces quoted.
+    Use published library APIs. Keep schema metadata,
     queries, plans, results and secrets out of version control. Reuse app/.venv
     from the certificate trust check and organization-approved package sources.
     Declare the oci package explicitly in the generated dependency list; an OCI
@@ -294,7 +308,7 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     For this path, set `OCI_CONFIG_PROFILE` to your profile name and `OCI_AUTH_METHOD` to `api_key` in `.env`. Tell Codex only the profile name and method so it can generate the matching SDK authentication path. The OCI CLI is not required for this option.
 
-    **Alternative: temporary session authentication.** If you prefer a browser-authenticated session, install the [OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) through the approved vendor instructions, then run this command with your selected region. Choose a separate profile name so you preserve the API-key profile:
+    **Optional alternative: temporary session authentication (requires OCI CLI).** Skip this alternative if you are using the default API-key profile above. For browser-authenticated sessions, install the [OCI CLI](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm) through the approved vendor instructions. On Windows, use the native Windows installation and run the following command in Git Bash; on macOS, use Terminal. Choose your approved region and a separate profile name so you preserve the API-key profile:
 
     ```bash
     <copy>
@@ -398,8 +412,8 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     redacted errors. Also test rejection of unsupported model/client combinations
     and correct request/response handling for the verified format. Use no real credential
     files or cloud calls in these tests.
-    Explain the generated code and show exact macOS/Windows run commands using
-    app/.venv. Run the live preflight only after I review the code and command.
+    Explain the generated code and show exact macOS Terminal and Windows Git Bash
+    run commands using the native app/.venv interpreter directly, without activation. Run the live preflight only after I review the code and command.
     </copy>
     ```
 
@@ -410,7 +424,7 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     | Preflight error | What to check |
     | --- | --- |
     | `OCI_PREFLIGHT_SDK_NOT_INSTALLED` | Install the declared oci dependency in app/.venv using that interpreter's -m pip. Verify the import and pip check there; a global or OCI CLI installation does not satisfy the app's dependency. |
-    | `OCI_PREFLIGHT_PROFILE_INVALID` | Inspect the generated configuration-building code first. The API-key path must retain the loaded profile's required fields, including when an explicit signer is passed. A region-only client config caused this error during QA; the error alone does not prove the credentials are invalid. |
+    | `OCI_PREFLIGHT_PROFILE_INVALID` | Inspect the generated configuration-building code first. The API-key path must retain the loaded profile's required fields, including when an explicit signer is passed. Do not reduce the client configuration to region alone; the error alone does not prove the credentials are invalid. |
 
     For more help, see [Oracle's configuration guidance](https://docs.oracle.com/en-us/iaas/tools/python/latest/configuration.html) and the [inference client reference](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference/client/oci.generative_ai_inference.GenerativeAiInferenceClient.html).
 
@@ -571,7 +585,7 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     Open the review documents Codex links, confirm the business choices and reply to its scope-approval question. Codex should then record your approval and update the local settings for you. Follow any browser steps it provides and review the comparison before continuing. 
 
-    > **Note**: This example comes from the Mac QA rehearsal. Your app, reports and results will reflect your approved data and plan.
+    > **Note**: This example illustrates one generated app on macOS. Your app, reports and results will reflect your approved data and plan.
 
     If validation stops because a sample value or review decision is missing, use the next prompt to complete the remaining checks. The prompts use your project files and approved reports, so you do not need to substitute the example app's table names or report IDs.
 

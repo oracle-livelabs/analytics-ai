@@ -20,6 +20,9 @@ Documentation reviewed November 6, 2026. Reverify before publication.
 | --- | --- | --- |
 | Desktop experience | [OpenAI desktop guide](https://learn.chatgpt.com/docs/app) | Current download and local project entry points |
 | Windows | [OpenAI Windows guide](https://learn.chatgpt.com/docs/windows/windows-app) | Native Windows setup |
+| Windows shell | [Git for Windows](https://gitforwindows.org/), [FAQ](https://gitforwindows.org/faq.html), [release notes](https://github.com/git-for-windows/build-extra/blob/main/ReleaseNotes.md) | Git Bash with native Windows executables; slash-argument conversion and terminal compatibility |
+| Path conversion | [MSYS2 filesystem paths](https://www.msys2.org/docs/filesystem-paths/) | Bash versus native paths; conversion when launching Windows executables |
+| Python environments | [Python 3.13 venv](https://docs.python.org/3.13/library/venv.html) | Native Windows Scripts/python.exe; direct interpreter invocation without activation |
 | Local Codex projects | [Desktop guide](https://learn.chatgpt.com/docs/app) | Project selection, local execution and sign-in |
 | MCP configuration | [OpenAI MCP guide](https://learn.chatgpt.com/docs/extend/mcp) | Desktop STDIO setup, shared configuration, tools and timeouts |
 | SQLcl prerequisites | [Original MCP prerequisites](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.2/sqcug/preparing-your-environment.html) | MCP introduced in 25.2; release-specific Java verification needed |
@@ -47,7 +50,7 @@ For a publication-ready screenshot edition, capture the following on a clean sup
 | Lab/task | Screenshot to capture | Verify/redact |
 | --- | --- | --- |
 | Lab 1 Mac | Official download, installer, sign-in landing and selected local project | Verify hardware requirements; redact account and home path |
-| Lab 1 Windows | Download, installer completion, local project and terminal version checks | Verify native environment; redact account/path |
+| Lab 1 Windows | Git for Windows installation, Git Bash version checks, desktop installation and local project | Verify native Python 3.13/JDK/SQLcl; redact account/path |
 | Lab 2 | OCI Database connection page and successful saved reconnect | Capture restricted-user creation and TLS/mTLS selection; redact database identifiers, wallet location and credentials |
 | Lab 3 | MCP server entry, active tools and identity result | Use a disposable sanitized connection |
 | Lab 4 | Metadata-only discovery and completed data map | Use approved metadata |
@@ -66,6 +69,18 @@ The rehearsal ended by logging out the isolated Codex profile, terminating the t
 SQLcl releases advertise different tool names. The tested release used underscore names such as `sql_run`. Its schema-information response did not establish nullability or constraints reliably; confirm those facts with bounded, owner/object-filtered dictionary queries. Keep all private logs, credentials, generated application files and dependency locks outside the workshop.
 
 The wallet-free TLS route and participant-led user provisioning were added after that rehearsal. Validate both before publication, including saved SQLcl reconnect and the independent Python TLS connection.
+
+## Windows Git Bash QA — not yet performed
+
+The Windows shell instructions were revised on December 3, 2026. Documentation and static checks do not establish runtime compatibility. The recorded Mac rehearsal above does not validate this route. All items below remain unverified until a Windows reviewer records observed results and exact Windows, Git for Windows, terminal, Python, JDK, SQLcl and desktop-client versions in private QA notes.
+
+* On a clean supported Windows machine, install Git for Windows, native Python 3.13 and the selected SQLcl release's supported Windows JDK. Reopen Git Bash; verify executable discovery and SQLcl ZIP extraction, including the approved user-writable alternative to C:\Tools.
+* Verify sql.exe -version and the command-scoped /nolog conversion workaround. Test SQLcl editing, hidden password entry, exit and Ctrl+C in the chosen Git Bash terminal. Record whether a terminal workaround is needed; test it before documenting it as supported.
+* Save the approved TLS connection and reconnect in a fresh SQLcl process. Repeat the optional mTLS route. Confirm native wallet paths and the intended Windows profile/store, without exposing credentials.
+* Fully restart the desktop client and register the native sql.exe -mcp directly. Verify Java discovery, MCP handshake, saved reconnect and approved identity without depending on a Git Bash export or terminal wrapper.
+* Create app/.venv with py -3.13. Install the reviewed native Windows dependencies; run pip check and generated offline tests with Scripts/python.exe directly. Test a project path containing spaces, certificate trust, native .env paths and the actual local Streamlit launch, browser access, Ctrl+C shutdown and restart.
+* Verify the runtime database connection, two independent SQL comparisons, approved OCI profile discovery and native tool calling. If teaching the optional OCI CLI session route, test its Windows installation, browser authentication and renewal/expiry too.
+* Capture genuine Windows screenshots and exercise the troubleshooting guidance. Mark each item passed, failed, unverified or not applicable; do not publish this route as tested until the applicable checks pass.
 
 ## Publication gates
 

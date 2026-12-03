@@ -18,7 +18,7 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, acc
 
 ### Prerequisites
 
-* A supported Windows or Mac client, permission to install software, and internet access.
+* A supported Windows or Mac client, permission to install software, and internet access. Use Git Bash on Windows with native Windows Python 3.13, Java and SQLcl; use Terminal on macOS. WSL is not required.
 * An organization-approved ChatGPT/Codex account with access enabled. Check current account eligibility; this workshop makes no free-access guarantee.
 * An existing development or UAT Autonomous AI Database with approved non-production tables or views and a working network route from your client. Do not use production data or tables for this workshop. If you have only one copy of your dataset, create a separate development/UAT copy before starting and retain the original to protect against accidental data loss. Mask sensitive data in the copy as needed; a copy of production data still needs sanitization and approval before use. To create the lab user yourself, use authorized administrative access; otherwise arrange provisioning with your database administrator. A private endpoint requires an approved VPN or other private route.
 * Permission to send the selected metadata and aggregate results from the approved development/UAT dataset to the chosen AI service.
