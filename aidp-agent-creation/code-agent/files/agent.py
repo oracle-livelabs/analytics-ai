@@ -12,9 +12,9 @@ from aidputils.agents.toolkit.tool_helper import create_langgraph_tool
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-# Use the assigned GenAI compartment OCID and the Spark cluster Id from Compute > Clusters > Details.
-COMPARTMENT_OCID = "REPLACE_WITH_GENAI_COMPARTMENT_OCID"
-SPARK_COMPUTE_KEY = "REPLACE_WITH_SPARK_COMPUTE_KEY"
+# Replace the text inside each pair of quotes, including the angle brackets.
+COMPARTMENT_OCID = "<PASTE YOUR GENAI COMPARTMENT OCID HERE>"
+SPARK_COMPUTE_KEY = "<PASTE YOUR SPARK CLUSTER ID HERE>"
 
 # The pipeline and renewal tables share this catalog and schema.
 CATALOG, SCHEMA = "agent_data_assets", "sales_review"
