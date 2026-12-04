@@ -89,9 +89,9 @@ In the metadata-export route, obtain live check evidence from the data owner and
 
     | Symptom | Check and action |
     | --- | --- |
-    | Command not found | On Windows reopen Git Bash after installation; check git --version, py -3.13 --version and java -version individually, and use the explicit /c/Tools/sqlcl/bin/sql.exe path. Correct native Windows installations/PATH; do not add Linux/MSYS2 runtimes |
-    | SQLcl treats /nolog as a file/path | In Git Bash use MSYS_NO_PATHCONV=1 /c/Tools/sqlcl/bin/sql.exe /nolog for that invocation only; do not apply the prefix to the desktop MCP command |
-    | SQLcl password input, editing or Ctrl+C fails in Git Bash | Check the Git for Windows terminal compatibility FAQ. Test winpty /c/Tools/sqlcl/bin/sql.exe for interactive use if available; never wrap stdio MCP in winpty. Record the terminal, Git, JDK and SQLcl versions; stop after three failed attempts and escalate to the workshop maintainer |
+    | Command not found | On Windows fully restart the desktop client and reopen Git Bash after installation. Check `git --version`, `py -3.13 --version`, `java -version` and `sql -version` individually. Verify the SQLcl package's `bin` directory is on the Windows user PATH |
+    | SQLcl treats /nolog as a file/path | In Git Bash use `MSYS_NO_PATHCONV=1 sql /nolog` for that invocation. The desktop MCP command uses the native `sql.exe` path and `-mcp` |
+    | SQLcl password input, editing or Ctrl+C fails in Git Bash | Check the Git for Windows terminal compatibility FAQ. Test `MSYS_NO_PATHCONV=1 winpty sql.exe /nolog` for interactive use if available. Record the terminal, Git, JDK and SQLcl versions; stop after three failed attempts and escalate to the workshop maintainer |
     | Windows path fails or points to the wrong home | Quote paths containing spaces. Use /c/... in Git Bash commands and native C:/... or correctly escaped Windows paths in app/config files. Verify the intended Windows user profile and saved store without displaying credentials |
     | Python uses the wrong environment or cannot find bin/python | Create the Windows venv with py -3.13, then use ./app/.venv/Scripts/python.exe directly for -m pip, tests and -m streamlit. Bash does not change Windows venv layout; activation is unnecessary |
     | Wrong project or missing files | Select the local vibe-agent-lab desktop project and verify its recorded folder path |

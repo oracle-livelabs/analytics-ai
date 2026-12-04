@@ -16,7 +16,7 @@ Estimated Time: 25 minutes, excluding software downloads.
 
 An approved account, installation rights, and a supported client. Follow your organization's software-distribution process where required. Windows learners use Git Bash with native Windows Python 3.13, Java and SQLcl; WSL is not required.
 
-Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 and 4. Task 5 is optional.
+Complete Task 1 **or** Task 2 for your operating system, then complete Task 3. Task 4 is optional.
 
 ## Task 1: Install on macOS
 
@@ -70,85 +70,73 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
 
     ![Illustrated Windows download, installer and project selection sequence](images/install-windows.svg)
 
-    > *Screenshot placeholder — Complete the Windows installer and open the signed-in local workspace.*
+    If ChatGPT prompts you to finish Windows setup, click **Continue**.
 
-2. Install [Git for Windows](https://gitforwindows.org/) using your organization's approved installer and include Git Bash. Open **Git Bash** from the Start menu for every Windows shell command in this workshop. It provides Bash and Unix-style utilities while launching native Windows executables; it does not require WSL or a separate Linux installation.
+    ![Finish Windows Setup](images/codex-windows-setup.png)
 
-3. Install native Windows **Python 3.13** from [Python](https://www.python.org/downloads/windows/) and a supported Windows JDK from [Oracle Java](https://www.oracle.com/java/technologies/downloads/). Include Python's launcher/PATH option if offered. Match the JDK to the SQLcl release selected in Task 3. Close and reopen Git Bash after installation, then verify:
+2. Install the developer tools from PowerShell. You can open PowerShell from the Start menu or use the Codex integrated terminal if it is already set to PowerShell. To show the terminal tab in Codex, select the tabs icon at the top right.
+
+    ![Show tabs](images/show-tabs.png)
+
+    ```powershell
+    <copy>
+    winget install --id Git.Git
+    winget install --id OpenJS.NodeJS.LTS
+    winget install --id Python.Python.3.13
+    winget install --id Microsoft.DotNet.SDK.10
+    winget install --id GitHub.cli
+    winget install --id Oracle.JDK.21
+    winget install --id Oracle.SQLcl --exact --source winget --scope user
+    </copy>
+    ```
+
+    The default per-user WinGet package location for SQLcl is `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Oracle.SQLcl_Microsoft.Winget.Source_8wekyb3d8bbwe\sqlcl\bin`. Use the actual package location if your WinGet settings differ.
+
+3. Fully quit and reopen the desktop client to pick up Windows PATH changes. In Codex, set the integrated terminal to **Git Bash** under **Settings → General**.
+
+    ![Integrated Terminal](images/integrated-terminal.png)
+
+    Open the integrated terminal.
+
+    ![Open Integrated Terminal](images/open-integrated-terminal.png)
+
+    You can also open the terminal with **Ctrl+`**.
+
+    Verify the following developer tools are installed:
 
     ```bash
     <copy>
     git --version
     py -3.13 --version
     java -version
+    sql -version
     </copy>
     ```
 
-    If a command is missing, correct the Windows installation/PATH using your approved installation process, then reopen Git Bash. Do not install a Linux or MSYS2 Python/Java distribution for this lab. Fully quit and reopen the desktop client after changing Windows PATH or Java settings; a shell-only `export` does not update an already-running desktop process.
+    If `sql` is missing, verify the package's `bin` directory is on your Windows user PATH, then fully restart Codex and reopen Git Bash. If `sql` resolves but fails to start, try `sql.exe -version` and use `sql.exe` in place of `sql` in the Git Bash commands that follow.
 
-4. Open Codex in the desktop client and create a new local project named **vibe-agent-lab**. Record its actual folder location and create a new chat in that project with local execution selected. Keep wallets outside the project. The standalone Codex CLI is not required for this workshop.
-
-    Use native Windows execution for this walkthrough. SQLcl, Java, Python and the desktop project's local agent must use the same Windows OS account and environment. Git Bash is the learner's shell; MCP launches the Windows SQLcl executable directly. Do not mix a WSL agent, Linux tools or WSL credential stores into this setup.
-
-    In Git Bash, `C:\Tools` is `/c/Tools`, and a Windows project such as `C:\Users\YOUR_USER\Documents\ChatGPT\vibe-agent-lab` is `/c/Users/YOUR_USER/Documents/ChatGPT/vibe-agent-lab`. Use `cd` with your actual path in double quotes, then `pwd` to check the folder. Use native Windows paths in desktop/MCP settings and application configuration; Bash paths belong in Bash commands. Keep configuration and saved connections under the same Windows user profile; if Git Bash's home has been customized, verify it matches the intended profile without displaying credential files.
-
-## Task 3: Install Oracle SQLcl
-
-1. Download SQLcl from [Oracle SQLcl Downloads](https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/download/). Use a release with MCP support, SQLcl 25.2 or later, and check that release's Java requirements. The original MCP prerequisites specify Java 17+; newer SQLcl distributions may require a newer JDK. Install the matching JDK, not an arbitrary older one.
-
-    ![Install SQLcl](images/install-sqlcl.png)
-
-2. Create the `tools` directory, copy the downloaded ZIP there, and extract it into that same directory. The archive creates the `sqlcl` subdirectory for you. Complete the steps for your operating system. Replace `sqlcl-YOUR_VERSION.zip` with the exact filename in your Downloads folder.
-
-    macOS — open Terminal and run:
+    Start SQLcl in Git Bash and enter `exit` at the `SQL>` prompt. The command-scoped prefix preserves the `/nolog` argument when launching the Windows executable from Git Bash.
 
     ```bash
     <copy>
-    mkdir -p "$HOME/tools"
-    cp "$HOME/Downloads/sqlcl-YOUR_VERSION.zip" "$HOME/tools/sqlcl.zip"
-    unzip "$HOME/tools/sqlcl.zip" -d "$HOME/tools"
+    MSYS_NO_PATHCONV=1 sql /nolog
     </copy>
     ```
 
-    Windows — open Git Bash and run. Adjust the Downloads path if your browser uses another location:
+4. Create a new local project named **vibe-agent-lab**. Record its actual folder location and create a new chat in that project with local execution selected.
 
-    ```bash
-    <copy>
-    mkdir -p /c/Tools
-    cp "$(cygpath -u "$USERPROFILE")/Downloads/sqlcl-YOUR_VERSION.zip" /c/Tools/sqlcl.zip
-    unzip /c/Tools/sqlcl.zip -d /c/Tools
-    </copy>
-    ```
+    ![Create Project](images/create-project.png)
 
-    If your organization blocks writing to `C:\Tools`, use an approved user-writable tools folder and substitute its actual path in every SQLcl command and the Lab 3 MCP entry. Use a fresh extraction directory; do not merge a new release into an existing installation.
+    ![Create Project](images/vibe-agent-lab-windows.png)
 
-3. Verify the executable directly:
+    Trust the folder if prompted.
 
-    macOS:
+    > **Note** In Git Bash, a Windows project such as `C:\Users\YOUR_USER\Documents\ChatGPT\vibe-agent-lab` is `/c/Users/YOUR_USER/Documents/ChatGPT/vibe-agent-lab`. Use `cd` with your actual path in double quotes, then `pwd` to check the folder. Use native Windows paths in desktop/MCP settings and application configuration.
 
-    ```bash
-    <copy>
-    "$HOME/tools/sqlcl/bin/sql" -version
-    "$HOME/tools/sqlcl/bin/sql" /nolog
-    </copy>
-    ```
 
-    Windows Git Bash:
+## Task 3: Verify the client checkpoint
 
-    ```bash
-    <copy>
-    /c/Tools/sqlcl/bin/sql.exe -version
-    MSYS_NO_PATHCONV=1 /c/Tools/sqlcl/bin/sql.exe /nolog
-    </copy>
-    ```
-
-    Git Bash can rewrite slash-prefixed arguments such as `/nolog` as paths. The command-scoped `MSYS_NO_PATHCONV=1` preserves this SQLcl argument; do not set it globally. Use `sql.exe` explicitly, rather than the Unix `sql` launcher. Once the `SQL>` prompt appears, enter SQLcl commands there, without Bash syntax. See the [Git for Windows notes on argument conversion](https://github.com/git-for-windows/build-extra/blob/main/ReleaseNotes.md) and [terminal compatibility FAQ](https://gitforwindows.org/faq.html).
-
-    Use the actual executable supplied by your SQLcl distribution. Exit with `exit`. Record installed versions in your local workshop notes.
-
-## Task 4: Verify the client checkpoint
-
-1. Use the dedicated `vibe-agent-lab` project folder created in Task 1 or Task 2. This is the application workspace for the rest of the workshop; it is separate from the SQLcl installation in `tools/sqlcl`. Select this project and its local chat in the desktop client before sending prompts. Use the folder location you recorded earlier; there is no requirement to create a second project under your home directory.
+1. Use the dedicated `vibe-agent-lab` project folder created in Task 1 or Task 2. This is the application workspace for the rest of the workshop. Select this project and its local chat in the desktop client before sending prompts.
 
 2. In the project's Codex desktop chat, send this prompt:
 
@@ -170,9 +158,9 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Tasks 3 a
 
     ![Open README](images/open-readme.png)
 
-    You can also open the generated README in Visual Studio Code using the desktop client's editor control. See optional Task 5 for editor setup.
+    You can also open the generated README in Visual Studio Code using the desktop client's editor control. See optional Task 4 for editor setup.
 
-## Task 5: Optional — Set up Visual Studio Code and the Codex extension
+## Task 4: Optional — Set up Visual Studio Code and the Codex extension
 
 Visual Studio Code provides an editor for reviewing generated Python files, configuration, tests and changes. Neither VS Code nor its Codex extension is required to complete this workshop. The remaining labs continue in Codex desktop; some screenshots use VS Code for file review.
 

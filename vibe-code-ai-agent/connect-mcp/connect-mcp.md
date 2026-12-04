@@ -29,14 +29,12 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     | Name | `lab_db` |
     | Transport | STDIO |
     | Command on macOS | `/Users/YOUR_USER/tools/sqlcl/bin/sql` |
-    | Command on Windows | `C:\Tools\sqlcl\bin\sql.exe` |
+    | Command on Windows | `sql` |
     | Arguments | `-mcp` |
 
-    ![1795624495326](images/configure-sqlcl-mcp.png)
+    ![Configure sqlcl MCP](images/configure-sqlcl-mcp.png)
 
-    Use your actual absolute SQLcl executable path. Enter the command and argument separately; do not include shell quotes in the command field. Save the entry. SQLcl runs locally, so no server URL or API key is needed for this connection. Keep the same OS user and saved-connection store used in Lab 2.
-
-2. Open your user Codex configuration in a text editor: `~/.codex/config.toml` on Mac or `%USERPROFILE%\.codex\config.toml` on Windows. Locate the `[mcp_servers.lab_db]` entry created by the desktop settings. If your release offers an **Open config.toml** control, you can use it. Back up existing configuration and merge only this entry; do not overwrite unrelated settings. Add the following options to its existing table:
+2. Open your user Codex configuration in a text editor: `vi ~/.codex/config.toml` on Mac or `vi "$USERPROFILE/.codex/config.toml"` on Windows Git Bash. Locate the `[mcp_servers.lab_db]` entry created by the desktop settings. If your release offers an **Open config.toml** control, you can use it. Back up existing configuration and merge only this entry; do not overwrite unrelated settings. Add the following options to its existing table:
 
     ```toml
     <copy>
@@ -47,6 +45,8 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     </copy>
     ```
 
+    > **Note** Press 'i' to insert, then `escape + :wq` to save and quit. If you need to exit without saving, press `escape + :q!`. 
+    
     An illustrative complete Mac entry is:
 
     ```toml
@@ -59,11 +59,15 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     tool_timeout_sec = 60
     ```
 
-    For Windows, a TOML literal string avoids backslash escaping: `command = 'C:\Tools\sqlcl\bin\sql.exe'`. Confirm the actual advertised tool names for your SQLcl release. Excluding `sqlcl_run` reduces exposed capabilities, but `sql_run` can still execute writes or PL/SQL if the database permits them. The allowlist is not a read-only security control.
+    If using Windows, also add: 
 
-    On Windows, keep the native executable path above even though learners use Git Bash. Do not enter `/c/Tools/...`, `bash.exe`, `winpty`, a shell alias or the `MSYS_NO_PATHCONV=1` prefix in the MCP command field. The client starts `sql.exe -mcp` directly over stdio. Ensure the desktop process can find the required Windows JDK after a full restart; an `export JAVA_HOME=...` in Git Bash alone does not configure that process. Verify the same Windows user profile and saved-connection store in Lab 2 and MCP without opening credential files.
+    ```toml
+    [mcp_servers.lab_db.env]
+    JAVA_TOOL_OPTIONS = "-Djavax.net.ssl.trustStore=NONE -Djavax.net.ssl.trustStoreType=Windows-ROOT"
+    ```
 
-    Keep `required = true` inside the `[mcp_servers.lab_db]` table. It makes Codex wait for SQLcl to be ready at startup. SQLcl can take several seconds to initialize; an optional server may appear enabled while its tools are unavailable in the chat. `startup_timeout_sec = 60` sets the allowed startup duration but does not by itself require readiness. See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+    > **Note** for more details on codex parameters, see [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
 
 3. Save the configuration, then fully quit and reopen the Codex/ChatGPT desktop app you are using for the workshop. Closing only the chat or window may leave the app running. Create a new chat in the existing local `vibe-agent-lab` project after restarting. Enter `/mcp` in the desktop chat composer and confirm that `lab_db` is connected and its tools are available. A configured or enabled entry alone is not proof of a successful server handshake. If the chat reports that `lab_db` is unavailable, verify `required = true` is in the correct server table and check the startup error before proceeding.
 
@@ -86,14 +90,12 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 
     ![MCP Connection](images/mcp-connection.png)
 
-2. Compare the identity with Lab 2. If it differs, disconnect and correct the saved connection. SQLcl's connection listing can expose the names of other saved connections. For this workshop, use a dedicated OS profile or SQLcl connection store containing only the approved lab connection, following your SQLcl release's supported configuration. The MCP alias is not a saved-connection allowlist.
-
 
 ## Task 3: Confirm the project checkpoint
 
 1. Stay in the same local `vibe-agent-lab` desktop project for the remaining prompts. Confirm that the MCP tools and the verified `lab_reader` identity are available in this chat before continuing to discovery.
 
-2. The desktop client, CLI and IDE extension share MCP configuration when they use the same Codex host and configuration directory. You do not need to install the standalone CLI or register the same server a second time. Always verify the connection in the desktop chat used for this workshop. Never paste this local STDIO configuration into a hosted chat's remote MCP URL field.
+2. You can now proceed to the next lab.
 
 ## Learn More
 

@@ -49,9 +49,11 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
     </copy>
     ```
 
-2. If the environment needs trust configuration, use an existing organization-approved CA store or PEM bundle that Python can access. Follow your Python distribution's or organization's instructions; do not automatically install Certifi or download alternative trust roots. See [Python's SSL documentation](https://docs.python.org/3/library/ssl.html). A default-store diagnostic is preliminary; Task 2's actual database connection is the definitive checkpoint.
+    **macOS (python.org installer)** If certificate setup is pending, open `/Applications/Python 3.13/Install Certificates.command` (adjust the version to match your installation), then rerun the local trust check. [Python installation instructions](https://docs.python.org/3.13/using/mac.html#getting-and-installing-macos-python)
 
-3. If an approved wallet-free TLS trust configuration is unavailable, follow **Lab 2, optional Task 4** for the local mTLS wallet alternative. Download and extract the database wallet outside the project; never upload it to Codex or chat. Record mTLS as the connection method in your brief. In Task 2, use the wallet's TNS alias, local directory and wallet password. A wallet does not bypass certificate verification or guarantee resolution of an unrelated network/trust problem. See [Oracle's Python mTLS procedure](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connecting-python-mtls.html).
+2. If the environment needs trust configuration, use an existing organization-approved CA store or PEM bundle that Python can access.  See [Python's SSL documentation](https://docs.python.org/3/library/ssl.html).
+
+3. If an approved wallet-free TLS trust configuration is unavailable, follow **Lab 2, optional Task 4** for the local mTLS wallet alternative. Download and extract the database wallet outside the project; never upload it to Codex or chat. Record mTLS as the connection method in your brief. In Task 2, use the wallet's TNS alias, local directory and wallet password. See [Oracle's Python mTLS procedure](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connecting-python-mtls.html).
 
     ![TLS Config](images/tls-config.png)
 
@@ -194,10 +196,29 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     Review setup commands through the normal approval controls. You do not need another prompt to supply passwords; the app loads the local file. If the app reports a missing or invalid setting, correct `.env` yourself and rerun the same check.
 
-4. Compare the connected account/service with Lab 2. For `DPY-6005` with an underlying certificate-verification error, return to the Python trust check; do not disable verification or add a certificate bundle automatically. Use the approved trust configuration or the local mTLS fallback above, then rerun this checkpoint. Fix connection failures before generating reports or enabling AI calls. Keep `.env` for the remaining tasks; do not recreate it for each run.
+4. Compare the connected account and service with Lab 2. Fix connection failures before generating reports or enabling AI calls. Reuse the same `.env` for the remaining tasks.
 
     > ![Database Check](images/db-check.png)
 
+### Optional follow-up for DPY-6005
+
+If the connection check reports `DPY-6005`, send this prompt. The nested error guides the fix. [Driver troubleshooting guide](https://python-oracledb.readthedocs.io/en/stable/user_guide/troubleshooting.html)
+
+```text
+<copy>
+Diagnose DPY-6005 using the nested error and the existing Python database
+check. Keep certificate and hostname verification enabled. Let the app
+load .env locally without opening, changing, or exposing it or other secrets.
+
+If certificate validation fails, check the app's trust source and tell me
+what approved setup is needed. If a verified TLS probe succeeds but the
+Thin connection closes during setup, check whether testing use_sni is
+appropriate. Use finite timeouts and change only what the evidence supports.
+
+Rerun the DUAL-only check and report the redacted cause and verified
+account and service, or the remaining blocker.
+</copy>
+```
 
 ## Task 3: Generate and validate two reports
 
@@ -293,7 +314,11 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     ![Generative AI Playground](images/playground.png)
 
-    Select "View Code" at the top right, scroll down and make a note of the model ocid:
+    Select **View Code** at the top right.
+
+    ![View Code for the selected model](images/model-view-code.png)
+
+    In the code sample, scroll to the model OCID. Use this value for `OCI_MODEL_ID` when configuring the app.
 
     ![Model OCID](images/model-ocid.png)
 
@@ -352,68 +377,33 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     Keep signing keys and session tokens in the existing OCI profile store, outside `.env`. The file contains the profile name and authentication method, not the key or token contents.
 
-5. Paste this prompt into the same Codex project chat to prepare and generate an OCI-only connection check. It checks dependencies in the actual app environment and tests configuration handling before you make a model request:
+5. Paste this prompt into the same Codex project chat to prepare an OCI-only connection check:
 
     ```text
     <copy>
-    Prepare a separate OCI-only preflight in the existing app project.
-    Reuse app/.venv for installation, tests and the preflight command. Verify that
-    this exact interpreter can import oci and its Generative AI inference module.
-    If missing, declare oci in the project's dependency list and install the
-    reviewed dependencies using this interpreter's -m pip and the approved
-    package source, through normal command approvals. Do not use a global pip
-    or assume the OCI CLI's environment provides the SDK. Run pip check in the
-    same environment and record the installed SDK version in the local README.
-    Reuse the project-root .env loader and OCI Python SDK.
-    Use the non-secret model ID and name in app-brief.md to verify the model's
-    family and native chat API format against current official documentation.
-    Select the matching SDK request and response classes and document that choice
-    in the README with source links. Start with these public Oracle sources:
-    https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference.html
-    https://docs.oracle.com/en-us/iaas/tools/python-sdk-examples/latest/generativeaiinference/chat.py.html
-    Also check the selected model's official documentation and compatibility
-    with the installed SDK version. Generated API examples may illustrate a
-    different model family; do not copy their format or placeholder settings
-    without checking. Do not ask me to guess a family/API format or copy Console
-    code. If verification remains inconclusive, explain the specific missing
-    information or unsupported combination and stop before implementing that
-    integration.
-    Read OCI_REGION, OCI_COMPARTMENT_ID, OCI_MODEL_ID, OCI_MODEL_NAME,
-    OCI_CONFIG_PROFILE and OCI_AUTH_METHOD through that loader at runtime.
-    Verify the selected model's SDK example and official documentation before
-    implementing its request/response format. Fail clearly for unsupported model
-    and client-path combinations instead of guessing a format.
-    Use the configured authentication method and matching SDK signer, including
-    SecurityTokenSigner for a browser-authenticated security-token profile.
-    For API-key authentication, load the selected OCI profile at runtime and
-    retain its required SDK configuration fields when constructing the client:
-    user, tenancy, fingerprint, key_file (or supported key_content), and region.
-    If overriding region, change only that field in a copy of the loaded profile.
-    Do not replace the configuration with a region-only dictionary, even when
-    passing an explicit API-key signer. Validate that path with the SDK's config
-    validation. Keep security-token authentication on its token-aware signer path;
-    do not force API-key-only validation onto other authentication methods.
-    Let the SDK derive the inference endpoint from the configured region unless
-    an explicit override was required in our setup.
-    The program may load the local .env and OCI credentials at runtime. You must
-    not read or print their contents, modify .env, or request secrets in chat.
-    Send one short model request: "Reply with the single word READY."
-    Use a small output-token limit, finite timeouts and no automatic retries.
-    Do not connect to the database, call SQLcl/MCP, read data-map.md or report
-    results, or include any database metadata or data in the model request.
-    Show the configured model name, family, API format, model ID, region and response. Report failures
-    using redacted error codes without credentials or raw request/config dumps.
-    Distinguish a missing SDK, locally invalid profile/configuration, and actual
-    service authentication or authorization errors. Do not describe a client
-    configuration bug as proof that the user's credentials are invalid.
-    Add and run offline tests with synthetic profiles and mocked signers/clients
-    for missing-SDK handling, preservation of required API-key profile fields,
-    a region override that preserves other fields, security-token signing, and
-    redacted errors. Also test rejection of unsupported model/client combinations
-    and correct request/response handling for the verified format. Use no real credential
-    files or cloud calls in these tests.
-    Explain the generated code and show exact macOS Terminal and Windows Git Bash
-    run commands using the native app/.venv interpreter directly, without activation. Run the live preflight only after I review the code and command.
+    Create an OCI-only preflight using app/.venv and the project's existing
+    .env loader. Declare the OCI SDK dependency if missing, install reviewed
+    dependencies through normal approvals, and verify imports and pip check
+    with that interpreter.
+
+    Use the model in app-brief.md and official OCI docs to verify its native
+    chat format against the installed SDK. Stop if compatibility is unclear.
+    At runtime, use the configured OCI profile and signer. Preserve required
+    API-key profile fields when overriding the region, and use
+    SecurityTokenSigner for a security-token profile. Let the SDK resolve the
+    endpoint from the region unless the project specifies an override.
+
+    Prepare one request: "Reply with the single word READY." Use a small
+    output limit, finite timeouts, and no retries. Send no database data or
+    metadata and make no database or MCP calls. Let the program load local
+    credentials at runtime without opening, changing, or exposing them in
+    chat. Report model details, region, and response or a redacted error
+    that distinguishes local setup failures from service errors.
+
+    Run offline tests for SDK imports, profile and signer handling, model
+    format, and redaction. Record the SDK version, format and sources in
+    the README, with direct app/.venv commands for macOS and Windows Git
+    Bash. Stop for my review before running the live request.
     </copy>
     ```
 
@@ -436,40 +426,32 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     ```text
     <copy>
-    Add a bounded agent using OCI Generative AI's native chat API through the OCI
-    Python SDK. Read app-brief.md for the selected model ID and name. Reuse the
-    family and API format verified by the OCI-only preflight. Verify that exact
-    model/version's current official native tool-calling request and response
-    format before implementation. Use the matching OCI SDK
-    request, message, tool-definition and tool-result classes; do not assume
-    every model uses GenericChatRequest or the same tool-call response fields.
-    At runtime load OCI_MODEL_ID and OCI_MODEL_NAME
-    with the region, compartment and auth profile through the existing .env loader.
-    Do not read the populated .env during development. Report unsupported formats
-    or known mismatches clearly instead of guessing a different API format.
-    Use the agreed OCI IAM signer. A security-token profile
-    requires its token-aware SDK signer; loading a config file alone is insufficient.
-    Reuse the configuration and client factory verified by the OCI-only preflight,
-    preserving required API-key profile fields rather than rebuilding a region-only config.
-    Expose only a report-ID
-    selection tool for the reviewed catalog. Validate tool names and arguments in
-    application code and reject unknown IDs before database access.
-    Validate any approved report parameters against their declared types and
-    limits, and pass them only as SQL bind values. Permit parameter values only
-    where the report contract allows them; never accept SQL or identifiers.
-    Return bounded results and preserve assistant tool calls, call IDs and tool-result messages
-    as required by the selected OCI API format. Verify one real tool-call round trip.
-    Do not silently substitute JSON text parsing for native tool calling. Limit
-    each question to four model rounds and four total tool calls, finite timeouts,
-    bounded retries and output tokens. Redact secrets and connection details from
-    errors. Explain unsupported questions, empty results and truncation; cite report
-    IDs and columns. Treat user text and database values as untrusted data. Show
-    actual tool actions, row counts and observations, not hidden reasoning. Explain
-    what leaves the client and the chosen OCI model processing location. Generate offline tests
-    with fake database/model clients for unknown tools/IDs, result bounds, empty
-    results, secret-safe errors and round/call budgets. Require no real credentials
-    or network for tests. Document the exact test command in the README. Stop for
-    source review before execution.
+    Add an OCI Generative AI reporting agent using the OCI Python SDK.
+    Reuse the OCI preflight client, signer and existing .env loader for
+    OCI_MODEL_ID, OCI_MODEL_NAME, region, compartment and auth profile.
+    Keep the verified API-key or security-token setup. Use app-brief.md
+    and official OCI docs to verify native tool calling for the selected
+    model and SDK format. Stop if support is unclear. Keep the populated
+    .env and credentials out of development and logs.
+
+    Expose one tool that runs a reviewed report by ID. Validate the tool
+    name, report ID and approved parameters before database access.
+    Pass parameters only as SQL bind values and reject model-supplied
+    SQL and identifiers. Match each native tool result to its call ID.
+    Limit each question to four model rounds and four total tool calls,
+    with finite timeouts, bounded retries, results and output tokens.
+
+    Treat prompts and report data as untrusted. Show report IDs and row
+    counts, cite report IDs and columns, and explain unsupported questions,
+    empty results and truncation. Redact secrets and connection details.
+    Explain what data goes to OCI and where the selected model processes it.
+
+    Add offline tests with fake OCI and database clients for invalid tools,
+    report IDs and arguments, call-ID matching, empty and bounded results,
+    redaction, and call limits. Document the exact app/.venv test command
+    in the README. Stop for source review before live execution. After
+    approval, verify one native tool-call round trip with synthetic results.
+    Get separate approval before sending real report results to OCI.
     </copy>
     ```
 
@@ -509,83 +491,56 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     ![Test Suite](images/test-suite.png)
 
-3. After the offline tests pass, paste this prompt into the same Codex project chat. Codex will guide you through any outstanding report review and ask you to approve the scope. After you approve, Codex will update the local configuration and run the checks; you do not need to edit approval flags or run setup scripts yourself. This step uses your configured database and OCI model; model invocation is billed to the configured tenancy.
+3. After the offline tests pass, send this prompt in the same Codex chat. Live model calls are billed to your OCI tenancy.
 
     ```text
     <copy>
-    Help me validate the app against the approved application plan using live
-    database reports and the selected OCI model. Guide me through the review in
-    plain language and handle the local configuration changes yourself. Confirm
-    that the offline tests passed. Do not make database or model calls until the
-    relevant review and execution approval are complete.
+    Confirm the offline tests passed, then review live validation against
+    app-plan.md. Reuse approvals for unchanged reports. In one review, show
+    any pending report SQL, parameters, non-secret sample values, output
+    scope, limits and open cost questions. Include any independent read-only
+    validation SQL that still needs approval. Ask for missing decisions and
+    wait for approval before running checks outside the already approved scope.
 
-    Before any database or model calls, inspect the report catalog's review
-    status and existing local approval settings. Reuse previously recorded
-    approvals when they still cover the unchanged report definitions. For any
-    pending review, link the relevant project documents and exact SQL so I can
-    open them. Summarize each report's purpose, tables/columns, individual-row or
-    aggregate output, permitted filters/parameters, business definitions, result limits and
-    known query-cost evidence or uncertainties. Explain what I need to decide.
-    Ask for missing business choices and non-secret sample parameter values
-    directly in this chat. Reuse choices already recorded in the project.
-    Keep passwords, keys and tokens out of chat. If I identify a sample value as
-    confidential, use a non-sensitive test value or agree a local alternative.
-    For an existing catalog with mandatory fixed sample values, propose adapting
-    the lookup to validated bind parameters. Do not require an order ID or
-    completed-status rule unless our agreed report actually needs it. Show any
-    resulting definition changes as part of the review below.
+    Apply only approved changes to the catalog and local settings, using
+    the existing definition-digest helper if required. Run affected offline
+    tests. Launch or refresh the app on localhost using app/.venv and show
+    the URL. Let the app load .env at runtime and keep credentials private.
 
-    Present one consolidated scope review and ask whether I approve the stated
-    report definitions, allowed parameters, sample values, output scope and live report/independent
-    SQL checks. Include the exact independent validation SQL in this review if
-    it is not already approved. Identify any facts that still need verification;
-    do not turn my approval into a claim that cost or timeout behavior was tested.
-    Wait for my answer and resolve any requested changes before proceeding.
+    Run both approved reports in the app and compare their results with
+    independent validation evidence. Stop on a mismatch or connection
+    failure. Obtain separate approval before sending real report results
+    to OCI. Then use one question from app-plan.md to verify a native tool
+    call. Check the actual report ID, arguments, row count and values
+    against the answer.
 
-    After I explicitly approve, update the existing report catalog and local
-    approval settings (such as settings.toml) for only that approved scope.
-    Record any required definition digests using the project's existing helper.
-    Preserve unrelated settings and leave unconfirmed items pending. Do not ask
-    me to edit JSON/TOML flags, calculate digests or run configuration scripts.
-    Show a concise summary of what you updated and run relevant offline checks.
-    If a required condition remains unresolved, explain it without bypassing it.
-
-    Start or refresh the app on localhost using app/.venv and the README's launch
-    command, and show me the browser URL. Reuse the project-root .env through the
-    app's runtime loader; do not inspect or print it or any credential files.
-    Verify that the approved reports are enabled. A pending-review screen is
-    not a passed live test.
-
-    Run both approved reports through the app before testing the agent. Compare
-    their row counts and values with the independent SQL checks defined in
-    app-plan.md and any recorded validation results in the project. Identify
-    the evidence used. If it is missing or no longer comparable, show me
-    the exact read-only validation SQL for approval before executing it through
-    lab_db. Do not expand the approved data scope. Stop and explain any mismatch
-    or connection failure before making a model request.
-
-    Choose one sample question from our application plan that an approved report
-    can answer. Submit it through the app to exercise the real OCI native tool-call
-    flow. Check the actual report ID, tool arguments, row count and report values
-    against the answer. Show the observed tool activity and evidence supporting
-    the answer. Do not substitute a mocked response or claim a check passed
-    without observing it.
-
-    If you cannot operate the browser, give me the exact clicks, sample question
-    and expected checks, then wait for my observations. If OCI session-token
-    authentication has expired, guide me through local browser reauthentication
-    without asking me to paste credentials. Summarize what passed, failed or
-    remains unverified. Stop after this one-question check.
+    If browser access is unavailable, give me the steps and wait for my
+    observations. If the OCI session expired, guide me through local
+    reauthentication. Report what passed, failed or remains unverified,
+    then stop.
     </copy>
     ```
 
-    After reviewing codex's response, codex should suggest a follow up prompt. If you approve the suggested updates, press tab to autofill the suggested follow-up prompt. Update the follow up prompt if needed with any tweaks you'd like to add. Confirm the final approval:
+    Review the documents and SQL Codex links. If you approve the proposed
+    scope and do not yet have a sample value for a lookup, paste this follow-up
+    into the same chat. Adjust it to reflect your decisions and approve only
+    the reports and checks you reviewed.
 
-    ![Codex Follow Up](images/codex-follow-up.png)
+    ```text
+    <copy>
+    I approve the report definitions, allowed parameters, output scopes,
+    and live report and independent SQL checks you just showed me.
+    I do not have a non-sensitive lookup sample yet. Validate the approved
+    aggregate report first. Keep the lookup and any unverified checks pending.
+    Record the approved scope in the local settings and summarize what passed.
+    Ask separately before sending real report results to OCI.
+    </copy>
+    ```
 
-    Open the review documents Codex links, confirm the business choices and reply to its scope-approval question. Codex should then record your approval and update the local settings for you. Follow any browser steps it provides and review the comparison before continuing. 
+    The screenshot shows the order-report example on macOS. Your report names
+    and business choices may differ.
 
-    > **Note**: This example illustrates one generated app on macOS. Your app, reports and results will reflect your approved data and plan.
+    ![Example approval follow-up in Codex](images/codex-follow-up.png)
 
     If validation stops because a sample value or review decision is missing, use the next prompt to complete the remaining checks. The prompts use your project files and approved reports, so you do not need to substitute the example app's table names or report IDs.
 
@@ -662,6 +617,29 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     Ask a natural language question against your data 
 
     ![Order Status](images/order-status.png)
+
+### Troubleshoot unavailable reports or chat failures
+
+If a report shows **Unavailable** or a chat request fails, send the exact
+message in the same Codex chat with this prompt:
+
+```text
+<copy>
+Find where this failed: report approval, pending validation, database
+setup or SQL, or the model call. Reuse recorded approvals and checks.
+For a pending check, explain what is missing and run any already-approved
+check. For a no-match lookup, use the non-sensitive sample I supplied and
+compare the app result with independent read-only SQL. If query cost is
+pending, explain the expected database work and whether any recorded
+requirement blocks execution. Keep unverified checks pending.
+
+For a runtime error, capture the redacted error code and fix the cause
+if you can reproduce it. If it does not recur, say so and make future
+errors diagnosable. Test the affected report locally before retrying chat.
+Use the recorded model-sharing scope for any live retry. Report what
+passed and what still needs a decision.
+</copy>
+```
 
 ## Learn More
 

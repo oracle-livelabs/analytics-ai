@@ -24,48 +24,62 @@ The data owner has approved a metadata scope. For live discovery, the MCP identi
 
     ```text
     <copy>
-    Create app-brief.md in this project root using the details below.
-    Keep unknown values marked pending; do not invent them. Include no passwords,
-    wallet contents, keys or tokens. Do not connect to the database, inspect
-    credentials, install packages or generate application code in this step.
-    If app-brief.md already exists, show proposed changes before replacing it.
-    Stop after creating or updating the brief so I can review it.
+    Help me plan a reporting app using the Oracle connection I just verified
+    through the lab_db MCP server. Save the result as app-brief.md in the
+    current workspace.
 
-    Application brief
-    Audience: [who will use the app]
-    Business outcome: [the decision or task to improve]
-    Question 1: [first business question]
-    Question 2: [second business question]
-    Out of scope: [excluded questions and actions]
-    MCP server: lab_db
-    Saved SQLcl connection: lab_reader
-    Database connection method: [TLS without a wallet, or mTLS with a wallet]
-    Runtime connection settings: [retain descriptor or wallet paths locally; no secrets]
-    Approved owner and objects: [exact names]
-    Permitted metadata: [columns, types, comments and constraints]
-    Permitted report outputs: [approved aggregate fields]
-    Excluded or sensitive fields: [list]
-    Row samples: [not approved, or specific permitted fields and limit]
-    OCI region: [value, or pending Lab 6]
-    OCI compartment OCID: [value, or pending Lab 6]
-    OCI model ID: [value, or pending Lab 6]
-    OCI model name: [exact model/version shown in the Console, or pending Lab 6]
-    OCI auth profile and method: [name/method only; no credentials, or pending Lab 6]
-    Data-owner review: [status]
+    Business questions (enter one or two, or leave blank for suggestions):
+
+    Audience and decision the report should support (leave blank if unsure):
+
+    Use the existing lab_reader session through lab_db. If the session is
+    closed, reconnect only to the saved lab_reader connection.
+
+    I authorize metadata discovery for application tables and views that
+    LAB_READER owns or has SELECT access to through a direct grant or an
+    enabled role, including objects owned by other schemas. Use Oracle
+    catalog metadata to identify those objects and their owners. You may
+    run read-only SELECT queries against the catalog for this purpose.
+    Exclude Oracle-maintained schemas and objects accessible only through
+    PUBLIC. A grant on one object does not authorize inspecting other
+    objects in its schema.
+
+    Use the authorized metadata to find sources relevant to my business
+    questions. Inspect object and column definitions, comments, keys,
+    and relationships where available. Report source names as OWNER.OBJECT.
+    Do not retrieve application rows, run report queries, or modify the
+    database. Keep sensitive fields out of proposed report outputs unless
+    I explicitly approve their use.
+
+    If I supplied questions, check whether the metadata supports them and
+    flag anything that needs validation. If I left them blank, suggest two
+    or three questions grounded in the available metadata and explain what
+    decision each could inform. Ask me to choose or refine a question.
+    Ask about the audience or decision only if it is still unclear, and
+    combine that with any question about what to report.
+
+    Write app-brief.md with the business outcome, audience, questions,
+    proposed report outputs and level of detail, source objects and fields,
+    and any exclusions. Distinguish relationships confirmed by metadata
+    from inferred joins. Record metric definitions and assumptions that
+    still need validation.
+
+    Refer to runtime settings by environment variable name. Use the
+    project’s existing names if defined. Otherwise use ORACLE_DSN,
+    ORACLE_USER, and ORACLE_PASSWORD for the database, and OCI_REGION,
+    OCI_COMPARTMENT_OCID, and OCI_MODEL_ID if the app needs OCI model
+    access. Discovery requires no runtime values. Keep actual values out
+    of the brief.
+
+    Stop after saving app-brief.md and summarizing any open decisions.
     </copy>
     ```
 
-    > **Note** To find the model id, navigate to Analytics & AI in the OCI console, select playground, choose the model you want to use, then view code
+    Paste the prompt into Codex.
 
-    ![Get Model OCID](images/model-view-code.png)
+    ![Project Brief](images/project-brief.png)
 
-    Scroll down until you find the model ocid
-
-    ![Model OCID](images/model-ocid.png)
-
-    Paste the prompt into Codex
-
-    ![App Brief](images/project-brief.png)
+    > **Note** The business questions and flow are for illustration purposes only; the flow will vary based on the data model and specific use case.
 
     Confirm that Codex created `app-brief.md` in the selected project and review its contents in the desktop client or your preferred editor. Your brief can retain pending values while you confirm access and model settings. Ask Codex to update them with verified values as you progress.
 

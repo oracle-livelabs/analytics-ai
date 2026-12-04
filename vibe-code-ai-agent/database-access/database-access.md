@@ -73,7 +73,13 @@ Wallet-free TLS is the default path for this workshop. Complete this task and Ta
 
 ## Task 3: Save and test a SQLcl connection
 
-1. Start SQLcl with `/nolog` as in Lab 1. At the `SQL>` prompt, save the wallet-free TLS connection as `lab_reader`. Replace `PASTE_FULL_TLS_CONNECTION_STRING_HERE` with the complete descriptor copied in Task 2, on a single line. Do not use a wallet-only TNS alias or run `set cloudconfig` for this route.
+1. Start SQLcl without connecting. 
+
+On Windows, run `sql -thin 'LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE'` in Git Bash as in Lab 1. 
+
+On macOS, run `"$HOME/tools/sqlcl/bin/sql" /nolog` in Terminal, using your actual SQLcl path if it differs. 
+
+At the `SQL>` prompt, save the wallet-free TLS connection as `lab_reader`. Replace `PASTE_FULL_TLS_CONNECTION_STRING_HERE` with the complete descriptor copied in Task 2, on a single line. Do not use a wallet-only TNS alias or run `set cloudconfig` for this route.
 
     ```sql
     connect -save lab_reader -savepwd LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE
@@ -93,7 +99,7 @@ Wallet-free TLS is the default path for this workshop. Complete this task and Ta
     </copy>
     ```
 
-3. Start a fresh SQLcl `/nolog` process and reconnect by saved name:
+3. Repeat the launch command from Step 1 to start a fresh SQLcl process, then reconnect by saved name:
 
     ```sql
     <copy>
@@ -117,7 +123,7 @@ Skip this task if you completed the wallet-free TLS path. Use it when the databa
 
     ![Download Wallet](images/download-wallet.png)
 
-3. Start SQLcl with `/nolog`. Replace the ZIP path and alias below with your values, then save the restricted connection:
+3. Start SQLcl using the launch command for your OS in Task 3, Step 1. Replace the ZIP path and alias below with your values, then save the restricted connection:
 
     ```sql
     set cloudconfig /Users/YOUR_USER/adb-wallets/agent-lab/Wallet_YOUR_DATABASE.zip
