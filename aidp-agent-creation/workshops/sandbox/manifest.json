@@ -1,0 +1,42 @@
+{
+  "workshoptitle": "Build and Deploy Agents in Oracle AI Data Platform",
+  "help": "livelabs-help-analytics_us@oracle.com",
+  "tutorials": [
+    {
+      "title": "Introduction",
+      "description": "Learn how this lab will teach you about the agent creation lifecycle in AIDP",
+      "type": "livelabs",
+      "filename": "../../introduction/introduction.md"
+    },
+    {
+      "title": "Lab 1: Access AIDP and Prepare Data",
+      "description": "Create the agent_data_assets catalog with the acme_expenses and sales_review schemas, upload four managed tables, and index the expense policy.",
+      "type": "livelabs",
+      "filename": "../../environment-setup/environment-setup.md"
+    },
+    {
+      "title": "Lab 2: Build the Expense Review Agent in Visual Builder",
+      "description": "Connect five tools, review Jordan’s expenses, and trace the answer back to the claims and policy.",
+      "type": "livelabs",
+      "filename": "../../visual-agent/visual-agent.md"
+    },
+    {
+      "title": "Lab 3: Build the Weekly Business Review Agent in the Code Editor",
+      "description": "Run the weekly review agent and find the accounts behind its renewal figures.",
+      "type": "livelabs",
+      "filename": "../../code-agent/code-agent.md"
+    },
+    {
+      "title": "Lab 4: Deploy the Agents and Register Them in the AI Registry",
+      "description": "Deploy each project and register the card you’ll select in Agent Hub.",
+      "type": "livelabs",
+      "filename": "../../ai-registry/ai-registry.md"
+    },
+    {
+      "title": "Lab 5: Use Agents in Agent Hub",
+      "description": "Look up a hotel claim, explore spending by month, and compare two weeks of renewal risk.",
+      "type": "livelabs",
+      "filename": "../../agent-hub/agent-hub.md"
+    }
+  ]
+}
