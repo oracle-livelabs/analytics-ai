@@ -112,8 +112,12 @@ This is a native Windows Python environment: its directory is `Scripts`, not `bi
     For the optional mTLS route also include ADB_WALLET_DIR
     and ADB_WALLET_PASSWORD. Include empty OCI_REGION, OCI_COMPARTMENT_ID,
     OCI_MODEL_ID, OCI_MODEL_NAME,
-    OCI_CONFIG_PROFILE and OCI_AUTH_METHOD entries for later OCI model setup;
-    leave them optional for the database-only check. Document that ADB_DSN is the full TLS descriptor for
+    OCI_CONFIG_PROFILE and OCI_AUTH_METHOD entries for later OCI model setup.
+    Support exactly api_key and security_token as OCI_AUTH_METHOD values and
+    document them in .env.example and the README. Reject other values with a
+    clear configuration error. Require the method only for OCI model calls,
+    not for the database-only check.
+    Document that ADB_DSN is the full TLS descriptor for
     wallet-free TLS, or the TNS alias for mTLS. Include no real credentials.
     Use python-dotenv to load the project-root .env by an explicit path resolved
     from the source location, not the current working directory. Disable variable
@@ -161,7 +165,9 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     | `OCI_MODEL_ID` | Exact identifier for the selected model |
     | `OCI_MODEL_NAME` | Exact model name/version shown in the Console |
     | `OCI_CONFIG_PROFILE` | Local OCI configuration profile name |
-    | `OCI_AUTH_METHOD` | Authentication method supported by the generated loader, matching the selected profile |
+    | `OCI_AUTH_METHOD` | `api_key` (default): OCI API-signing-key profile; or `security_token`: temporary browser-authenticated OCI CLI session profile |
+
+    Use these exact lowercase values. `OCI_AUTH_METHOD` is a setting defined by your generated app, not an OCI SDK configuration-file field. Choose `api_key` for the main workshop path, using the profile that references your local API signing key. Choose `security_token` only for the alternative session-authentication path; the app must use `SecurityTokenSigner`, and the session must still be valid. Task 4 covers both setup paths. You can leave this blank until then; it is not required for the database-only check.
 
     If these placeholders are missing, ask Codex to add them to `.env.example` and document them in the README without reading or modifying your populated `.env`; then add the missing entries to `.env` locally. No model-family or API-format variable is needed: Codex verifies those implementation details from the model ID/name during OCI setup. Keep OCI signing keys and session tokens in the OCI profile store, outside `.env`.
 

@@ -45,6 +45,8 @@ Ask a natural-language question and review the answer alongside its supporting r
 
 Your application contains a report browser, question input, evidence-based answers, and a visible tool activity panel. The model selects a report ID from a reviewed catalog. Application code runs its fixed SQL through python-oracledb and returns bounded results. The model does not receive an arbitrary SQL execution tool.
 
+    > **Note** Due to the non-deterministic nature of application generation with generative AI, your final application might look different. This workshop is meant to show how to create your own application vs sharing a pre-built application. 
+
 ## Notional solution architecture
 
 ![Notional architecture showing Codex and local SQLcl MCP for development, and a local Python app connecting independently to Autonomous AI Database and OCI Generative AI at runtime](images/solution-architecture.svg)
