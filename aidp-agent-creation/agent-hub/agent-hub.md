@@ -76,7 +76,23 @@ TODO add example queries for both agents.
 
 ## Task 2: Explore Agent Hub
 
-1. 
+1. On the sidebar of Agent Hub, select **Registry**. 
+
+2. On the **Agents** tab you can view all registered agents you have access to use in Agent Hub. On the **Topics** tab you can group agents into topics, and give users access to topics, rather than managing access to individual agents. This is a useful way to organize access for different personas that will be using the Agent Hub. For example, the weekly business review agent could be placed alongside other agents in a topic called **Executive Review** that contains all agents used by management to review the business.
+
+ADD IMAGE
+
+3. In the bottom corner, select your username then **Administration**.
+
+ADD IMAGE
+
+4. As an Agent Hub administrator, you can manage settings for the orchestrator model, which is the model used to delegate questions to the correct agent for the job. You can choose the model used by the orchestrator, and the region it is called from. You can also set guardrails for the orchestrator and set permissions related to the Topics feature. 
+
+ADD IMAGE
+
+5. You have now completed this LiveLab workshop! Feel free to continue exploring these features of AIDP by calling the agents you created, or experimenting with creating new agents.
+
+ADD IMAGE
 
 ## Learn More
 
