@@ -1,88 +1,108 @@
-# Deploy Both Agents and Register Them in AI Registry
+# Deploy Agents and Register Them in AI Registry
 
 ## Introduction
 
-So far, you’ve used both agents in the Playground. In this lab, you’ll give each one a name and description that someone in Agent Hub will recognize. Then you’ll deploy the agents to your AI compute and register their cards in AI Registry. In Lab 4, you’ll use those same cards to start a chat.
+So far, you’ve developed both agents and tested them in the Playground. In this lab, you will configure the agent cards, which are used to adverdise the capabilities of an agent so that human users or other agents understand how to use them. Then you will deploy the agents and register them in the AI Registry so that they can be called through the Agent Hub in the next lab
 
-Estimated Time: 25–35 minutes
+The AI Registry is a repository for controlling access to agents. Those deployed in AIDP, as well as external agents deployed elsewhere can be registed in the AI Registry as long as they cohere to A2A protocol and advertise an agent card. Permissons for agents are defined in the AI Registry, then users call them from the Agent Hub.
+
+Estimated Time: 10 minutes
 
 ### Objectives
 
-- Describe what each agent can do on its agent card.
-- Deploy the two projects and find their endpoint URLs.
-- Register each agent and match its card to the project you deployed.
+- Create agent cards that describe the capabilites of each agent.
+- Deploy the two agents and review their details.
+- Register each agent to the AI Registry.
 
 ### Prerequisites
 
-Complete the Playground exercises in Labs 1 and 2 and use the same workspace and reservation account. To deploy, your account needs at least **MANAGE** on each workspace agent and **USE** on the AI compute. To register the agents, it also needs at least **USE** for agents in AI Registry.
+- Completion of the previous labs.
 
-## Task 1: Prepare the Two Agent Cards
+## Task 1: Prepare Agent Card and Deploy the Expense Agent
 
-1. In your workspace, open `expense_agent`. In the upper-right toolbar, select **Edit agent metadata**, the card icon beside **Actions**. In **Edit agent card**, leave **Table** selected so you can edit **Basic details**.
+1. From the homepage, select **Agents** then `expense_agent`. In the upper-right toolbar, select the icon to **Edit agent metadata**, the card icon beside **Actions**.
 
-2. Give the expense card the name and description in the first row, or use wording that describes what your agent does. Include your reservation’s naming suffix if you were assigned one. Keep the version already on the card, or enter `1.0.0` if the field is empty. Note the name and version so you can recognize the card later.
+ADD IMAGE
 
-    | Workspace project | Suggested card name | Description |
+2. Add the following **Name**,  **Description**, and **Version** to the agent card.
+
+    | Name | Description | Version |
     | --- | --- | --- |
-    | `expense_agent` | Expense Review Agent | Reviews ACME expense claims against policy and summarizes claimed spending by period. |
-    | `WeeklyBusinessReview` | Weekly Business Review | Shows weekly Enterprise sales pipeline by stage and identifies accounts with Medium or High renewal risk for a selected region and week. |
+    | Expense Review Agent | Reviews ACME expense claims against policy and summarizes claimed spending by period. | 1.0 |
 
-3. Under **Agent skills**, expand the existing skill or select **Add a skill**. Fill in the expense column below and select **Save**. A skill on the card describes something the agent already does.
+ADD IMAGE
 
-    | Card field | Expense agent | Weekly review agent |
+3. Under **Agent skills**, select **Add a skill** twice. Fill in the following information for the two agent skills. Optionally add examples of queries that exhibit the two skills, as these are helpful for understanding how to use them. Select **Save**.
+
+    | Skill name | Skill ID | Description | Tags |
+    | --- | --- | --- | --- |
+    | `Review expense claims` | `review_expenses` | `Review weekly sales and renewals` | `expenses, policy` |
+    | TODO add analytics skill name | todo add analytics skill id | todo add analytics skill description | todo add analytics skill tag |
+
+ADD IMAGE
+
+4. Select **Deploy**. For **Active AI Compute** select **workshop_compute**. Leave the other settings untouched and select **Deploy**.
+
+ADD IMAGE
+
+5. After a few moments the deployment will complete. Select the **Details** tab to view the URLs you can use to call the agent. The agent card endpoint is used to discover the agent capabilities you added to the agent card, while the chat endpoint is used to talk to the agent and the A2A endpoint is used for other agents to talk to it.
+
+ADD IMAGE
+
+6. Interactions that user's have with the deployed agent can be viewed on the **Sessions** tab, while metrics related to performance and token usage can be viewed on the **Metrics** tab.
+
+ADD IMAGE
+
+## Task 2: Prepare Agent Card and Deploy the Weekly Business Review Agent
+
+1. Open the `WeeklyBusinessReview` agent. In the upper-right toolbar, select the icon to **Edit agent metadata**, the card icon beside **Actions**.
+
+2. Add the following **Name**,  **Description**, and **Version** to the agent card.
+
+    | Name | Description | Version |
     | --- | --- | --- |
-    | Skill name | `Review expense claims` | `Review weekly sales and renewals` |
-    | Skill ID | `review_expenses` | `weekly_business_review` |
-    | Description | `Check a claim against ACME policy using its expense date and evidence snapshot.` | `Summarize a regional Enterprise pipeline and identify the accounts behind renewal exposure.` |
-    | Tags | `expenses, policy` | `pipeline, renewals` |
+    | Expense Review Agent | Reviews ACME expense claims against policy and summarizes claimed spending by period. | 1.0 |
 
-4. Open `WeeklyBusinessReview` and select the same card icon. Use the weekly review row from step 2 for the card and the weekly review column from step 3 for the skill. Select **Save** and note this card’s name and version too.
+ADD IMAGE
 
-    ![Edit agent card with the weekly review skill name, ID, description, and tags filled in](images/weekly-agent-card.jpg)
+3. Under **Agent skills**, select **Add a skill** once. Fill in the following information for the agent skill. Optionally add examples of queries that exhibit the skill, as that is helpful for understanding how to use it. Select **Save**
 
-## Task 2: Deploy the Two Agent Projects
+    | Skill name | Skill ID | Description | Tags |
+    | --- | --- | --- | --- |
+    | `Review weekly sales and renewals` | `weekly_business_review` | `Summarize a regional Enterprise pipeline and identify the accounts behind renewal exposure.` | `pipeline, renewals` |
 
-1. Open `expense_agent` in your workspace. Select **Deploy** in the upper right. In **Deploy Agent**, open **Active AI compute** and select the assigned compute, usually `workshop_ai_compute`.
+4. Select **Deploy**. For **Active AI Compute** select **workshop_compute**. Leave the other settings untouched and select **Deploy**. Wait for the deployment to complete, then optionally review the details of the deployed agent.
 
-2. Under **Authorize using**, leave **AIDP** selected. Both projects use this setting in the reservation. The screenshot shows the dialog for the weekly review project.
-
-    ![Deploy Agent dialog for the weekly review project with workshop AI compute and AIDP selected](images/deploy-weekly-agent.jpg)
-
-3. Select **Deploy** and open **Details**. When the toolbar changes to **Redeploy**, look under **Basic details** for **Status** of **DEPLOYED**. If the page still shows the earlier status, reload it and reopen **Details**. Under **Deployment configuration**, you should see your **Deployed AI Compute** and **Yourself** for **Run as** in this reservation.
-
-4. Copy the **Id** from **Basic details** into your notes. You’ll see it again after `/agentendpoint/` in the **Chat endpoint URL**, **A2A endpoint URL**, and **Agent card URL**. The card URL gives you a way to recognize your deployment if someone else uses a similar card name.
-
-    ![Deployed expense project showing its active AI compute, Run as identity, and three endpoint URLs](images/deployed-expense-agent.jpg)
-
-5. Repeat steps 1–4 for `WeeklyBusinessReview`, using the same AI compute. Record its agent ID alongside its card name. Each project gets its own endpoint.
-
-    If you change either project after deployment, save your edits and select **Redeploy**. This publishes your changes at the same endpoint.
+ADD IMAGE
 
 ## Task 3: Register Both Deployed Agents
 
-1. Select **AI Registry** in the Workbench navigation and open **Agents**. If you see a card with the name you chose, open it. Compare the agent ID in the card URL with the ID in your notes. A match means your project is already registered. Continue with whichever project still needs a card.
+1. Select **AI Registry** from the sidebar. This opens the **Agents** tab of the registry. You will only be registering agents, but MCP servers and credentails used for external agent access can also be registered.
 
-2. Select **Register**, then **Agent**. The **Register agent** dialog opens with **Local agent** selected. Both agents were built and deployed in this AIDP instance.
+ADD IMAGE
 
-3. Choose your workspace and the `expense_agent` project, then select **Next**. In **Details view**, look for the card name and version from Task 1 and your expense agent ID in the URL. Select **Register**.
+2. Select **Register** in the top right corner, then **Agent**. 
 
-4. Repeat for the weekly review. You’ll select `WeeklyBusinessReview` in the **Agent** list, then see its card name on the next screen. If you used the examples, that’s **Weekly Business Review**, with the skill **Review weekly sales and renewals**. Select **Register**.
+ADD IMAGE
+
+3. In the popup window, keep **Local Agent** selected. Make sure **workshop_workspace** is selected and select the `expense_agent`. Select **Next**.
+
+ADD IMAGE
+
+4. You will see a preview of the agent card. Confirm that everything looks right and select **Register**. The agent will appear in the registry.
+
+ADD IMAGE
+
+5. Repeat the same steps for the `WeeklyBusinessReview` agent. Select **Register** and **Agent**, then choose `WeeklyBusinessReview` and **Next**. Review the agent card and select **Register**.
 
     ![Weekly Business Review local agent ready to register, with card version, description, and skill](images/register-weekly-agent.jpg)
 
-    If a project is missing from the **Agent** list, open its **Details** tab and confirm **DEPLOYED** and a populated **Agent card URL**. Then recheck the workspace selection. If the registration action is unavailable, ask the facilitator to verify your registry permissions.
+6. When finished you should see both agents in the AI Registry. If you intended for other users to use the agent, you could select the three dots on the agent, choose **Edit Permissions**, then provide the required permissions.
 
-## Task 4: Verify the Registry Entries
+ADD IMAGE
 
-1. On the **Agents** tab in **AI Registry**, use **Filter agents** to find the expense card. Open it and look at the description, creator, source, and version. If the card hasn’t appeared yet, reload the page.
 
-2. Match the ID in the card URL to the expense deployment ID you saved. Do the same for the weekly review. You now have the names of the two cards you’ll select in Agent Hub.
-
-    ![Workbench AI Registry with the Expense Review Agent and Weekly Business Review cards](images/both-registered-agents.jpg)
-
-3. Use your reservation account for **Lab 4**. It needs access to Agent Hub, at least **READ** for agents in AI Registry, and **USE** on each individual card. If either card is missing in Hub, your facilitator can check **Actions**, then **Edit permissions** on that card for your user or role.
-
-Continue to **Lab 4** to try each agent in its own chat.
+Your agents are now ready to be called from the Agent Hub.
 
 ## Learn More
 

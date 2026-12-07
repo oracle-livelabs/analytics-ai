@@ -2,33 +2,33 @@
 
 ## Introduction
 
-In this lab, you’ll use the two agents you registered as someone on the expense or sales team would. First you’ll review Maya Chen’s hotel claim and see what the reviewer still needs from her. Then you’ll open the weekly sales dashboard and change the reporting week to find out why the amount at risk dropped in APAC.
+In this lab, you’ll use the two agents you registered as someone on the expense or sales team would. You will learn how the Agent Hub works as an interface for business users to call agents from. Agent Hub intelligently routres requests to the best agent for the job, meaning that business users do not need to understand the agents and their capabilities, they just need to ask their question and the proper agent will answer it.
 
-Estimated Time: 25–35 minutes
+Agent Hub supports the A2UI protocol, which allows for the generation of rich output such as tables and charts. Both agents you created support generation of this output.
+
+Estimated Time: 30 minutes minutes
 
 ### Objectives
 
-- Start a chat from a registered agent’s card.
-- Find the expense claim and policy passage behind a review, then explore spending by month.
-- Change a dashboard filter and use the account details to explain a change in renewal risk.
+- Access Agent Hub from the AIDP Heompage.
+- Ask questions and have agent hub intelligently route them to the correct agent.
+- Explore the Agent Hub and understand its capabilities.
 
 ### Prerequisites
 
-Complete Lab 3 and have both registered card names handy. Sign in with the reservation account that can use those cards. The agents run on AI compute and use your Spark cluster to read the tables.
+- Completion of the previous labs.
 
-## Task 1: Find Your Expense Review Agent
+## Task 1: Access the Agent Hub and Ask Questions
 
-1. Return to the home page of your reservation's AIDP instance. On the **Experience Agent Hub** tile, select **Open Agent Hub**. If prompted to sign in, use your Workbench reservation account. Keep the Workbench tab available so you can compare the registered card names.
+1. Return to the homepage of your AIDP instance. Find the tile that says **Experience Agent Hub** and select **Open Agent Hub**. You may be prompted to sign in, if so use the same credentials you use to sign into OCI for your reservation.
 
-2. In Agent Hub, select **Registry**, then **Agents**. Look for your expense card by the name and description you entered in Lab 3. The example is **Expense Review Agent**.
+ADD IMAGE
 
-    ![Agent Hub Registry listing the Expense Review Agent and Weekly Business Review](images/hub-registered-agents.jpg)
+2. When the page loads, you will see the Agent Hub chat interface. The chat interface supports audio input. You can also select the plus icon to add a file to your query or explicity choose the agent you want to query. The badge icon allows you to toggle between **Ask for approval**, where Agent Hub will get your approval before sending your query ahead to the agent it has identified as being best for your question, or **Approve for me**, where it sends your query to an agent without asking.
 
-3. Select the expense card. When the chat opens, look for its name beside the **@** symbol in the prompt field. Questions in this chat go to the expense agent. You’ll open a separate chat for the weekly review.
+ADD IMAGE
 
-## Task 2: Check a Claim and Its Policy Evidence
-
-1. Paste the question below into the expense chat and select **Send**. The date picks out Maya’s hotel stay. `INITIAL` asks the agent to use the evidence available at first review.
+3. Lets ask a question. Paste the question below into the chat and send it. If you have **Ask for approval** selected, once Agent Hub chooses the epxnese agent, you will have to approve its use. For users without deep knowledge of avaiabale agents, **Approve for me** is the best option.
 
     ```text
     <copy>
@@ -36,13 +36,11 @@ Complete Lab 3 and have both registered card names handy. Sign in with the reser
     </copy>
     ```
 
-2. Give the agent a few minutes to look up the claim and policy. When the dashboard appears, look for Maya Chen (`E2000`), one lodging claim (`X2026-00287`), and **USD 245.00** claimed. The policy source should show **ACME-EXP-2.0**, effective January 1, 2026, and `acme-expense-policy.pdf`.
+ADD IMAGE
 
-    If Hub shows **Chat runtime error**, give the request time to finish. Select **Registry**, then reopen the original conversation under **Chats** by the first words of your question. A completed dashboard may be waiting in the saved chat.
+4. After a few minutes, Agent Hub will give a response. Select the arrow next to ___ to view the steps taken to generate the answer, including routing the task to the agent and the agent processing the question.
 
-    ![Expense Review in Agent Hub showing Maya Chen, the INITIAL evidence scope, USD 245, and the policy PDF](images/maya-claim-review.jpg)
-
-3. Scroll to the rule details and find **LODGE-01**. Maya booked through the travel portal and has an itemized receipt. What’s still missing? The `INITIAL` record shows `UNKNOWN` for the upgrade preapproval and an empty approval reference. **Needs information** tells the reviewer to ask for the record showing the upgrade was approved before the cost was incurred.
+ADD IMAGE
 
 4. Stay in the same chat. This time, ask for monthly spending across all employees.
 
@@ -52,17 +50,13 @@ Complete Lab 3 and have both registered card names handy. Sign in with the reser
     </copy>
     ```
 
-5. Look at the dates and snapshot above the chart. For May 1 through October 31 using `INITIAL`, you should see **5,000 claims**, **USD 568,394.55** claimed, and **6 of 6 groups displayed**. Scroll to the table and find `2026-09`. September accounts for **982 claims** and **USD 111,062.07** of that total.
+ADD IMAGE
 
-    ![Monthly claimed spending dashboard showing six months of INITIAL claims and total spend of USD 568,394.55](images/monthly-expense-dashboard.jpg)
+5. Notice how the output from the two queries includes tables/charts. This rich output is generated using the A2UI protocol. 
 
-6. If you’d like to try an employee lookup, return to **Registry** and select the expense card to start a fresh chat. Ask `Before reviewing any October 2026 expenses, search the employee directory for Alex Morgan. List the matching employee IDs and ask me which one to review.` Two employees share that name, `E2008` and `E2009`. The agent should ask which one you have in mind.
+ADD IMAGE
 
-## Task 3: Identify the Accounts Behind Renewal Exposure
-
-1. Return to **Registry** and open **Agents**. Select your weekly review card. If you used the example name, choose **Weekly Business Review**. This opens a chat with the sales agent.
-
-2. Start with North America so you can see what changes when you switch regions. Include the words `interactive dashboard` in this agent’s request.
+6. Select the plus icon in the top corner next to **New Chat**. In the fresh chat ask the following question. The Agent Hub should route the request to the weekly business review agent.
 
     ```text
     <copy>
@@ -70,54 +64,19 @@ Complete Lab 3 and have both registered card names handy. Sign in with the reser
     </copy>
     ```
 
-3. In the heading, find **North America Enterprise** and the week of July 27. The three cards show **USD 10,800,000** in pipeline including Closed Won, **21 opportunities**, and **USD 6,150,000** in at-risk annual recurring revenue (ARR). The chart breaks down pipeline by stage. The grid below it shows the accounts whose Medium or High renewal risk contributes to that ARR.
+ADD IMAGE
 
-    ![Agent Hub interactive North America weekly review showing the three metrics, stage chart, and renewal accounts](images/weekly-na-pipeline.jpg)
+7. Review the output, again generated using the A2UI protocol.
 
-4. Leave **Week starting** at **2026-07-27**, change **Region** to **APAC**, and select **Apply filters**. The heading should now show APAC. For the same week, you’ll see **USD 5,750,000** in pipeline across **13 opportunities** and **USD 4,050,000** in at-risk ARR.
+ADD IMAGE
 
-5. On the APAC result, select **Review renewal risk**. The region and week carry over. Read the **Reason** column for **Account G** (USD 2,600,000) and **Account E** (USD 1,450,000). An integration issue delayed expansion for G, and engagement from E’s champion fell. Together the two accounts explain the full **USD 4,050,000**.
+8. Optionally continue asking questions. You can use the following example questions:
+TODO add example queries for both agents.
 
-    ![APAC July renewal dashboard showing Account G and Account E, their reasons, and USD 4,050,000 at risk](images/weekly-apac-july-renewals.jpg)
 
-6. On the newest dashboard, leave **Region** at **APAC**, change **Week starting** to **2026-08-03**, and select **Apply filters**. Which account dropped out of the grid? For August 3–9, only **Account G** appears, with **USD 2,600,000** at risk and **115 days** to renewal. In `renewal_accounts`, Account E’s August record shows Low risk. That takes its **USD 1,450,000** out of the at-risk total. You can compare both weeks with the APAC rows in setup, Task 6.
+## Task 2: Explore Agent Hub
 
-    ![APAC August renewal dashboard showing Account G as the sole medium-risk account with USD 2,600,000 at risk](images/weekly-apac-august-renewals.jpg)
-
-## Task 4: Compare a Typed Follow-Up with a Dashboard Action
-
-1. Return to July’s APAC renewal view by typing a question in the weekly review chat. This time you’ll supply the region and week yourself.
-
-    ```text
-    <copy>
-    Show an interactive dashboard of renewal risk for APAC Enterprise for the week of July 27, 2026.
-    </copy>
-    ```
-
-2. You should see the July dates and both accounts again. The dashboard buttons send the selected region and week for you. Include both when typing a follow-up so the agent can find the same records. With only “that same week,” it may fall back to the latest North America snapshot.
-
-3. Now try a week outside the two reporting periods in the sales tables.
-
-    ```text
-    <copy>
-    Show the APAC review for the week of October 5, 2026.
-    </copy>
-    ```
-
-4. Look for the message that there’s no APAC snapshot for October 5 and the list of weeks you can choose. The tables cover the weeks starting July 27 and August 3 for North America, EMEA, and APAC. Without an October snapshot, the agent has no renewal balance to report for that week.
-
-You’ve used one agent to identify the approval record a reviewer should ask Maya for and another to explain why APAC’s renewal exposure fell. If you’d like to explore further, choose EMEA in the weekly dashboard or ask the expense agent for a spending breakdown by department.
-
-## Troubleshooting
-
-| Symptom | What to check |
-| --- | --- |
-| An agent is missing in Hub. | Confirm the instance and signed-in account. Check the registered card name in Workbench. The facilitator can verify Hub access, registry **READ**, and **USE** on the individual agent. |
-| A response comes from the wrong agent. | Return to **Registry**, choose the intended card, and start its chat before sending the prompt. |
-| You see text or raw component data in place of the dashboard. | Open a chat from the intended card. For expenses, try the dashboard question in Task 2 and check the Lab 1 formatter in the Playground trace. For the weekly review, include `interactive dashboard` and check that the deployed project uses the Lab 2 Python file. After a project change, redeploy and try a fresh Hub chat. |
-| Hub reports **Chat runtime error**. | Give the request time to finish, select **Registry**, then reopen the same conversation under **Chats**. If there’s still no result, resend the question once with its dates and filters. |
-| The week or region differs from your selection. | On the newest dashboard, choose both values and select **Apply filters**. For a typed question, include the region and week in the message. |
-| An agent reports a retrieval failure. | Check its deployment and compute. For a policy lookup, check that ingestion succeeded. For a weekly review, check the Spark cluster ID and confirm the sales tables are readable using the setup notebook. |
+1. 
 
 ## Learn More
 
