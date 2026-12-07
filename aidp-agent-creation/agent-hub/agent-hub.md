@@ -2,16 +2,16 @@
 
 ## Introduction
 
-In this lab, you’ll use the two agents you registered as someone on the expense or sales team would. You will learn how the Agent Hub works as an interface for business users to call agents from. Agent Hub intelligently routres requests to the best agent for the job, meaning that business users do not need to understand the agents and their capabilities, they just need to ask their question and the proper agent will answer it.
+In this lab, you’ll use Agent Hub to ask an expense question and a sales question. Agent Hub uses the registered agents’ descriptions and skills to select an agent for each request.
 
 Agent Hub supports the A2UI protocol, which allows for the generation of rich output such as tables and charts. Both agents you created support generation of this output.
 
-Estimated Time: 30 minutes minutes
+Estimated Time: 30 minutes
 
 ### Objectives
 
-- Access Agent Hub from the AIDP Heompage.
-- Ask questions and have agent hub intelligently route them to the correct agent.
+- Open Agent Hub from the AIDP homepage.
+- Ask a question and check which agent handled it.
 - Explore the Agent Hub and understand its capabilities.
 
 ### Prerequisites
@@ -20,15 +20,21 @@ Estimated Time: 30 minutes minutes
 
 ## Task 1: Access the Agent Hub and Ask Questions
 
-1. Return to the homepage of your AIDP instance. Find the tile that says **Experience Agent Hub** and select **Open Agent Hub**. You may be prompted to sign in, if so use the same credentials you use to sign into OCI for your reservation.
+1. Return to the homepage of your AIDP instance. Find the tile that says **Experience Agent Hub** and select **Open Agent Hub**. If the sign-in page offers an active OCI session, select your workshop user. Otherwise, sign in with the same user you used for the AIDP workshop.
 
-ADD IMAGE
+    ![AIDP home page with the Experience Agent Hub tile and Open Agent Hub button](images/open-agent-hub.jpg)
 
-2. When the page loads, you will see the Agent Hub chat interface. The chat interface supports audio input. You can also select the plus icon to add a file to your query or explicity choose the agent you want to query. The badge icon allows you to toggle between **Ask for approval**, where Agent Hub will get your approval before sending your query ahead to the agent it has identified as being best for your question, or **Approve for me**, where it sends your query to an agent without asking.
+    If the loading indicator stays on screen after sign-in, refresh Agent Hub once. You can also return to the AIDP home page and select **Open Agent Hub** again. If the chat still does not open, stop here and contact the workshop administrator. Include the instance, region, and any error message you saw.
 
-ADD IMAGE
+2. In the chat composer, select the badge icon to review the approval modes. **Ask for approval** asks before editing content or invoking an API. **Approve for me** still asks for actions the Hub identifies as potentially unsafe. The microphone icon provides audio input.
 
-3. Lets ask a question. Paste the question below into the chat and send it. If you have **Ask for approval** selected, once Agent Hub chooses the epxnese agent, you will have to approve its use. For users without deep knowledge of avaiabale agents, **Approve for me** is the best option.
+    ![Approval menu in the Agent Hub chat composer showing both approval modes](images/hub-chat-controls.jpg)
+
+    To select an agent directly, open **Attach** (the plus sign) and choose **Choose an agent**. In **Agents Suggestions**, select a registered agent to add its name to the composer. **Upload files** is also available in the Attach menu.
+
+    ![Registered Expense Review Agent and Weekly Business Review Agent in the Hub agent picker](images/choose-registered-agent.jpg)
+
+3. To let Agent Hub choose an agent, start with an empty composer and no agent selected. Paste the question below and send it. If a request to invoke **Expense Review Agent** appears, approve it. To direct a request to that agent yourself, choose it from **Attach** and look for the `@Expense Review Agent` chip before sending.
 
     ```text
     <copy>
@@ -36,13 +42,19 @@ ADD IMAGE
     </copy>
     ```
 
-ADD IMAGE
+    ![Maya’s one-day INITIAL claim review request in the Agent Hub chat](images/maya-request.jpg)
 
-4. After a few minutes, Agent Hub will give a response. Select the arrow next to ___ to view the steps taken to generate the answer, including routing the task to the agent and the agent processing the question.
+4. While the request is running, select the chevron beside **Thinking...** to expand progress. Inspect any events that appear. If it stays empty, the panel gives you no routing or tool activity to verify.
 
-ADD IMAGE
+    ![Expanded Thinking... progress on a running weekly request, with no tool events displayed](images/hub-response-progress.jpg)
 
-4. Stay in the same chat. This time, ask for monthly spending across all employees.
+    If the request stays on **Thinking...** or the conversation goes blank, reopen that chat once from **Chats** and check its history. If the result is still missing, record the prompt, time, and any error message for the workshop administrator. You can continue with the other exercises.
+
+    When a reply arrives, check it against the source data. Maya Chen (`E2000`) has one INITIAL claim on October 6, `X2026-00287`, for USD 245.00. The receipt is attached and itemized. The upgrade preapproval is `UNKNOWN`, so the review should ask for the approval record.
+
+    ADD IMAGE
+
+5. Stay in the same chat. This time, ask for monthly spending across all employees.
 
     ```text
     <copy>
@@ -50,13 +62,13 @@ ADD IMAGE
     </copy>
     ```
 
+    ![Monthly spending prompt submitted in the same Agent Hub conversation](images/monthly-followup.jpg)
+
+6. The monthly chart should cover May through October. Across all six months, the INITIAL snapshot contains 5,000 claims totaling USD 568,394.55. Check the September row for 982 claims and USD 111,062.07.
+
 ADD IMAGE
 
-5. Notice how the output from the two queries includes tables/charts. This rich output is generated using the A2UI protocol. 
-
-ADD IMAGE
-
-6. Select the plus icon in the top corner next to **New Chat**. In the fresh chat ask the following question. The Agent Hub should route the request to the weekly business review agent.
+7. Select **New chat** in the left sidebar. In the fresh chat, send the question below without selecting an agent first. Check whether Agent Hub routes the request to **Weekly Business Review Agent**.
 
     ```text
     <copy>
@@ -64,35 +76,41 @@ ADD IMAGE
     </copy>
     ```
 
+    ![North America Enterprise review prompt in a new Agent Hub chat](images/weekly-new-chat.jpg)
+
+8. Check the dashboard’s region and reporting week. For North America, July 27–August 2, the pipeline including Closed Won is USD 10,800,000 across 21 opportunities. Medium and High renewal ARR is USD 6,150,000.
+
 ADD IMAGE
 
-7. Review the output, again generated using the A2UI protocol.
+9. To try another question with either agent, start a new chat and choose one of these prompts.
 
-ADD IMAGE
-
-8. Optionally continue asking questions. You can use the following example questions:
-TODO add example queries for both agents.
+    | Agent | Prompt | What to check |
+    | --- | --- | --- |
+    | Expense Review Agent | `Review the October 2026 expenses for Alex Morgan using INITIAL evidence.` | Two employees match, E2008 and E2009. The agent should ask which one to review. |
+    | Weekly Business Review Agent | `Show an interactive dashboard for APAC renewal risk for the week of August 3, 2026.` | Account G is the only Medium or High risk account, with USD 2,600,000 in renewal ARR. |
 
 
 ## Task 2: Explore Agent Hub
 
-1. On the sidebar of Agent Hub, select **Registry**. 
+1. Select **Registry** in the Agent Hub sidebar. On **Agents**, look for **Expense Review Agent** and **Weekly Business Review Agent**.
 
-2. On the **Agents** tab you can view all registered agents you have access to use in Agent Hub. On the **Topics** tab you can group agents into topics, and give users access to topics, rather than managing access to individual agents. This is a useful way to organize access for different personas that will be using the Agent Hub. For example, the weekly business review agent could be placed alongside other agents in a topic called **Executive Review** that contains all agents used by management to review the business.
+    ![Agent Hub Registry listing the two registered workshop agents](images/hub-registry-agents.jpg)
 
-ADD IMAGE
+2. Open **Topics** to inspect the topic list. Topics group agents for an audience, such as managers who use several agents for an executive review. An empty list shows **No items to display**. If your role permits it, **Add Topic** is available here. You can complete the exercise without creating a topic.
 
-3. In the bottom corner, select your username then **Administration**.
+    ![Topics tab showing zero topics and the Add Topic button](images/hub-registry-topics.jpg)
 
-ADD IMAGE
+3. If you have Agent Hub administrator access, select your username in the bottom corner, then **Administration**. If that option is unavailable, you can finish the workshop after visiting **Registry**.
 
-4. As an Agent Hub administrator, you can manage settings for the orchestrator model, which is the model used to delegate questions to the correct agent for the job. You can choose the model used by the orchestrator, and the region it is called from. You can also set guardrails for the orchestrator and set permissions related to the Topics feature. 
+    ![Profile menu with the Administration option](images/hub-administration-menu.jpg)
 
-ADD IMAGE
+4. Under **Orchestrator setup**, find **Runtime settings** and inspect the **Region** and **Model** fields. Under **Guardrails**, locate the controls for personally identifiable information, content moderation, and prompt injection detection. **Topic permissions** has a **Set permission** control. If a banner says the current execution configuration could not be loaded, the displayed values cannot confirm the active settings. This is a read-only exercise. Leave the settings as you found them.
 
-5. You have now completed this LiveLab workshop! Feel free to continue exploring these features of AIDP by calling the agents you created, or experimenting with creating new agents.
+    ![Orchestrator setup with runtime, guardrail, and topic permissions controls and a configuration loading warning](images/hub-administration-settings.jpg)
 
-ADD IMAGE
+5. To continue exploring, open **New chat**, choose **Weekly Business Review Agent** from **Attach**, and check that its name appears in the composer. You can now pose a question directly to that agent, such as the APAC renewal question in Task 1.
+
+    ![A new Agent Hub conversation with Weekly Business Review Agent selected in the composer](images/hub-selected-weekly-agent.jpg)
 
 ## Learn More
 

@@ -31,7 +31,7 @@ ADD IMAGE
 
     ![Create Agent project with Code builder, a dedicated workspace folder, and workshop AI compute selected](images/create-code-project.jpg)
 
-4. The project will open to the **Development** tab. Select the **Upload** icon. Use **Drop a file here or click to browse** to choose both the **agent.py** and **requirements.txt** file from your computer. They are included in the lab files (). Select **Upload**.
+4. Download the [Lab 3 agent project ZIP](files/lab-3-agent-project.zip?download=1) and unzip it on your computer. On the project’s **Development** tab, select the **Upload** icon. Choose **Drop a file here or click to browse**, select `agent.py` and `requirements.txt` from the extracted folder, then select **Upload**.
 
 ADD IMAGE
 
@@ -43,6 +43,8 @@ ADD IMAGE
 ## Task 2: Review Agent Code and Fill in Placeholders
 
 1. Now to review and edit the uploaded files. Select the **Agent.py** file to view it.
+
+ADD IMAGE
 
 2. There are two placeholder values at the top of the code that you must add. The first is **COMPARTMENT_OCID**. You can find this value in your LiveLab reservation login details.
 
@@ -110,6 +112,8 @@ ADD IMAGE
     ```
 
     You should see **No snapshot for APAC, 2026-10-05**, followed by the available regions and weeks. The sales tables cover the weeks starting July 27 and August 3 for APAC, EMEA, and North America.
+
+    ADD IMAGE
 
 6. Optionally continue testing the agent with the following queries:
 TODO ADD QUERIES
