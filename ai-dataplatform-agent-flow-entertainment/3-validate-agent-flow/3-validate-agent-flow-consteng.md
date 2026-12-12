@@ -34,6 +34,8 @@ The Playground is a built-in testing environment where you can create sessions a
 
 1. From the agent flow canvas, click **Playground** located just above the canvas. This reveals the Playground panel.
 
+    ![Agent Flow Playground](images/03-playground.png " ")
+
 2. Confirm that a session is selected. You can use the generated session or click **Create New Session**.
 
     ![Agent Flow Playground session ready](images/03-playground-session-ready-live.png " ")
@@ -59,8 +61,6 @@ The agent should:
 - Mention evidence such as fit score, risk level, current certifications, delivery history, unresolved NCRs, capacity, and missing information.
 - Separate factual evidence from its recommended next action.
 
-![Project recommendation prompt in the Playground](images/03-playground-prompt-project-recommendation-live.png " ")
-
 ![Project recommendation response in the Playground](images/03-playground-test-project-recommendation-live.png " ")
 
 > Observe the behavior: The agent uses structured SQL data to identify the recommended supplier, then explains the approval rationale with concrete evidence such as fit score, risk level, certifications, NCR history, and capacity. It does not invent supplier evidence that is not returned by the tools.
@@ -82,8 +82,6 @@ The agent should:
 - Mention whether any documentation follow-up is needed.
 - Clearly note if it uses a closest match when the exact supplier name does not appear in the data.
 
-![Supplier profile prompt in the Playground](images/03-playground-prompt-supplier-profile-live.png " ")
-
 ![Supplier profile response in the Playground](images/03-playground-test-supplier-profile-live.png " ")
 
 > Observe the behavior: The agent resolves a supplier-name question into structured supplier data, then explains profile evidence in business language. It preserves uncertainty when the exact user-entered name is not an exact database match.
@@ -104,8 +102,6 @@ The agent should:
 - Explain decision criteria for missing inspection reports, certifications, corrective action evidence, or other required documents.
 - Discuss when request-info, denial, or RFP escalation may be appropriate.
 - Avoid treating policy guidance as a specific supplier approval unless project or supplier facts are also provided.
-
-![Policy guidance prompt in the Playground](images/03-playground-prompt-policy-guidance-live.png " ")
 
 ![Policy guidance response in the Playground](images/03-playground-test-policy-guidance-live.png " ")
 
@@ -138,4 +134,4 @@ The agent successfully combined RAG, using internal procurement and compliance d
 
 * **Author** - Eli Schilling, Cloud Architect || Evangelist
 * **Contributors** - ONA Lab Engineering team
-* **Last Updated By/Date** - Eli Schilling, July 2026
+* **Last Updated By/Date** - Ley Sylvester, December 2026
