@@ -37,17 +37,19 @@ An AI Compute hosts your agent flows. You need an active AI Compute to test agen
 
     ![Screenshot of main navigation menu](images/01-navigate-nav-menu.png " ")
 
-3. Navigate **Analytics & AI** -> **AI Data Platform Workbench**.
+3. Navigate **Analytics & AI** -> **AI Data Platform**.
 
     ![Screenshot of link to AI Data Platform menu item](images/01-navigate-ai-data-platform.png " ")
 
-4. From the *List scope* menu, select the compartment assigned by the LiveLabs environment.
+4. Under **Applied filters**, verify that the compartment matches the one assigned by the LiveLabs environment. If a root compartment is displayed, click the compartment name, expand **LiveLabs**, and select your assigned compartment.
 
-5. Click the name of the AIDP instance to open the Workbench. The workbench opens in a new tab.
+    ![Assigned compartment and AIDP Workbench name](images/01-aidp-console-compart-consteng.png " ")
+
+5. Click the name of the AIDP instance to open the Workbench. The Workbench opens in a new browser tab.
 
     ![Assigned compartment and AIDP Workbench name](images/01-aidp-console-compartment-consteng.png " ")
 
-6. From the AIDP Workbench Home Page, select your workspace from the workspace drop-down.
+6. From the AIDP Home Page, select your workspace from the workspace drop-down.
 
     ![Use the drop-down menu to select your workspace](images/01-dashboard-select-workspace-consteng.png " ")
 
@@ -75,9 +77,7 @@ An AI Compute hosts your agent flows. You need an active AI Compute to test agen
     </copy>
     ```
 
-10. Use the default size of **1 OCPU** and **16 GB of RAM**.
-
-11. Click **Create**.
+10. Use the default size of **1 OCPU** and **16 GB of RAM**. Click **Create**.
 
     ![Create new AI compute dialog window](images/01-compute-create-instance-consteng.png " ")
 
@@ -87,7 +87,7 @@ An AI Compute hosts your agent flows. You need an active AI Compute to test agen
 
 An external catalog in AIDP enables the agent SQL tools to query the Autonomous AI Lakehouse database. For this workshop, these setup steps have already been completed for you: AI features have been enabled on the Workbench, the ALH instance has been provisioned, and an external catalog named with the **`vector_db_`** prefix has been created so the Workbench can discover and query the ALH data through agent SQL tools.
 
-1. From the AIDP Workbench Home Page, click **Master Catalog**.
+1. From the AIDP Home Page, click **Master Catalog**.
 
     ![Screenshot of AIDP workbench home page](images/01-aidp-master-catalog-consteng.png " ")
 
@@ -104,11 +104,14 @@ An external catalog in AIDP enables the agent SQL tools to query the Autonomous 
 
 A standard catalog in AIDP stores AI-related artifacts - volumes, tables, schemas, and knowledge bases. For this workshop, you'll be creating a new standard catalog.
 
-1. From the AIDP Workbench Home Page, click **Master Catalog**.
+1. From the AIDP Home Page, click **Data**, and click **Master Catalog**.
 
 2. Click **Create catalog** and provide the following:
 
     ![Master Catalog and Create catalog controls](images/01-catalog-create-button-consteng.png " ")
+
+    Select **Standard catalog**
+    ![Master Catalog and Create catalog controls](images/01-catalog-create-standard-consteng.png " ")
 
     **Catalog name**
     ```
@@ -232,31 +235,29 @@ Now we'll create the key asset that enables RAG. A Knowledge Base creates vector
     </copy>
     ```
 
-5. Leave the **Advanced Settings** as-is.
-
-6. Click **Create** and wait for the Knowledge Base to become **Active**.
+    Leave the **Advanced Settings** as-is. Click **Create** and wait for the Knowledge Base to become **Active**.
 
     ![Create a new knowledgebase in the catalog](images/01-catalog-create-kbase-consteng.png " ")
 
-7. Open the Knowledge Base details, click the **Data Source** tab, and click the **+** button.
+5. Open the Knowledge Base details, click **ce_kb**, then select **Data Source** tab, and click the **+** button.
 
     ![Open ce_kb details](images/01-catalog-kbase-active-consteng.png " ")
 
     ![Data Source add button](images/01-catalog-kbase-datasource-plus-consteng.png " ")
 
-8. Select the **`ce_volume`** volume and leave advanced settings as-is.
+6. Select the **`ce_volume`** volume and leave advanced settings as-is.
 
     ![Select ce_volume as the knowledge base data source](images/01-catalog-kbase-add-datasource-consteng.png " ")
 
-9. Click **Add**.
+7. Click **Add**.
 
     ![Add data source to knowledge base](images/01-catalog-kbase-add-button-consteng.png " ")
 
-10. Navigate to the **History** tab of your Knowledge Base. You should see a line entry with the operation name **"Update Knowledge Base"**. This step ingests the documents - chunking them, generating embeddings, and indexing the vectors.
+8. Navigate to the **History** tab of your Knowledge Base. You should see a line entry with the operation name **"Update Knowledge Base"**. This step ingests the documents - chunking them, generating embeddings, and indexing the vectors.
 
     ![Knowledge base ingestion succeeded](images/01-catalog-kbase-history-succeeded-consteng.png " ")
 
-11. Wait for the status to show **Succeeded** before moving on. This typically takes less than one minute since we're ingesting a small set of documents.
+9. Wait for the status to show **Succeeded** before moving on. This typically takes less than one minute since we're ingesting a small set of documents.
 
     > **What just happened?** The Knowledge Base chunked each document into smaller passages, generated vector embeddings for each chunk using an embedding model, and stored those vectors in an index. When the RAG tool receives a query, it converts the query into a vector, finds the most semantically similar chunks, and returns them as context for the LLM. This is how the agent can answer policy and definition questions grounded in your actual internal documents.
 
@@ -306,7 +307,6 @@ This task is optional and is primarily a data-validation checkpoint. Screenshots
     </copy>
     ```
 
-
     ![ADB SQL Workbench - paste & run query](images/01-adb-paste-query.png " ")
 
 8. The query result should show projects such as **Downtown Mixed-Use Tower**, **Harbor Seismic Retrofit**, and **North Campus Lab Expansion**.
@@ -337,4 +337,4 @@ In the next lab, you'll create the agent flow itself - building the Executor Age
 
 * **Author** - Eli Schilling, Cloud Architect || Evangelist
 * **Contributors** - ONA Lab Engineering team
-* **Last Updated By/Date** - Eli Schilling, July 2026
+* **Last Updated By/Date** - Ley Sylvester, December 2026

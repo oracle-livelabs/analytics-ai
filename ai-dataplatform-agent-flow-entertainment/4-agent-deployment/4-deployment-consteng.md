@@ -28,11 +28,11 @@ This lab assumes you have:
 
 1. From the agent flow page, click **Deploy** in the upper right corner.
 
-2. In the deployment dialog, confirm **AI Compute** is set to **`ce_compute`**. Leave **AIDP workbench** selected under **Authorize using** unless your instructor provides a different authorization approach.
+2. In the deployment dialog, confirm **AI Compute** is set to **`ce_compute`**. Leave **AIDP** selected under **Authorize using** unless your instructor provides a different authorization approach.
 
     ![Deploy Agent Flow dialog](images/04-deploy-agent-flow-dialog-live.png " ")
 
-3. Click **Deploy** and wait for the deployment to complete. Deployment is asynchronous, but it usually completes quickly. When deployment succeeds, the upper-right button changes from **Deploy** to **Undeploy**.
+3. Click **Deploy** and wait for the deployment to complete. Deployment is asynchronous, but it usually completes quickly. When deployment succeeds, the upper-right button changes from **Deploy** to **Redeploy**.
 
 ## Task 2: Retrieve the Chat Endpoint URL
 
@@ -80,4 +80,4 @@ The Construction Procurement Evaluation Agent is now a production-ready service 
 
 * **Author** - Eli Schilling, Cloud Architect || Evangelist
 * **Contributors** - ONA Lab Engineering team
-* **Last Updated By/Date** - Eli Schilling, July 2026
+* **Last Updated By/Date** - Ley Sylvester, December 2026
