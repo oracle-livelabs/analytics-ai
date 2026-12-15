@@ -24,16 +24,20 @@ The data owner has approved a metadata scope. For live discovery, the MCP identi
 
     ```text
     <copy>
-    Help me plan a reporting app using the Oracle connection I just verified
-    through the lab_db MCP server. Save the result as app-brief.md in the
-    current workspace.
+    Help me plan a reporting app using my approved Oracle data scope.
+    Save the result as app-brief.md in the current workspace.
 
     Business questions (enter one or two, or leave blank for suggestions):
 
     Audience and decision the report should support (leave blank if unsure):
 
-    Use the existing lab_reader session through lab_db. If the session is
-    closed, reconnect only to the saved lab_reader connection.
+    If the lab_db MCP connection has been verified, use the existing lab_reader
+    session. If closed, reconnect only to the saved lab_reader connection.
+    If I am using the metadata-export route because live access is unavailable,
+    do not connect. Use only the approved schema-context.txt when available,
+    or leave source selection pending until I provide it. Record live checks
+    as unverified. The catalog-query authorization below applies only to the
+    verified live-connection route.
 
     I authorize metadata discovery for application tables and views that
     LAB_READER owns or has SELECT access to through a direct grant or an
@@ -65,11 +69,12 @@ The data owner has approved a metadata scope. For live discovery, the MCP identi
     still need validation.
 
     Refer to runtime settings by environment variable name. Use the
-    project’s existing names if defined. Otherwise use ORACLE_DSN,
-    ORACLE_USER, and ORACLE_PASSWORD for the database, and OCI_REGION,
-    OCI_COMPARTMENT_OCID, and OCI_MODEL_ID if the app needs OCI model
-    access. Discovery requires no runtime values. Keep actual values out
-    of the brief.
+    project's existing names if defined. Otherwise use ADB_DSN, ADB_USER
+    and ADB_PASSWORD for the database, and OCI_REGION, OCI_COMPARTMENT_ID,
+    OCI_MODEL_ID, OCI_MODEL_NAME, OCI_CONFIG_PROFILE and OCI_AUTH_METHOD
+    for OCI model access. Discovery requires no runtime values; leave
+    unselected OCI settings pending. Keep credentials and connection secrets
+    out of the brief. Non-secret model choices can be recorded when selected.
 
     Stop after saving app-brief.md and summarizing any open decisions.
     </copy>

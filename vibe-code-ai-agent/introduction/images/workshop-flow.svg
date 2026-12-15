@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc"><title id="title">Build around the data you already have</title><desc id="desc">Original instructional illustration. 01 · INSTALL — Mac or Windows — Codex desktop project Then 02 · CONNECT — Your Oracle database — Local SQLcl MCP server Then 03 · DISCOVER — Verify the real schema — Approve fields and meaning Then 04 · BUILD — Your Python application — Plan → code → test → refine.</desc>
 <rect width="1200" height="610" rx="20" fill="#f6f4ef"/><rect width="1200" height="12" fill="#c74634"/>
-<g font-family="Arial, Helvetica, sans-serif"><text x="48" y="65" font-size="16" font-weight="bold" fill="#9b3b2d">ORACLE LIVELABS · VIBE CODE YOUR AI AGENT</text>
+<g font-family="Arial, Helvetica, sans-serif"><text x="48" y="65" font-size="16" font-weight="bold" fill="#9b3b2d">ORACLE LIVELABS · APPLICATION DEVELOPMENT WITH CODEX</text>
 <text x="48" y="122" font-size="32" font-weight="bold" fill="#252b2d">Build around the data you already have</text>
 <text x="48" y="158" font-size="16" fill="#606966">Illustrated walkthrough · not a product screenshot</text>
 <rect x="48" y="225" width="258" height="224" rx="14" fill="white" stroke="#d9ddd8"/>

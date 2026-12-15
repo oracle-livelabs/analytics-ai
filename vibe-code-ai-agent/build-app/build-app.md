@@ -206,25 +206,25 @@ The generated app loads its settings from a local `.env` file. You fill it in on
 
     > ![Database Check](images/db-check.png)
 
-### Optional follow-up for DPY-6005
+    ### Optional follow-up for DPY-6005
 
-If the connection check reports `DPY-6005`, send this prompt. The nested error guides the fix. [Driver troubleshooting guide](https://python-oracledb.readthedocs.io/en/stable/user_guide/troubleshooting.html)
+    If the connection check reports `DPY-6005`, send this prompt. The nested error guides the fix. [Driver troubleshooting guide](https://python-oracledb.readthedocs.io/en/stable/user_guide/troubleshooting.html)
 
-```text
-<copy>
-Diagnose DPY-6005 using the nested error and the existing Python database
-check. Keep certificate and hostname verification enabled. Let the app
-load .env locally without opening, changing, or exposing it or other secrets.
+    ```text
+    <copy>
+    Diagnose DPY-6005 using the nested error and the existing Python database
+    check. Keep certificate and hostname verification enabled. Let the app
+    load .env locally without opening, changing, or exposing it or other secrets.
 
-If certificate validation fails, check the app's trust source and tell me
-what approved setup is needed. If a verified TLS probe succeeds but the
-Thin connection closes during setup, check whether testing use_sni is
-appropriate. Use finite timeouts and change only what the evidence supports.
+    If certificate validation fails, check the app's trust source and tell me
+    what approved setup is needed. If a verified TLS probe succeeds but the
+    Thin connection closes during setup, check whether testing use_sni is
+    appropriate. Use finite timeouts and change only what the evidence supports.
 
-Rerun the DUAL-only check and report the redacted cause and verified
-account and service, or the remaining blocker.
-</copy>
-```
+    Rerun the DUAL-only check and report the redacted cause and verified
+    account and service, or the remaining blocker.
+    </copy>
+    ```
 
 ## Task 3: Generate and validate two reports
 
@@ -312,7 +312,7 @@ account and service, or the remaining blocker.
 
 ## Task 4: Prepare OCI Generative AI access
 
-1. In the OCI Console, select the approved compartment and region for **Generative AI**. Check the current [model availability table](https://docs.oracle.com/en-us/iaas/Content/generative-ai/model-endpoint-regions.htm) and choose an approved OCI-hosted chat model with native tool calling supported by its API format. Prefer on-demand serving for this lab when available. Do not create a dedicated AI cluster just to continue; check with your tenancy administrator if no suitable on-demand model is available. Record the model ID, name, serving mode and actual processing region. Model families and routing choices can differ in where inference is processed, so verify the selected model's details.
+1. In the OCI Console, select the approved compartment and region for **Generative AI**. Check the current [model availability table](https://docs.oracle.com/en-us/iaas/Content/generative-ai/model-endpoint-regions.htm) and choose an approved chat model available through OCI Generative AI with native tool calling supported by the OCI Python SDK. Prefer an OCI-hosted, on-demand model when available. If your approved model is externally hosted, verify its processing-location and routing details before sending data. Do not create a dedicated AI cluster just to continue; check with your tenancy administrator if no suitable on-demand model is available. Record the model ID, name, serving mode and actual processing location or any documented uncertainty.
 
     ![Navigate to Generative AI](images/nav-gen-ai.png)
 
@@ -324,7 +324,7 @@ account and service, or the remaining blocker.
 
     ![View Code for the selected model](images/model-view-code.png)
 
-    In the code sample, scroll to the model OCID. Use this value for `OCI_MODEL_ID` when configuring the app.
+    In the code sample, find the exact model identifier, which may be a model OCID or a model-name string depending on the selected model. Use that value unchanged for `OCI_MODEL_ID` when configuring the app.
 
     ![Model OCID](images/model-ocid.png)
 
@@ -616,36 +616,36 @@ account and service, or the remaining blocker.
 
     ![Run App](images/run-app-2.png)
 
-    Test the tabs and run the reports 
+    Test the tabs and run the reports
 
     ![Run Report](images/review-report.png)
 
-    Ask a natural language question against your data 
+    Ask a natural language question against your data
 
     ![Order Status](images/order-status.png)
 
-### Troubleshoot unavailable reports or chat failures
+    ### Troubleshoot unavailable reports or chat failures
 
-If a report shows **Unavailable** or a chat request fails, send the exact
-message in the same Codex chat with this prompt:
+    If a report shows **Unavailable** or a chat request fails, send the exact
+    message in the same Codex chat with this prompt:
 
-```text
-<copy>
-Find where this failed: report approval, pending validation, database
-setup or SQL, or the model call. Reuse recorded approvals and checks.
-For a pending check, explain what is missing and run any already-approved
-check. For a no-match lookup, use the non-sensitive sample I supplied and
-compare the app result with independent read-only SQL. If query cost is
-pending, explain the expected database work and whether any recorded
-requirement blocks execution. Keep unverified checks pending.
+    ```text
+    <copy>
+    Find where this failed: report approval, pending validation, database
+    setup or SQL, or the model call. Reuse recorded approvals and checks.
+    For a pending check, explain what is missing and run any already-approved
+    check. For a no-match lookup, use the non-sensitive sample I supplied and
+    compare the app result with independent read-only SQL. If query cost is
+    pending, explain the expected database work and whether any recorded
+    requirement blocks execution. Keep unverified checks pending.
 
-For a runtime error, capture the redacted error code and fix the cause
-if you can reproduce it. If it does not recur, say so and make future
-errors diagnosable. Test the affected report locally before retrying chat.
-Use the recorded model-sharing scope for any live retry. Report what
-passed and what still needs a decision.
-</copy>
-```
+    For a runtime error, capture the redacted error code and fix the cause
+    if you can reproduce it. If it does not recur, say so and make future
+    errors diagnosable. Test the affected report locally before retrying chat.
+    Use the recorded model-sharing scope for any live retry. Report what
+    passed and what still needs a decision.
+    </copy>
+    ```
 
 ## Learn More
 

@@ -68,7 +68,7 @@ In the metadata-export route, obtain live check evidence from the data owner and
     | Supported question 2 | Ask the second approved question | Correct grain, filters, null handling and units |
     | Source | Expand activity and inspect local report | Correct report ID, columns and observed values |
     | OCI tool call | Inspect a live model request/response and tool result | Actual native tool call and matching result ID; approved OCI model/region |
-    | Expired OCI session | Use a test expired profile, then reauthenticate locally | Clear authentication error, no fabricated fallback or secret disclosure |
+    | Expired OCI session | For session authentication only, use an isolated expired-profile test; reauthenticate locally if testing live. API-key path: not applicable | Clear authentication error, no fabricated fallback or secret disclosure |
     | Unsupported question | Ask about a field outside the catalog | Explains limitation or requests an approved report; invents no result |
     | Empty result | Use a temporary reviewed SELECT with a false predicate in a test catalog | Explains no matching rows; no invented total |
     | Truncation | Use a DBA-approved harmless test with over 100 small rows | Only 100 rows returned and truncation flagged |
@@ -103,7 +103,7 @@ In the metadata-export route, obtain live check evidence from the data owner and
     | MCP startup timeout | Check native absolute executable path, -mcp, Java and startup logs; no banners on stdio. On Windows register sql.exe directly, without Bash/winpty; fully restart the desktop client after Windows PATH/JDK changes. Shell exports do not update the desktop process |
     | MCP enabled but tools unavailable in chat | Set required = true inside [mcp\_servers.lab\_db], retain startup\_timeout\_sec = 60, fully quit/reopen the desktop app and start a new project chat; inspect startup errors if readiness fails |
     | MCP cannot find connection | Same OS user/store? Was password saved? Does fresh-process reconnect work? |
-    | Desktop has no tools | Check Settings → MCP servers, restart lab\_db and verify /mcp in the local project chat; check organization policy if local STDIO servers are unavailable |
+    | Desktop has no tools | Check the local MCP server settings, fully quit/reopen the desktop app and verify /mcp in a new project chat; check organization policy if local STDIO servers are unavailable |
     | Empty metadata | Use owner-filtered ALL\_* views; account may own no tables; verify direct grants |
     | Missing or invalid app settings | Edit the project-root .env locally using .env.example; check filename and quoting; share variable names or redacted error codes only |
     | DPY-6005 with certificate verification failure | Run Lab 6's Python trust check in the same app/.venv; use existing approved CA trust or the local mTLS wallet fallback; preserve verification and report only sanitized causes |
