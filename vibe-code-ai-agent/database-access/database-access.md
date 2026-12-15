@@ -75,10 +75,10 @@ Wallet-free TLS is the default path for this workshop. Complete this task and Ta
 
 1. Start SQLcl without connecting.
 
-On Windows, run 
-```bash
-sql -thin 'LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE'
-```
+    On Windows, run 
+    ```bash
+    sql -thin 'LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE'
+    ```
 
     On macOS, run the following in Terminal, using your actual SQLcl path if it differs:
 
