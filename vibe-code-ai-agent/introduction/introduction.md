@@ -1,6 +1,6 @@
 # Accelerate Application Development on Autonomous AI Database using Codex
 
-## About this Workshop
+## Introduction
 
 Build an application around the data you already have. You will give Codex a narrowly scoped Oracle connection, inspect the actual tables and fields, approve a plan, and iteratively create a local Python app. Your final app will answer business questions by choosing approved database reports and explaining the observed results.
 
@@ -25,7 +25,7 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, acc
 * For the final app: an OCI compartment with permission to call OCI Generative AI, an approved OCI model/region with native tool calling, available service budget, and an approved local OCI authentication profile. Lab 6 covers setup. The local report viewer and database check can run without model calls.
 * The desktop client with local Codex project access, Python 3.11 or later, and a supported JDK/SQLcl combination. Lab 1 covers installation; the standalone Codex CLI is not required.
 
-## What you will build
+## Task 1: Preview what you will build
 
 The following example shows an application built around a development orders dataset. Your screens, reports and questions will reflect your own approved tables and application plan.
 
@@ -47,13 +47,13 @@ Your application contains a report browser, question input, evidence-based answe
 
 > **Note** Due to the non-deterministic nature of application generation with generative AI, your final application might look different. This workshop is meant to show how to create your own application vs sharing a pre-built application.
 
-## Notional solution architecture
+## Task 2: Review the solution architecture
 
 ![Notional architecture showing Codex and local SQLcl MCP for development, and a local Python app connecting independently to Autonomous AI Database and OCI Generative AI at runtime](images/solution-architecture.svg)
 
 The development connection is `Codex → local SQLcl MCP → Autonomous AI Database`. The runtime connection is `Python → python-oracledb → database`, with selected report results passed to OCI Generative AI through the OCI Python SDK for the answer. Codex remains the development assistant; its account and data handling are separate from OCI runtime authentication. Neither local stdio MCP nor a local app URL needs to be published to the internet.
 
-## Workshop choices
+## Task 3: Choose your workshop route
 
 | Route | Best fit | Tradeoff |
 | --- | --- | --- |

@@ -18,7 +18,7 @@ Estimated Time: 50 minutes; allow extra time for generated-code review and corre
 
 An approved application plan and data map; your workspace; the database connection details verified in Lab 2; and, for agent questions, an approved OCI compartment, authentication profile and OCI Generative AI model/region with native tool calling. In the metadata-export route, a data owner must run and verify the SQL before the app can be validated against live data.
 
-## Before you begin: Check Python certificate trust
+### Before you begin: Check Python certificate trust
 
 Wallet-free TLS is the default. Before generating the app, check the Python environment that will run it. SQLcl and Python can use different certificate stores, so a successful SQLcl connection does not verify Python's trust configuration.
 
@@ -57,7 +57,7 @@ Wallet-free TLS is the default. Before generating the app, check the Python envi
 
     ![TLS Config](images/tls-config.png)
 
-## Windows command convention
+### Windows command convention
 
 On Windows, run learner commands in Git Bash from the actual project root. The generated README must select Python 3.13 with `py -3.13 -m venv app/.venv` when creating the environment, then use `./app/.venv/Scripts/python.exe` directly for installation, tests, preflight and app launch. On macOS the corresponding interpreter is `./app/.venv/bin/python`. Activation is unnecessary; follow the generated README for the reviewed dependency file and actual app entry point. See [Python's virtual environment documentation](https://docs.python.org/3.13/library/venv.html).
 
