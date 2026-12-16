@@ -97,6 +97,8 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 
 2. You can now proceed to the next lab.
 
+    You may now **proceed to the next lab**.
+
 ## Learn More
 
 * [Codex MCP registration and configuration](https://learn.chatgpt.com/docs/extend/mcp)

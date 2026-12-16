@@ -148,6 +148,8 @@ Skip this task if you completed the wallet-free TLS path. Use it when the databa
 
 4. Return to **Task 3, Step 2** to verify the account, service and fresh-process saved reconnect. After those checks pass, continue to Lab 3. Retain the wallet settings for the mTLS runtime connection in Lab 6.
 
+    You may now **proceed to the next lab**.
+
 ## Learn More
 
 * [Oracle SQLcl TLS connections without a wallet](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-sqlcl-tls.html)

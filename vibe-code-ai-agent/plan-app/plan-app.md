@@ -72,6 +72,8 @@ An approved application brief and data map with resolved measure definitions.
 
     ![Plan Approved](images/app-plan-approved.png)
 
+    You may now **proceed to the next lab**.
+
 ## Acknowledgements
 
 **Authors**

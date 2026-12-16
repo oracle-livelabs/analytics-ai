@@ -201,6 +201,8 @@ Visual Studio Code provides an editor for reviewing generated Python files, conf
 
 5. Return to the project's Codex desktop chat to continue with Lab 2. You can keep VS Code open for file review. If you later choose to run workshop prompts in the extension, verify the project folder, MCP tools and database identity in that client before using database tools; Lab 3 covers those checks. Avoid running simultaneous edits to the same files from both clients.
 
+    You may now **proceed to the next lab**.
+
 ## Learn More
 
 * [Desktop installation and sign-in](https://learn.chatgpt.com/docs/app)

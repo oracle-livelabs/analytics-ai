@@ -647,6 +647,8 @@ The generated app loads its settings from a local `.env` file. You fill it in on
     </copy>
     ```
 
+    You may now **proceed to the next lab**.
+
 ## Learn More
 
 * [OCI Generative AI Python SDK](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/generative_ai_inference.html)

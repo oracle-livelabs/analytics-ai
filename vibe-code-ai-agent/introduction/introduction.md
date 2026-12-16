@@ -27,44 +27,52 @@ Estimated Workshop Time: 3 hours 15 minutes, plus prerequisite installation, acc
 
 ## Task 1: Preview what you will build
 
-The following example shows an application built around a development orders dataset. Your screens, reports and questions will reflect your own approved tables and application plan.
+1. Preview the example application below. Your application will reflect your own approved data and plan.
 
-Look up a record and inspect the returned values and report details:
+    The following example shows an application built around a development orders dataset. Your screens, reports and questions will reflect your own approved tables and application plan.
 
-![Example application showing an order lookup and its result](../build-app/images/run-app-1.png)
+    Look up a record and inspect the returned values and report details:
 
-![Expanded report details showing the report scope, returned row count and execution time](../build-app/images/run-app-2.png)
+    ![Example application showing an order lookup and its result](../build-app/images/run-app-1.png)
 
-Switch to the summary view to explore report results:
+    ![Expanded report details showing the report scope, returned row count and execution time](../build-app/images/run-app-2.png)
 
-![Example operations summary with status counts and a bar chart](../build-app/images/review-report.png)
+    Switch to the summary view to explore report results:
 
-Ask a natural-language question and review the answer alongside its supporting report evidence:
+    ![Example operations summary with status counts and a bar chart](../build-app/images/review-report.png)
 
-![Natural-language chat showing an order-status question, answer and tool-activity panel](../build-app/images/order-status.png)
+    Ask a natural-language question and review the answer alongside its supporting report evidence:
 
-Your application contains a report browser, question input, evidence-based answers, and a visible tool activity panel. The model selects a report ID from a reviewed catalog. Application code runs its fixed SQL through python-oracledb and returns bounded results. The model does not receive an arbitrary SQL execution tool.
+    ![Natural-language chat showing an order-status question, answer and tool-activity panel](../build-app/images/order-status.png)
 
-> **Note** Due to the non-deterministic nature of application generation with generative AI, your final application might look different. This workshop is meant to show how to create your own application vs sharing a pre-built application.
+    Your application contains a report browser, question input, evidence-based answers, and a visible tool activity panel. The model selects a report ID from a reviewed catalog. Application code runs its fixed SQL through python-oracledb and returns bounded results. The model does not receive an arbitrary SQL execution tool.
+
+    > **Note** Due to the non-deterministic nature of application generation with generative AI, your final application might look different. This workshop is meant to show how to create your own application vs sharing a pre-built application.
 
 ## Task 2: Review the solution architecture
 
-![Notional architecture showing Codex and local SQLcl MCP for development, and a local Python app connecting independently to Autonomous AI Database and OCI Generative AI at runtime](images/solution-architecture.svg)
+1. Review the diagram and the development and runtime connections described below.
 
-The development connection is `Codex → local SQLcl MCP → Autonomous AI Database`. The runtime connection is `Python → python-oracledb → database`, with selected report results passed to OCI Generative AI through the OCI Python SDK for the answer. Codex remains the development assistant; its account and data handling are separate from OCI runtime authentication. Neither local stdio MCP nor a local app URL needs to be published to the internet.
+    ![Notional architecture showing Codex and local SQLcl MCP for development, and a local Python app connecting independently to Autonomous AI Database and OCI Generative AI at runtime](images/solution-architecture.svg)
+
+    The development connection is `Codex → local SQLcl MCP → Autonomous AI Database`. The runtime connection is `Python → python-oracledb → database`, with selected report results passed to OCI Generative AI through the OCI Python SDK for the answer. Codex remains the development assistant; its account and data handling are separate from OCI runtime authentication. Neither local stdio MCP nor a local app URL needs to be published to the internet.
 
 ## Task 3: Choose your workshop route
 
-| Route | Best fit | Tradeoff |
-| --- | --- | --- |
-| SQLcl MCP, recommended for the full lab | Repeated live metadata inspection and report validation from Codex | Requires SQLcl/Java, a saved connection and a client network route |
-| Approved metadata export | Initial discovery/planning when agent database access is unavailable | No live verification; the data owner must run SQL checks separately |
+1. Choose the route that matches your available database access using the following table.
 
-For the full live workflow, SQLcl MCP is the workshop recommendation because it provides an existing Oracle connector for both inspection and SQL checks. If you already use SQL Developer for VS Code, its connection manager can prepare the saved connection; Codex still needs its own MCP configuration. Choose the export route when avoiding connection setup is more valuable than immediate live validation.
+    | Route | Best fit | Tradeoff |
+    | --- | --- | --- |
+    | SQLcl MCP, recommended for the full lab | Repeated live metadata inspection and report validation from Codex | Requires SQLcl/Java, a saved connection and a client network route |
+    | Approved metadata export | Initial discovery/planning when agent database access is unavailable | No live verification; the data owner must run SQL checks separately |
 
-This workshop connects an existing SQLcl MCP server. It does not require a custom MCP implementation or a hosted server. Start with approved aggregates and read access. You may use authorized database administrator credentials locally to create the restricted lab user. Codex and the application use only the restricted account.
+    For the full live workflow, SQLcl MCP is the workshop recommendation because it provides an existing Oracle connector for both inspection and SQL checks. If you already use SQL Developer for VS Code, its connection manager can prepare the saved connection; Codex still needs its own MCP configuration. Choose the export route when avoiding connection setup is more valuable than immediate live validation.
 
-The workshop distributes prompts and inline planning outlines, not a completed application. You generate and review code locally in stages: connection check, two reports, interface, then agent and tests. Completion requires verifying two reports against trusted SQL results. If live MCP access is unavailable, use the metadata-export discovery route in Lab 4 and arrange SQL verification with the data owner.
+    This workshop connects an existing SQLcl MCP server. It does not require a custom MCP implementation or a hosted server. Start with approved aggregates and read access. You may use authorized database administrator credentials locally to create the restricted lab user. Codex and the application use only the restricted account.
+
+    The workshop distributes prompts and inline planning outlines, not a completed application. You generate and review code locally in stages: connection check, two reports, interface, then agent and tests. Completion requires verifying two reports against trusted SQL results. If live MCP access is unavailable, use the metadata-export discovery route in Lab 4 and arrange SQL verification with the data owner.
+
+    You may now **proceed to the next lab**.
 
 ## Learn More
 

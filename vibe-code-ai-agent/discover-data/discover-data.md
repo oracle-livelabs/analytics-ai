@@ -199,6 +199,8 @@ Skip this task if you completed live discovery in Task 2. Use it only when a liv
 
 3. Complete the review in Task 3. You can continue to application planning with documented gaps, but do not claim live validation from a metadata export. In Lab 6, arrange for the data owner to run the independent SQL checks if you still lack database access. Return to Labs 2 and 3 if you later enable the live MCP route.
 
+    You may now **proceed to the next lab**.
+
 ## Learn More
 
 * [Oracle ALL_TAB_COLUMNS](https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/ALL_TAB_COLUMNS.html)
