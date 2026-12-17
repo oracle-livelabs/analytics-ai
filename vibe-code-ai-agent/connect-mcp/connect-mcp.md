@@ -45,8 +45,8 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     </copy>
     ```
 
-    > **Note** Press 'i' to insert, then `escape + :wq` to save and quit. If you need to exit without saving, press `escape + :q!`. 
-    
+    > **Note** Press 'i' to insert, then `escape + :wq` to save and quit. If you need to exit without saving, press `escape + :q!`.
+
     An illustrative complete Mac entry is:
 
     ```toml
@@ -59,7 +59,7 @@ If client database access is not ready, use Lab 4's metadata-export route for in
     tool_timeout_sec = 60
     ```
 
-    If using Windows, also add: 
+    If using Windows, also add:
 
     ```toml
     [mcp_servers.lab_db.env]
@@ -96,6 +96,8 @@ If client database access is not ready, use Lab 4's metadata-export route for in
 1. Stay in the same local `vibe-agent-lab` desktop project for the remaining prompts. Confirm that the MCP tools and the verified `lab_reader` identity are available in this chat before continuing to discovery.
 
 2. You can now proceed to the next lab.
+
+    You may now **proceed to the next lab**.
 
 ## Learn More
 

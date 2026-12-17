@@ -66,11 +66,13 @@ An approved application brief and data map with resolved measure definitions.
     The reviewed app-plan.md is approved for its first two reports and
     screens. Record that scope and any unverified export-derived assumptions in
     the plan. We will generate the connection, reports, UI, agent and tests in
-    stages in Lab 6. Do not implement or install anything until the next prompt.
+    stages. Do not implement or install anything until the next prompt.
     </copy>
     ```
 
     ![Plan Approved](images/app-plan-approved.png)
+
+    You may now **proceed to the next lab**.
 
 ## Acknowledgements
 

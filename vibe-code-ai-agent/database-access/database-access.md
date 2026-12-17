@@ -73,55 +73,57 @@ Wallet-free TLS is the default path for this workshop. Complete this task and Ta
 
 ## Task 3: Save and test a SQLcl connection
 
-1. Start SQLcl without connecting. 
+1. Start SQLcl without connecting.
 
-On Windows, run 
-```bash
-sql -thin 'LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE'
-```
+    On Windows, run 
+    ```bash
+    sql -thin 'LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE'
+    ```
 
- in Git Bash as in Lab 1. 
+    On macOS, run the following in Terminal, using your actual SQLcl path if it differs:
 
-On macOS, run 
-```bash
-"$HOME/tools/sqlcl/bin/sql" /nolog
-```
+    ```bash
+    <copy>
+    "$HOME/tools/sqlcl/bin/sql" /nolog
+    </copy>
+    ```
 
-in Terminal, using your actual SQLcl path if it differs. 
+    At the `SQL>` prompt, save the wallet-free TLS connection as `lab_reader`. Replace `PASTE_FULL_TLS_CONNECTION_STRING_HERE` with the complete descriptor copied in Task 2, on a single line. Do not use a wallet-only TNS alias or run `set cloudconfig` for this route.
 
-At the `SQL>` prompt, save the wallet-free TLS connection as `lab_reader`. Replace `PASTE_FULL_TLS_CONNECTION_STRING_HERE` with the complete descriptor copied in Task 2, on a single line. Do not use a wallet-only TNS alias or run `set cloudconfig` for this route.
+    ```sql
+    <copy>
+    connect -save lab_reader -savepwd LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE
+    </copy>
+    ```
 
-```sql
-connect -save lab_reader -savepwd LAB_READER@PASTE_FULL_TLS_CONNECTION_STRING_HERE
-```
-
-Enter the database password at SQLcl's hidden password prompt, never in a shell command or chat. Check `help connect` if the installed release differs. If you followed optional Task 4, your saved connection is already configured; continue with Step 2.
+    Enter the database password at SQLcl's hidden password prompt, never in a shell command or chat. Check `help connect` if the installed release differs. If you followed optional Task 4, your saved connection is already configured; continue with Step 2.
 
 2. Verify the account and service:
 
-```sql
-<copy>
-select user as CONNECTED_USER,
-        sys_context('USERENV', 'SERVICE_NAME') as SERVICE_NAME
-from dual;
-connmgr list
-exit
-</copy>
-```
+    ```sql
+    <copy>
+    select user as CONNECTED_USER,
+            sys_context('USERENV', 'SERVICE_NAME') as SERVICE_NAME
+    from dual;
+    connmgr list
+    exit
+    </copy>
+    ```
 
-3. Repeat the launch command from Step 1 to start a fresh SQLcl process, then reconnect by saved name:
+3. Repeat the `/nolog` launch command for your OS from Step 1 to start a fresh SQLcl process, then reconnect by saved name. For the optional mTLS route, do not repeat the wallet setup or `connect -save` commands:
 
-```sql
-<copy>
-connect -name lab_reader
-select 1 as CONNECTION_OK from dual;
-exit
-</copy>
-```
+    ```sql
+    <copy>
+    connect -name lab_reader
+    select 1 as CONNECTION_OK from dual;
+    exit
+    </copy>
+    ```
 
-Success means the connection works in a fresh process without reentering a database password or manually setting cloud configuration. If reconnect fails, verify that the saved entry includes the complete TLS descriptor or, for mTLS, the wallet association. If needed, use SQL Developer for VS Code's connection manager to save the appropriate connection details and password, then repeat this fresh-process test. Do not proceed until it passes. Saved passwords are required for SQLcl MCP's unattended connection, so protect the local connection store.
+    Success means the connection works in a fresh process without reentering a database password or manually setting cloud configuration. If reconnect fails, verify that the saved entry includes the complete TLS descriptor or, for mTLS, the wallet association. If needed, use SQL Developer for VS Code's connection manager to save the appropriate connection details and password, then repeat this fresh-process test. Do not proceed until it passes. Saved passwords are required for SQLcl MCP's unattended connection, so protect the local connection store.
 
-![Connection Success](images/connection-success.png)
+    ![Connection Success](images/connection-success.png)
+
 
 ## Task 4: Optional — Use mTLS with a wallet
 
@@ -136,13 +138,17 @@ Skip this task if you completed the wallet-free TLS path. Use it when the databa
 3. Start SQLcl using the launch command for your OS in Task 3, Step 1. Replace the ZIP path and alias below with your values, then save the restricted connection:
 
     ```sql
+    <copy>
     set cloudconfig /Users/YOUR_USER/adb-wallets/agent-lab/Wallet_YOUR_DATABASE.zip
     connect -save lab_reader -savepwd LAB_READER@YOUR_DATABASE_low
+    </copy>
     ```
 
     On Windows use the actual ZIP path, for example `C:\Users\YOUR_USER\adb-wallets\agent-lab\Wallet_YOUR_DATABASE.zip`. Quote file paths containing spaces according to your installed SQLcl help. Enter the database password only at SQLcl's hidden password prompt.
 
 4. Return to **Task 3, Step 2** to verify the account, service and fresh-process saved reconnect. After those checks pass, continue to Lab 3. Retain the wallet settings for the mTLS runtime connection in Lab 6.
+
+    You may now **proceed to the next lab**.
 
 ## Learn More
 

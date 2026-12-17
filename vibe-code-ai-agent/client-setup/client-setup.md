@@ -20,11 +20,11 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Task 3. T
 
 ## Task 1: Install on macOS
 
-1. Open the [official desktop guide](https://learn.chatgpt.com/docs/app) and follow its download link. Confirm the current hardware and OS requirements, download the Mac installer, open it, and complete the installation. If the installer shows an Applications folder target, drag the app there, then launch ChatGPT from Applications. 
+1. Open the [official desktop guide](https://learn.chatgpt.com/docs/app) and follow its download link. Confirm the current hardware and OS requirements, download the Mac installer, open it, and complete the installation. If the installer shows an Applications folder target, drag the app there, then launch ChatGPT from Applications.
 
     ![Download ChatGPT](images/download-chatgpt.png)
 
-    Open the dmg file and drag the ChatGPT icon to Applications 
+    Open the dmg file and drag the ChatGPT icon to Applications
 
     ![Move to Applications](images/chatgpt-apps.png)
 
@@ -62,6 +62,27 @@ Complete Task 1 **or** Task 2 for your operating system, then complete Task 3. T
     ![Install Certificates](images/install-certs.png)
 
     Lab 6 checks certificate trust again using the application's actual Python environment before connecting to the database. If verification succeeds using default trust, leave `ADB_TLS_CA_FILE` empty.
+
+5. Download the standalone ZIP from the [Oracle SQLcl downloads page](https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/download/). Choose a release with MCP support and check its JDK requirements. In Terminal, create a `tools` folder under your home directory:
+
+    ```bash
+    <copy>
+    mkdir -p "$HOME/tools"
+    </copy>
+    ```
+
+    In Finder, choose **Go → Go to Folder**, enter `~/tools`, and copy the downloaded SQLcl ZIP into that folder. Double-click the ZIP there. The archive creates its own `sqlcl` directory, so do not create another `sqlcl` folder before extracting it. The launcher should be at `~/tools/sqlcl/bin/sql`, not `~/tools/sqlcl/sqlcl/bin/sql`. Preserve any existing installation rather than overwriting it; if you choose another location, use its actual path in subsequent labs.
+
+    Verify the standalone installation and start SQLcl without a database connection:
+
+    ```bash
+    <copy>
+    "$HOME/tools/sqlcl/bin/sql" -version
+    "$HOME/tools/sqlcl/bin/sql" /nolog
+    </copy>
+    ```
+
+    Enter `exit` at the `SQL>` prompt. The workshop uses this explicit path, so you do not need to change your existing shell PATH or SQLcl installation.
 
 
 ## Task 2: Install on Windows
@@ -179,6 +200,8 @@ Visual Studio Code provides an editor for reviewing generated Python files, conf
     ![Chat with Codex in VS Code](images/vs-code-codex.png)
 
 5. Return to the project's Codex desktop chat to continue with Lab 2. You can keep VS Code open for file review. If you later choose to run workshop prompts in the extension, verify the project folder, MCP tools and database identity in that client before using database tools; Lab 3 covers those checks. Avoid running simultaneous edits to the same files from both clients.
+
+    You may now **proceed to the next lab**.
 
 ## Learn More
 
