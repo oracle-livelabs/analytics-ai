@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" role="img" aria-labelledby="title desc">
+  <title id="title">Notional solution architecture</title>
+  <desc id="desc">On the developer's Windows or Mac client, Codex uses a local SQLcl MCP server to discover approved metadata and validate reports in a development or UAT Autonomous AI Database. Codex generates the local Python application. At runtime, a Streamlit browser interface calls the Python agent, which executes reviewed parameterized reports through python-oracledb and exchanges questions, tool calls and approved report results with OCI Generative AI through the OCI Python SDK. Runtime database access is independent of MCP. Credentials remain local; model hosting and processing location depend on the selected model.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#317568"/></marker>
+    <marker id="build-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#617282"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #252b2d; }
+      .title { font-size: 32px; font-weight: 700; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .label { font-size: 15px; fill: #384e46; }
+      .muted { fill: #59666d; }
+      .section { font-size: 16px; font-weight: 700; letter-spacing: 1px; fill: #317568; }
+      .card { fill: white; stroke: #cbd5d1; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #317568; stroke-width: 2.5; marker-start: url(#arrow); marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="880" rx="20" fill="#f6f4ef"/>
+  <path d="M20 0H1260Q1280 0 1280 20H0Q0 0 20 0" fill="#c74634"/>
+  <text x="36" y="62" class="section">ORACLE LIVELABS</text>
+  <text x="36" y="108" class="title">Build with Codex. Run with your data and OCI models.</text>
+  <text x="36" y="141" class="body muted">Notional architecture · Your schema and report definitions determine the application.</text>
+
+  <rect x="32" y="174" width="748" height="556" rx="16" fill="#edf3f0" stroke="#cbd5d1"/>
+  <text x="56" y="208" class="heading">Your Windows or Mac client</text>
+  <text x="56" y="244" class="section">01 · DEVELOPMENT</text>
+  <rect x="56" y="266" width="286" height="132" rx="12" class="card"/>
+  <text x="76" y="302" class="heading">Codex desktop</text>
+  <text x="76" y="333" class="body">Prompts, plan and source review</text>
+  <text x="76" y="362" class="body muted">Approved schema discovery</text>
+  <rect x="422" y="266" width="334" height="132" rx="12" class="card"/>
+  <text x="442" y="302" class="heading">Local Oracle SQLcl</text>
+  <text x="442" y="333" class="body">MCP server · restricted account</text>
+  <text x="442" y="362" class="body muted">Metadata and reviewed SQL checks</text>
+  <path d="M346 325H418" class="flow"/>
+  <text x="366" y="310" class="label">MCP</text>
+
+  <path d="M199 402V420H589V520" fill="none" stroke="#617282" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#build-arrow)"/>
+  <text x="215" y="454" class="label muted">Generate and refine</text>
+  <text x="215" y="477" class="label muted">local Python files</text>
+  <text x="56" y="505" class="section">02 · APPLICATION RUNTIME</text>
+  <rect x="56" y="524" width="286" height="174" rx="12" class="card"/>
+  <text x="76" y="562" class="heading">Browser · localhost</text>
+  <text x="76" y="596" class="body">Streamlit reports and chat</text>
+  <text x="76" y="626" class="body muted">Question → answer</text>
+  <text x="76" y="656" class="body muted">Visible report/tool evidence</text>
+  <rect x="422" y="524" width="334" height="174" rx="12" class="card"/>
+  <text x="442" y="562" class="heading">Python application / agent</text>
+  <text x="442" y="596" class="body">Reviewed report tools + bind values</text>
+  <text x="442" y="626" class="body muted">python-oracledb · OCI Python SDK</text>
+  <text x="442" y="656" class="body muted">Result bounds and tool-call limits</text>
+  <path d="M346 610H418" class="flow"/>
+
+  <text x="912" y="208" class="heading">Oracle Cloud services</text>
+  <rect x="912" y="266" width="336" height="164" rx="12" class="card"/>
+  <path d="M925 266H1235" stroke="#c74634" stroke-width="5"/>
+  <text x="932" y="304" class="heading">Autonomous AI Database</text>
+  <text x="932" y="338" class="body">Development / UAT dataset copy</text>
+  <text x="932" y="368" class="body muted">Your approved tables and views</text>
+  <text x="932" y="398" class="body muted">Restricted, read-only report access</text>
+  <path d="M760 316H908" class="flow"/>
+  <text x="799" y="300" class="label">TLS / mTLS</text>
+  <path d="M760 550H800V396H908" class="flow"/>
+  <text x="856" y="458" class="label" text-anchor="middle">Reviewed SQL</text>
+  <text x="856" y="480" class="label" text-anchor="middle">+ results</text>
+
+  <rect x="912" y="524" width="336" height="174" rx="12" class="card"/>
+  <path d="M925 524H1235" stroke="#c74634" stroke-width="5"/>
+  <text x="932" y="562" class="heading">OCI Generative AI</text>
+  <text x="932" y="596" class="body">Selected model · OCI IAM auth</text>
+  <text x="932" y="626" class="body muted">Native report-tool selection</text>
+  <text x="932" y="656" class="body muted">Answer from approved results</text>
+  <path d="M760 626H908" class="flow"/>
+  <text x="834" y="582" class="label" text-anchor="middle">Question +</text>
+  <text x="834" y="604" class="label" text-anchor="middle">approved results</text>
+  <text x="834" y="660" class="label" text-anchor="middle">Tool calls +</text>
+  <text x="834" y="682" class="label" text-anchor="middle">answer · HTTPS</text>
+
+  <rect x="32" y="754" width="1216" height="94" rx="12" fill="white" stroke="#cbd5d1"/>
+  <text x="52" y="784" class="body">The running app connects to the database independently of Codex and MCP.</text>
+  <text x="52" y="811" class="body muted">Credentials stay local. Only approved context/results go to models; verify the selected model's processing location.</text>
+  <text x="52" y="835" class="label muted">The report viewer can run without model calls. Solid arrows show exchanges; the dashed arrow shows generated files.</text>
+</svg>

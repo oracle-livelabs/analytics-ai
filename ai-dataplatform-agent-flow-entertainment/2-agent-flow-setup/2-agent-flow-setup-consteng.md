@@ -60,12 +60,11 @@ This lab assumes you have:
 
     ![Create dialog for new Agent project](images/02-agent-flows-create-dialog-filled-consteng-live.png " ")
 
-5. Click **Create**. The agent project canvas opens with **AI Compute: ce_compute (ACTIVE)** shown in the upper right.
+5. Click **Create**. The agent project canvas opens with AI Compute icon shown in the mid right.
 
     ![Agent canvas with AI Compute active](images/02-agent-flow-agent-added-compute-active.png " ")
 
-
-6. If compute was not attached during creation, use the **Compute** menu in the upper right, select **Attach to AI Compute**, and choose **`ce_compute`**.
+6. If compute was not attached during creation, use the **Compute** icon in the upper right, find and select **Attach to AI Compute**, and choose **`ce_compute`**.
 
     ![Select ce_compute from the Compute menu](images/02-agent-flows-attach-compute-blank-consteng.png " ")
 
@@ -74,6 +73,8 @@ This lab assumes you have:
 The Chat Trigger is the entry point for Playground and deployed conversations. The Executor Agent node is the core of your flow. It defines the LLM model, the system instructions that govern the agent's behavior, and the reasoning approach.
 
 1. Drag a **Chat Trigger** onto the canvas. Place it to the left of where the Executor Agent node will sit.
+
+    ![Chat Trigger](images/02-agent-flows-chat-trigger-agent.png " ")
 
 2. Drag an **Executor Agent** node onto the canvas, then connect the Chat Trigger to the agent. Drag from the Chat Trigger connector to the Executor Agent node and release the line on the agent.
 
@@ -517,4 +518,4 @@ In the next lab, you'll test the agent in the Playground.
 
 * **Author** - Eli Schilling, Cloud Architect || Evangelist
 * **Contributors** - ONA Lab Engineering team
-* **Last Updated By/Date** - Eli Schilling, July 2026
+* **Last Updated By/Date** - Ley Sylvester, December 2026
