@@ -45,9 +45,13 @@ Estimated Time: 25–35 minutes
 
     ![Expense agent deployment with the active workshop AI compute](images/deploy-expense-agent.jpg)
 
-5. When deployment completes, open **Details**. The agent card URL identifies the agent and lists its skills. The chat and A2A endpoints let clients send requests to the deployed agent.
+5. When deployment completes, open **Details** and check for **DEPLOYED**. If deployment fails, return to **Flow** and reopen the five tools. In `expense_dashboard`, confirm that the formatter ZIP and **1/1 enabled** appear on **Package**. Reattach the ZIP if that tab is empty, reopen the project to verify it persisted, and deploy again. The agent card URL identifies the agent and lists its skills. The chat and A2A endpoints let clients send requests to the deployed agent.
 
     ![Deployed expense agent Details with its agent card, chat, and A2A endpoints; environment-specific URL portions obscured](images/expense-deployment-details.jpg)
+
+    When updating an already deployed agent, open **Notifications** (the bell) after **Redeploy** finishes. Find the newest **Deploy agent** entry for your project and check for **Success**. **Details** can continue to show an earlier **DEPLOYED** status after an update fails. The San Jose reservation produced the successful notification below when it deployed the revised expense agent.
+
+    ![Production redeployment notification for expense_agent showing Success](images/expense-redeployment-success.jpg)
 
 6. Open **Sessions** to view interactions and check each session’s endpoint origin. On **Metrics**, the **Deployment** filter defaults to **TEST**. Select **DEPLOYMENT** to view production performance and token usage.
 
@@ -99,10 +103,10 @@ Estimated Time: 25–35 minutes
 
 6. Check that **Expense Review Agent** and **Weekly Business Review Agent** both appear in AI Registry. To inspect access, open the agent’s three-dot menu and select **Edit permissions**. This dialog is where you can grant access to other users. For this exercise, select **Cancel** after inspecting it.
 
-    ![Expense Review Agent and Weekly Business Review Agent in the registry](images/both-registered-agents.jpg)
+    ![Expense Review Agent and Weekly Business Review Agent in the registry](images/registered-expense-and-sales.jpg)
 
 
-Your agents are now ready to be called from the Agent Hub.
+Use the two registered display names when you select agents in Lab 5.
 
 ## Learn More
 

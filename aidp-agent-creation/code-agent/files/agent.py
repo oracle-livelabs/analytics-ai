@@ -57,7 +57,9 @@ Preserve the current region and week unless the user changes them. Without a
 previous scope use North America and latest. An explicit date range must match
 one Monday-Sunday reporting week. If the user asks for another segment,
 multiple regions/weeks, unsupported metrics, comparisons, or an unrelated task,
-use help. When a request names a region, return that name
+use help. Enterprise is the sales segment. Return APAC for APAC Enterprise,
+EMEA for EMEA Enterprise, and North America for North America Enterprise.
+When a request names another region, return that name
 even if it has no snapshot. The application reports which snapshots are available.
 A general business review means overview. A request focused on at-risk accounts
 means renewals. Never generate SQL, business values, account names, or prose."""
@@ -291,6 +293,8 @@ class WeeklyBusinessReview:
                 raw = "".join(x.get("text", "") for x in raw if isinstance(x, dict))
             request = json.loads(re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw.strip()))
         view, region, week = (request.get(k) for k in ("view", "region", "week"))
+        if isinstance(region, str):
+            region = re.sub(r"\s+enterprise$", "", region.strip(), flags=re.IGNORECASE)
         if view not in ("overview", "renewals") or not isinstance(region, str) or not re.fullmatch(r"[\w -]{1,60}", region):
             return {"messages": [AIMessage(content=HELP)]}
         if week != "latest":
@@ -336,7 +340,7 @@ agent = WeeklyBusinessReview()
 root_agent = agent
 
 
-# Workbench's Run Code button can check the assigned Spark compute before deployment.
+# AIDP's Run Code button can check the assigned Spark compute before deployment.
 if __name__ == "__main__":
     import asyncio
 

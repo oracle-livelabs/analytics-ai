@@ -156,7 +156,7 @@ You will configure a SQL tool giving the agent access to the employee expense da
 
     ![Max rows to return enabled and set to 20 for the claims query](images/claims-row-limit.jpg)
 
-7. You should now see five parameters. Match each name with its row below, then enter its type, default, and description. Workbench may create `page_number` as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
+7. You should now see five parameters. Match each name with its row below, then enter its type, default, and description. AIDP may create `page_number` as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
 
     | Parameter | Type | Default | Description |
     | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ You will configure a SQL tool giving the agent access to the employee expense da
 
 This RAG tool retrieves the policy passages the executor uses when reviewing claims.
 
-1. Hover over the **Tools** badge beneath the executor. Click the plus sign below it and select **RAG** in **Add Node**. Workbench adds the RAG node and connects it to the executor. The badge now shows **Tools (2)**.
+1. Hover over the **Tools** badge beneath the executor. Click the plus sign below it and select **RAG** in **Add Node**. AIDP adds the RAG node and connects it to the executor. The badge now shows **Tools (2)**.
 
     ![The new RAG node connected to the executor alongside the claims SQL tool](images/connect-policy-rag.jpg)
 
@@ -307,7 +307,7 @@ The prompt tool will be used to compile an email to an employee after expenses h
 
 This SQL tool will allow the agent to answer questions from the expense reviewer about expense totals across different categories.
 
-1. Return to the canvas. Hover over the executor’s **Tools** badge, click the plus sign below it, and choose **SQL** in **Add Node**. Workbench connects the new SQL tool. Open it and name it `expense_explore`.
+1. Return to the canvas. Hover over the executor’s **Tools** badge, click the plus sign below it, and choose **SQL** in **Add Node**. AIDP connects the new SQL tool. Open it and name it `expense_explore`.
 
     ![A fourth tool connected to the executor for spending analysis](images/connect-expense-explore.jpg)
 

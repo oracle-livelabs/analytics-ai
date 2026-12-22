@@ -2,24 +2,23 @@
 
 ## Introduction
 
-Oracle AI Data Platform (AIDP) is a data platform designed to support the entire agent creation lifecycle. It begins with brining together data from across your organization to process and refine it together for agentic use cases. Then AIDP support agent creation with its visual builder and Code Builder authoring modes, testing with its playground, and deployment to dedicated compute. From there, agents can be registered in the AI Registry and access to users given through the Agent Hub. These capabilites mean that AIDP supports the entire agent lifecycle from data preparation to invokation by busniess users. 
+How can a reviewer check a hotel claim against policy, or a sales manager find the accounts behind a change in renewal risk? In this workshop, you’ll build an agent for each question in Oracle AI Data Platform (AIDP).
 
-In this lab, you will work through that entire agent lifecycle. Using pre-prepared data assets, you will create agents through the Visual Builder and Code Builder. After testing the agents, you will deploy them, register them, and invoke them through the Agent Hub.
-
-This workshop is intended to show you the basics of agent creation in AIDP, and showcase how effectively it supports each step of the agent lifecycle.
+You’ll prepare the expense and sales data in Master Catalog, build the expense agent in Visual Builder, and configure the weekly sales agent in Code Builder. After checking their answers in the Playground, you’ll deploy both agents, register them in AI Registry, and ask them questions in Agent Hub.
 
 Estimated Workshop Time: 3 hours
 
 ### Objectives
+
 In this workshop, you will learn how to:
 
 - Access AIDP and organize expense and sales data in two schemas in the `agent_data_assets` catalog.
-- Build test, and refine agents in the Visual Builder
-- Build, test,and refine agents in the Code Builder.
+- Build and test an expense review agent in Visual Builder.
+- Configure and test a Python agent in Code Builder.
 - Deploy and monitor agents.
-- register agents in the AI Registry.
+- Register agents in AI Registry.
 - Call registered agents from the Agent Hub.
-- How to use an A2UI framework to generate rich agent output.
+- Use A2UI to display agent results as charts and tables.
 
 ### Prerequisites
 

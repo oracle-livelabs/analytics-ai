@@ -37,6 +37,12 @@
       "description": "Look up a hotel claim, explore spending by month, and compare two weeks of renewal risk.",
       "type": "livelabs",
       "filename": "../../agent-hub/agent-hub.md"
+    },
+    {
+      "title": "Need Help?",
+      "description": "Find reservation troubleshooting and LiveLabs support.",
+      "type": "livelabs",
+      "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md"
     }
   ]
 }

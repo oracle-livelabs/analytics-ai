@@ -12,7 +12,7 @@ Estimated Time: 30 minutes
 - Find the workspace, AI compute, and Spark cluster.
 - Create the `agent_data_assets` standard catalog with the `acme_expenses` and `sales_review` schemas.
 - Upload the expense claims, employee directory, pipeline, and renewal records as managed tables.
-- Add the ACME policy to a knowledge base and check that Workbench indexed the PDF.
+- Add the ACME policy to a knowledge base and check that the PDF was indexed.
 
 ### Prerequisites
 
@@ -20,25 +20,33 @@ Estimated Time: 30 minutes
 
 ## Task 1: Access Your AIDP Instance
 
-1. Open your LiveLabs reservation and select **View Login Info**. Keep this tab open for your assigned region, compartment, and username.
+1. Open your LiveLabs reservation and select **View Login Info**.
 
-ADD IMAGE
+    ![View Login Info link below the LiveLabs header](images/reservation-view-login.jpg)
 
-2. In **Reservation Information**, select **Launch OCI** and sign in with the reservation account. In the Console header, select your assigned region.
+2. In **Reservation Information**, select **Launch OCI** and sign in with the provided username and password. Keep this page open as you may need to reference the tenancy information later in the lab.
 
-ADD IMAGE
+    ![Reservation Information showing Launch OCI, the masked password, and the assigned region and compartment](images/reservation-launch-oci.jpg)
 
-3. In the Console search box, enter `AI Data Platform` and open **AI Data Platform**. The **AI Data Platform instances** page lists the instances in the selected region and compartment.
-ADD IMAGE
+    In the Console header, open the region menu and select the **Region** from your reservation. This example uses **US West (San Jose)**.
 
+    ![OCI region menu with US West (San Jose) selected](images/oci-region-menu.jpg)
 
-4. Select the **Compartment** filter. Search for your assigned compartment and select it. This compartment name is found in your reservation's login info.
+3. In the Console search box, enter `AI Data Platform`. Under **Services**, select **AI Data Platform** to open the **AI Data Platform instances** page.
 
-    ![OCI instance list filtered to the assigned reservation compartment](images/instance-list.jpg)
+    ![AI Data Platform listed under Services in the OCI search results](images/oci-service-search.jpg)
 
-5. Select the instance name to open it. If prompted, sign in with your reservation account. If your instance does not appear, compare the region and compartment with **View Login Info** to make sure they match exactly.
+4. Under **Applied filters**, select **Compartment**. Search for the compartment listed in your reservation’s login info and select it.
 
-ADD IMAGE
+    ![Compartment filter showing the matching reservation compartment under LiveLabs](images/oci-compartment-filter.jpg)
+
+5. Select the instance name to open AIDP. If your instance does not appear, check that the region and compartment match **View Login Info**.
+
+    ![Filtered instance list with the reservation’s active AI Data Platform instance linked under Name](images/instance-list.jpg)
+
+    If prompted, sign in with your reservation account.
+
+    ![AIDP Home page with the instance name in the header and Select workspace in the sidebar](images/workbench-home.jpg)
 
 ## Task 2: Review the Provided Workspace and Compute
 
@@ -111,13 +119,13 @@ Download the [Lab 1 data ZIP](files/lab-1-data-and-policy.zip?download=1) and un
 
 1. Return to the `acme_expenses` schema page. Select **Add to schema**, then **Volume**. Name the volume `policy_documents` and give it a description such as `Expense policy document.` Keep **Managed** selected and select **Create**.
 
-TODO add add-volume image here
+    ![Add to schema menu with the Volume option](images/add-volume-menu.jpg)
 
     ![Create a managed policy_documents volume](images/create-volume.jpg)
 
 2. Select **Volumes**, then open `policy_documents`.
 
-TODO add select-policy-document-volume image here
+    ![Volumes tab listing policy_documents in the acme_expenses schema](images/policy-volumes.jpg)
 
 3. Select the plus icon, then **Upload**. In the **Upload file(s)** dialog, keep **File(s)** selected. Click **Drop a file here or click to browse** and choose `acme-expense-policy.pdf`. Select **Upload**, then confirm that the PDF appears in the volume.
 
@@ -125,7 +133,7 @@ TODO add select-policy-document-volume image here
 
 4. Return to the `acme_expenses` schema. Select **Add to schema**, then **Knowledge base**.
 
-TODO add add-kb image here
+    ![Add to schema menu with the Knowledge base option](images/add-knowledge-base-menu.jpg)
 
 5. Name the knowledge base `expense_policy` and add a description such as `Contains vectorized expense policies.` Expand the **Advanced settings** section to see all options and use the settings listed below.
 
@@ -141,15 +149,17 @@ TODO add add-kb image here
 
 6. Select **Create**. Under **Knowledge Bases**, wait for `expense_policy` to show **Active**, then open it.
 
+    ![Knowledge Bases tab showing expense_policy with Active status](images/active-policy-knowledge-base.jpg)
+
 7. On the **Data Source** tab, select the plus icon. Expand `agent_data_assets` → `acme_expenses` → **Volumes** and select `policy_documents`.
+
+    ![Data source picker with policy_documents selected under agent_data_assets, acme_expenses, and Volumes](images/choose-policy-volume.jpg)
 
 8. Under **Advanced settings (optional)**, choose `Lab_workspace` and the `workshop_compute` Spark cluster. Leave all file types selected under **File filter pattern**, including **PDF**. Keep **Start ingestion job on add** selected and choose **Add**.
 
     ![Policy volume selected with the ingestion cluster and automatic ingestion enabled](images/policy-data-source.jpg)
 
 9. On the **Data Source** tab, select `policy_documents` and open **Job runs**. Wait for **Status** to show **Succeeded**. For the first run on the supplied PDF, expect **Files added** to show `1`, **Files modified** to show `0`, and **Files deleted** to show `0`.
-
-    It can take a moment for the job to appear. If **Job runs** is empty or reports that it can’t find the resource, reopen it from **Data Source** after a short wait.
 
     ![Completed ingestion job with Succeeded status and one file added](images/ingestion-succeeded.jpg)
 
