@@ -134,7 +134,7 @@ Estimated Time: 30–40 minutes
     </copy>
     ```
 
-    Expect a **No snapshot** response listing the available regions and weeks. The workshop tables contain July 27 and August 3 for APAC, EMEA, and North America. An October pipeline amount would be an incorrect answer.
+    Expect a **No snapshot** response listing the available regions and weeks. The tables contain July 27 and August 3 for APAC, EMEA, and North America. An October pipeline amount would be an incorrect answer.
 
     ![The Playground reports no October snapshot and lists all six available region and week combinations](images/no-october-snapshot.jpg)
 

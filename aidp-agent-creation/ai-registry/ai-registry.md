@@ -2,9 +2,9 @@
 
 ## Introduction
 
-So far, you’ve developed both agents and tested them in the Playground. In this lab, you’ll describe their capabilities on agent cards, deploy the agents, and register them for use in Agent Hub.
+You have now developed agents in both the Visual Builder and Code Builder and tested them in the playground. In this lab, you’ll describe their capabilities on agent cards, deploy the agents, and register them for use in Agent Hub.
 
-AI Registry controls access to registered agents. It can register agents deployed in AIDP and external agents that support the A2A protocol and publish an agent card.
+AI Registry controls user access to registered agents. Users who are given access through the AI Registry can use an agent in the Agent Hub. Ai Registry can register agents deployed in AIDP, as well as external agents deployed elsewhere as long as they support the A2A protocol and publish an agent card.
 
 Estimated Time: 25–35 minutes
 
@@ -32,7 +32,7 @@ Estimated Time: 25–35 minutes
 
     ![Expense agent card with the name, description, and version fields](images/expense-card-fields.jpg)
 
-3. Under **Agent skills**, select **Add a skill** twice. Enter one row from the table for each skill. Expand each skill and check that its name, ID, and description match the same row. Optionally add an example question for each skill, then select **Save**.
+3. Under **Agent skills**, select **Add a skill** twice. Use one row from the table below for each skill. Optionally add an example question for each skill, then select **Save**.
 
     | Skill name | Skill ID | Description | Tags |
     | --- | --- | --- | --- |
@@ -45,15 +45,11 @@ Estimated Time: 25–35 minutes
 
     ![Expense agent deployment with the active workshop AI compute](images/deploy-expense-agent.jpg)
 
-5. When deployment completes, open **Details** and check for **DEPLOYED**. If deployment fails, return to **Flow** and reopen the five tools. In **expense\_dashboard**, confirm that the formatter ZIP and **1/1 enabled** appear on **Package**. Reattach the ZIP if that tab is empty, reopen the project to verify it persisted, and deploy again. The agent card URL identifies the agent and lists its skills. The chat and A2A endpoints let clients send requests to the deployed agent.
+5. When deployment completes, open **Details** and check for **DEPLOYED**. The chat and A2A endpoints are now listed, which let clients send requests to the deployed agent.
 
     ![Deployed expense agent Details with its agent card, chat, and A2A endpoints; environment-specific URL portions obscured](images/expense-deployment-details.jpg)
 
-    When updating an already deployed agent, open **Notifications** (the bell) after **Redeploy** finishes. Find the newest **Deploy agent** entry for your project and check for **Success**. **Details** can continue to show an earlier **DEPLOYED** status after an update fails. The San Jose reservation produced the successful notification below when it deployed the revised expense agent.
-
-    ![Production redeployment notification for expense_agent showing Success](images/expense-redeployment-success.jpg)
-
-6. Open **Sessions** to view interactions and check each session’s endpoint origin. On **Metrics**, the **Deployment** filter defaults to **TEST**. Select **DEPLOYMENT** to view production performance and token usage.
+6. Open **Sessions** to view interactions users have with the agent. Change the **Deployment** option from test to toggle between playground and production sessions. You can also use the **Metrics** tab to view token and performance metrics for playground and production sessions.
 
     ![Expense agent Sessions tab showing the endpoint origin of recorded interactions](images/expense-sessions.jpg)
 
@@ -81,7 +77,7 @@ Estimated Time: 25–35 minutes
 
 ## Task 3: Register Both Deployed Agents
 
-1. Select **AI Registry** from the sidebar. Use the **Agents** tab for this task. AI Registry also supports MCP servers and credentials for external agents.
+1. Select **AI Registry** from the sidebar. It will open to the **Agents** tab. AI Registry also supports MCP servers and credentials for external agents.
 
     ![The Agents tab in AI Registry](images/registry-agents.jpg)
 
@@ -89,15 +85,15 @@ Estimated Time: 25–35 minutes
 
     ![Register menu with the Agent registration option](images/register-menu.jpg)
 
-3. Keep **Local Agent** selected. Check that the preselected workspace is the one where you built both agents (**Lab\_workspace** in the workshop environment). Select **expense\_agent**, wait for **Next** to become available, and select it.
+3. Keep **Local Agent** selected. Check that the preselected workspace is the one where you built both agents (**Lab\_workspace** in this case). Select **expense\_agent**, wait for **Next** to become available, and select it.
 
     ![Local agent registration with the expense project selected](images/register-expense-project.jpg)
 
-4. In the agent card preview, check for **Expense Review Agent** and the two expense skills. Select **Register**.
+4. In the agent card preview, review the information that you defined earlier. Select **Register**.
 
     ![Registration preview of Expense Review Agent and its skills](images/register-expense-preview.jpg)
 
-5. Select **Register**, then **Agent**. In the same workspace, choose **WeeklyBusinessReview** and select **Next**. Check the preview for **Weekly Business Review Agent** and its weekly sales and renewals skill, then select **Register**.
+5. Now to register the next agent. Select **Register**, then **Agent** again. In the same workspace, choose **WeeklyBusinessReview** and select **Next**. Check the preview for **Weekly Business Review Agent** and its weekly sales and renewals skill, then select **Register**.
 
     ![Weekly Business Review local agent ready to register, with card version, description, and skill](images/register-weekly-agent.jpg)
 
