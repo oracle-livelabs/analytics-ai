@@ -4,13 +4,13 @@
 
 In this lab, you’ll build an agent using the Visual Builder in AIDP. This expense review agent is designed to help an expense reviewer work through employee expenses, identify potentially invalid ones, and draft an email to an employee about their invalid expenses. It can also answer analytics questions about the expense data and display answers with rich visuals using the A2UI framework.
 
-This agent will leverage the tables and knowledge base that you created in the **acme_expenses** schema in the previous lab.
+This agent will leverage the tables and knowledge base that you created in the **acme\_expenses** schema in the previous lab.
 
 Estimated Time: 1 hour
 
 ### Objectives
 
-- Create the expense_agent agent.
+- Create the expense\_agent agent.
 - Create and configure the executor node.
 - Configure SQL, RAG, Prompt, and custom tools for the executor node.
 - Connect tools and guardrails to the executor agent.
@@ -22,11 +22,11 @@ Estimated Time: 1 hour
 
 ## Task 1: Create the Executor Agent Node and Attach Guardrails
 
-1. Select **Agents** under your workspace, then **Create**. Name the project `expense_agent` and enter a description, such as `Review expenses and draft a response.` Leave **Visual builder** selected. Under **AI Compute (optional)**, choose the AI compute from setup, usually `workshop_ai_compute`, and select **Create**.
+1. Select **Agents** under your workspace, then **Create**. Name the project **expense\_agent** and enter a description, such as **Review expenses and draft a response.** Leave **Visual builder** selected. Under **AI Compute (optional)**, choose the AI compute from setup, usually **workshop\_ai\_compute**, and select **Create**.
 
     ![Create an agent project with Visual builder and AI compute](images/create-expense-project.jpg)
 
-2. The agent visual builder will open. Look at the top right of the page for your AI compute name and **(ACTIVE)**. If the project opens with **Error getting Agent**, select **Retry**. You can also return to **Agents** and reopen `expense_agent`.
+2. The agent visual builder will open. Look at the top right of the page for your AI compute name and **(ACTIVE)**. If the project opens with **Error getting Agent**, select **Retry**. You can also return to **Agents** and reopen **expense\_agent**.
 
     ![Empty Visual Builder canvas with the active workshop AI compute selected](images/empty-canvas.jpg)
 
@@ -34,13 +34,13 @@ Estimated Time: 1 hour
 
     ![Chat Trigger and Guardrails nodes on the development canvas](images/trigger-and-guardrails.jpg)
 
-4. Double-click the Guardrails node. Select its name, **GUARDRAILS_1**, and rename it `expense_agent_guardrails`.
+4. Double-click the Guardrails node. Select its name, **GUARDRAILS\_1**, and rename it **expense\_agent\_guardrails**.
 
     ![Guardrails node renamed expense_agent_guardrails](images/named-guardrails.jpg)
 
 5. Open the three guardrail sections. You can use the panel’s **Expand** icon for more room.
 
-    - Under **Personally identifiable information (PII)**, select **Input**. Check **Address** and **Telephone Number**. Each checked item shows its action. Keep **Block** selected for both.
+    - Under **Personally identifiable information (PII)**, select **Input**. Check **Address** and **Telephone Number**. Keep **Block** selected for both.
     - Under **Content moderation prevention**, select **Block** for **Input** and **Output**.
     - Under **Prompt Injection detection**, select **Block** for **Input**.
 
@@ -54,19 +54,15 @@ Estimated Time: 1 hour
 
     ![Canvas with arrows from Chat Trigger through expense_agent_guardrails to the executor](images/connected-executor.jpg)
 
-7. Double-click the **Executor** node to edit it. Click `AGENT_1` to update the name to `expense_review`, and press **Enter**. You can also add nodes by right-clicking an empty spot and entering the node name in **Filter**.
+7. Double-click the **Executor** node to edit it. Click **AGENT\_1** to update the name to **expense\_review**, and press **Enter**.
 
     ![Executor configuration with the node renamed expense_review](images/named-executor.jpg)
 
-8. On **Configuration**, select **OCI Generative AI service**. For **Region**, choose `us-chicago-1`, then open **Model** and select `google.gemini-2.5-pro` if it is listed. You can also use another model and region available to your account. Once the model is selected, set **Temperature** to `0.1` and keep the other model parameters at their defaults. Use this model and region for the RAG and Prompt tools.
+8. On **Configuration**, select **OCI Generative AI service**. For **Region**, choose **us-chicago-1**, then open **Model** and select **google.gemini-2.5-pro** if it is listed. You can also use another model and region available to your account. Once the model is selected, set **Temperature** to **0.1** and keep the other model parameters at their defaults. You will also use this model and region for the RAG and Prompt tools.
 
     ![Executor configured with Gemini 2.5 Pro in Chicago and a temperature of 0.1](images/executor-configuration.jpg)
 
-    **Troubleshooting an empty model list.** If **Model** shows **No matches found**, try another listed region. If all regions are empty, ask the workshop administrator to check your OCI Generative AI model access. Once access is available, reopen the model list and select a model to display its parameters.
-
-    ![Troubleshooting an empty model picker in Chicago showing No matches found and unavailable model parameters](images/model-picker-chicago.jpg)
-
-9. Open **Agent instructions**. Click inside the sample instructions to open the text box. Replace the sample text with the instructions below. They tell the executor how to use the tools you’ll create.
+9. Open **Agent instructions**. Click inside the instructions box. Replace the sample text with the instructions below. They tell the executor how to use the tools you’ll create.
 
     ```text
     <copy>
@@ -87,7 +83,7 @@ Estimated Time: 1 hour
     ```
 
 
-10. Open the **Context** tab. Keep **Enable Agent Memory** and **Limit conversation history** enabled. Set **Truncation Configuration** to **Keep Last N messages** and **Maximum Message Limits** to `40`. Leave **Limit tool output memory** off.
+10. Open the **Context** tab. Keep **Enable Agent Memory** and **Limit conversation history** enabled. Keep **Truncation Configuration** set to **Keep Last N messages** and **Maximum Message Limits** to **40**. Leave **Limit tool output memory** off.
 
     ![Executor context settings retain the last 40 messages](images/executor-context.jpg)
 
@@ -95,12 +91,11 @@ Estimated Time: 1 hour
 
 You will configure a SQL tool giving the agent access to the employee expense data that it will review.
 
-1. Drag **SQL** from **Tool templates** onto the canvas below `expense_review`. Hover over the executor’s **Tools** connector and drag from its circle onto the new SQL node.
+1. Drag **SQL** from **Tool templates** onto the canvas below **expense\_review**. Hover over the executor’s **Tools** connector and drag from its circle onto the new SQL node.
 
     ![The first SQL tool connected to the executor on the canvas](images/connect-claims-sql.jpg)
 
-2. Double-click the SQL tool to edit it. Click its generated name, enter `expense_db`, and press **Enter**. Optionally choose the **Expand** icon in its details panel to open the editor in a larger view.
-
+2. Double-click the SQL tool to edit it. Click its generated name, enter **expense\_db**, and press **Enter**.
     ![The SQL tool editor with its name set to expense_db](images/name-claims-sql.jpg)
 
 3. Click the default **Description**, paste the text below, and click outside the field. The executor uses the description when choosing a tool to use.
@@ -111,9 +106,9 @@ You will configure a SQL tool giving the agent access to the employee expense da
     </copy>
     ```
 
-4. On the **Parameters** tab, set **Query dialect** to **Spark SQL** and **Cluster** to `workshop_compute`.
+4. Set **Query dialect** to **Spark SQL** and **Cluster** to **workshop\_compute**.
 
-5. Paste the SQL below into the query editor. Keep the double braces around each parameter name, such as `{{employee_id}}`. The executor supplies these values when it calls the tool.
+5. Paste the SQL below into the query editor. Keep the double braces around each parameter name, such as **{{employee\_id}}**. The executor supplies these values when it calls the tool.
 
     ```sql
     <copy>
@@ -152,25 +147,25 @@ You will configure a SQL tool giving the agent access to the employee expense da
     </copy>
     ```
 
-6. Select **Max rows to return** and enter `20` in the number field that appears. This matches the page size in the query.
+6. Select **Max rows to return** and enter **20** in the number field that appears. This matches the page size in the query.
 
     ![Max rows to return enabled and set to 20 for the claims query](images/claims-row-limit.jpg)
 
-7. You should now see five parameters. Match each name with its row below, then enter its type, default, and description. AIDP may create `page_number` as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
+7. You should now see five parameters. Find each of the in the table below, then enter its type, default, and description. AIDP may create **page\_number** as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
 
     | Parameter | Type | Default | Description |
     | --- | --- | --- | --- |
-    | `employee_id` | String | Leave empty | Employee ID supplied by the user. |
-    | `evidence_version` | String | `INITIAL` | Use INITIAL unless the user requests VERIFIED. |
-    | `start_date` | String | `2026-10-01` | Inclusive start date, YYYY-MM-DD. |
-    | `end_date` | String | `2026-10-31` | Inclusive end date, YYYY-MM-DD. |
-    | `page_number` | Integer | `1` | Result page, starting at 1. |
+    | **employee\_id** | String | Leave empty | Employee ID supplied by the user. |
+    | **evidence\_version** | String | **INITIAL** | Use INITIAL unless the user requests VERIFIED. |
+    | **start\_date** | String | **2026-10-01** | Inclusive start date, YYYY-MM-DD. |
+    | **end\_date** | String | **2026-10-31** | Inclusive end date, YYYY-MM-DD. |
+    | **page\_number** | Integer | **1** | Result page, starting at 1. |
 
-8. On **Test**, enter `E100` for `employee_id`. Keep `INITIAL`, `2026-10-01`, `2026-10-31`, and page `1`. Select **Submit**. Expect seven rows, `C1001` through `C1007`, with `total_matching_amount` equal to `565.00` on each row.
+8. On **Test**, enter **E100** for **employee\_id**. Keep **INITIAL**, **2026-10-01**, **2026-10-31**, and page **1**. Select **Submit**. Expect to see seven rows, **C1001** through **C1007**.
 
     ![The Test tab returns claims C1001 through C1007 for Jordan Rivera](images/test-expense-claims.jpg)
 
-9. If you expanded the SQL tool editor, select **Close (X)** at the top right to return to the canvas.
+9. Select **Close (X)** at the top right of the tool editor to return to the canvas.
 
     ![The canvas shows the expense_db tool attached to the executor](images/claims-canvas.jpg)
 
@@ -178,11 +173,11 @@ You will configure a SQL tool giving the agent access to the employee expense da
 
 This RAG tool retrieves the policy passages the executor uses when reviewing claims.
 
-1. Hover over the **Tools** badge beneath the executor. Click the plus sign below it and select **RAG** in **Add Node**. AIDP adds the RAG node and connects it to the executor. The badge now shows **Tools (2)**.
+1. Hover over the **Tools** badge beneath the executor agent node. Click the plus sign that appears and select **RAG**. AIDP adds the RAG node and connects it to the executor. The badge now shows **Tools (2)**.
 
     ![The new RAG node connected to the executor alongside the claims SQL tool](images/connect-policy-rag.jpg)
 
-2. Double-click the RAG tool to edit it. Click its name, enter `expense_policy_db`, and press **Enter**.
+2. Double-click the RAG tool to edit it. Click its name, enter **expense\_policy\_db**, and press **Enter**.
 
     ![The RAG tool renamed expense_policy_db on its Parameters tab](images/name-policy-rag.jpg)
 
@@ -194,11 +189,11 @@ This RAG tool retrieves the policy passages the executor uses when reviewing cla
     </copy>
     ```
 
-4. On the **Parameters** tab, open the **Knowledge base** search selector. Expand `agent_data_assets`, then `acme_expenses`, and select `expense_policy`.
+4. On the **Parameters** tab, open the **Knowledge base** search selector. Expand **agent\_data\_assets**, then **acme\_expenses**, and select **expense\_policy**.
 
     ![The knowledge base picker shows expense_policy under agent_data_assets and acme_expenses](images/choose-policy-knowledge-base.jpg)
 
-5. Set **Response Synthesizer Model Region** and **Response Synthesizer Model** to the region and model you selected in Task 1. Set **Limit - number of documents to retrieve** to `40`, **Temperature** to `0.1`, and **Maximum output tokens** to `8192`.
+5. Set **Response Synthesizer Model Region** and **Response Synthesizer Model** to the region and model you selected in Task 1. Set **Limit - number of documents to retrieve** to **40**, **Temperature** to **0.1**, and **Maximum output tokens** to **8192**.
 
     ![The RAG tool with the selected policy knowledge base and response synthesizer settings](images/policy-rag-configuration.jpg)
 
@@ -210,27 +205,23 @@ This RAG tool retrieves the policy passages the executor uses when reviewing cla
     </copy>
     ```
 
-7. When the tool returns a result, look for the meal limit of **USD 75 per person per calendar day**, including tips. Read the source passage below the answer. It should identify **ACME-EXP-2.0**, effective **2026-01-01**. The filename in the source path should be `acme-expense-policy.pdf`. The example below shows a successful result from an earlier run.
+7. When the tool returns a result, look for the meal limit of **USD 75 per person per calendar day**, including tips.
 
     ![Earlier successful RAG test showing the meal limit and a retrieved policy passage](images/test-policy-passages.jpg)
 
-    **If the test returns an error.** If you see **Failed to fetch results: Internal Server Error**, check the selected knowledge base, region, and model, then retry once. An empty results panel provides no policy passage to verify. Record the error and continue with the next exercise.
+8. If you want to test another rule, try **Retrieve RCPT-01 and its treatment of an attached receipt whose itemization is UNKNOWN.** Find the passage that explains what to ask for when a receipt is attached and its itemization is still unknown.
 
-    ![RAG tool test showing an internal server error and an empty results panel](images/policy-test-error.jpg)
-
-8. To look up another rule, try `Retrieve RCPT-01 and its treatment of an attached receipt whose itemization is UNKNOWN.` Find the passage that explains what to ask for when a receipt is attached and its itemization is still unknown.
-
-9. If you expanded the RAG tool editor, select **Close (X)** at the top right to return to the canvas.
+9. Select **Close (X)** at the top right to return to the canvas.
 
 ## Task 4: Add a Prompt tool to Draft the Employee Email
 
 The prompt tool will be used to compile an email to an employee after expenses have been reviewed.
 
-1. Hover over the executor’s **Tools** badge. Click the plus sign below it and choose **Prompt** in **Add Node**. Confirm the canvas shows `PROMPT_1` and the executor now has **Tools (3)**. Select the new node and use **Expand** in the lower details panel to open the full editor.
+1. Hover over the executor’s **Tools** badge. Click the plus sign below it and choose **Prompt** in **Add Node**. Confirm the canvas shows **PROMPT\_1** and the executor now has **Tools (3)**. Select the new node and use **Expand** in the lower details panel to open the full editor.
 
     ![The new Prompt node connected alongside the claims and policy tools](images/connect-email-prompt.jpg)
 
-2. Click its name, enter `review_response`, and press **Enter**.
+2. Click its name, enter **review\_response**, and press **Enter**.
 
     ![Prompt tool editor with its name set to review_response](images/name-email-prompt.jpg)
 
@@ -242,7 +233,7 @@ The prompt tool will be used to compile an email to an employee after expenses h
     </copy>
     ```
 
-4. On the **Parameters** tab, choose the same model and region from Task 1. Set **Temperature** to `0.1` and **Maximum output tokens** to `8192`.
+4. Choose the same model and region from Task 1. Set **Temperature** to **0.1** and **Maximum output tokens** to **8192**.
 
 5. Open the **Query** tab and copy the prompt below. Paste it into the field. The four names in double braces are the parameter inputs the executor will supply.
 
@@ -274,24 +265,24 @@ The prompt tool will be used to compile an email to an employee after expenses h
     </copy>
     ```
 
-6. Four fields are created from the prompt. Leave their defaults empty, keep the type as **String**, and enter a description for each one using the table below.
+6. Four parameters are created from the prompt. Leave their defaults empty, keep the type as **String**, and enter a description for each one using the table below.
 
     | Parameter | Description |
     | --- | --- |
-    | `employee_name` | Employee name from SQL. |
-    | `employee_email` | Employee email from SQL. |
-    | `review_scope` | Employee ID, start_date/end_date, snapshot, reviewed/matching counts, SQL total, actual coverage limits, mode=DRAFT_ONLY, and tone=formal or the requested tone. Coverage limits are not policy dollar limits. |
-    | `review_findings` | Policy ID, effective date, filename, then SUPPORTED VIOLATIONS and INFORMATION NEEDED. Include every affected claim ID, rule, fact and action. Put shared meal-day excesses under supported violations with all contributor IDs. |
+    | **employee\_name** | Employee name from SQL. |
+    | **employee\_email** | Employee email from SQL. |
+    | **review\_scope** | Employee ID, start\_date/end\_date, snapshot, reviewed/matching counts, SQL total, actual coverage limits, mode=DRAFT\_ONLY, and tone=formal or the requested tone. Coverage limits are not policy dollar limits. |
+    | **review\_findings** | Policy ID, effective date, filename, then SUPPORTED VIOLATIONS and INFORMATION NEEDED. Include every affected claim ID, rule, fact and action. Put shared meal-day excesses under supported violations with all contributor IDs. |
 
 7. Open the **Test** tab. Enter these values for an example completed assessment of Maya Chen's October 6 lodging claim.
 
     | Parameter | Test input |
     | --- | --- |
-    | `employee_name` | `Maya Chen` |
-    | `employee_email` | `maya.chen.e2000@example.com` |
-    | `review_scope` | `Employee E2000. Expenses dated 2026-10-06 through 2026-10-06. INITIAL evidence. Reviewed 1 of 1 claims, USD 245.00. Coverage: complete for this scope. DRAFT_ONLY, formal tone.` |
+    | **employee\_name** | **Maya Chen** |
+    | **employee\_email** | **maya.chen.e2000@example.com** |
+    | **review\_scope** | **Employee E2000. Expenses dated 2026-10-06 through 2026-10-06. INITIAL evidence. Reviewed 1 of 1 claims, USD 245.00. Coverage: complete for this scope. DRAFT\_ONLY, formal tone.** |
 
-    Paste the completed findings into `review_findings`.
+    Paste the example completed findings into **review\_findings**.
 
     ```text
     <copy>
@@ -299,7 +290,7 @@ The prompt tool will be used to compile an email to an employee after expenses h
     </copy>
     ```
 
-8. Select **Submit** and read the email as if you were Maya. Confirm it says **Draft - not sent**, is addressed to `maya.chen.e2000@example.com`, and names claim `X2026-00287`. Under **Information needed**, it should ask for the room-upgrade preapproval record. The supplied evidence supports no confirmed violation.
+8. Select **Submit** and read the email as if you were Maya. Confirm it says **Draft - not sent**, is addressed to **maya.chen.e2000@example.com**, and names claim **X2026-00287**. Under **Information needed**, it should ask for the room-upgrade preapproval record. The supplied evidence supports no confirmed violation.
 
     ![The Prompt tool returns an unsent draft for Maya and asks for her upgrade preapproval](images/test-prompt-draft.jpg)
 
@@ -307,15 +298,15 @@ The prompt tool will be used to compile an email to an employee after expenses h
 
 This SQL tool will allow the agent to answer questions from the expense reviewer about expense totals across different categories.
 
-1. Return to the canvas. Hover over the executor’s **Tools** badge, click the plus sign below it, and choose **SQL** in **Add Node**. AIDP connects the new SQL tool. Open it and name it `expense_explore`.
+1. Return to the canvas. Hover over the executor’s **Tools** badge, click the plus sign below it, and choose **SQL** in **Add Node**. AIDP connects the new SQL tool. Open it and name it **expense\_explore**.
 
     ![A fourth tool connected to the executor for spending analysis](images/connect-expense-explore.jpg)
 
-2. Set its description to `Find employee identities and return date-filtered spending summaries; this tool does not make policy judgments.`
+2. Set its description to **Find employee identities and return date-filtered spending summaries; this tool does not make policy judgments.**
 
     ![The expense_explore tool description identifies employee lookup and spending summaries](images/describe-expense-explore.jpg)
 
-3. Under **Parameters**, choose **Spark SQL** and the `workshop_compute` cluster. Set **Max rows to return** to `25`, then paste the query below into the SQL editor.
+3. Choose **Spark SQL** and the **workshop\_compute** cluster. Set **Max rows to return** to **25**, then paste the query below into the SQL editor.
 
     ```sql
     <copy>
@@ -418,42 +409,38 @@ This SQL tool will allow the agent to answer questions from the expense reviewer
 
     ![Spending SQL query, result-row limit, and generated tool parameters](images/configure-expense-explore.jpg)
 
-4. Ten parameter fields are created. Use the names in the table to set their types, defaults, and descriptions. Set `page_number` to **Integer** here too. The default `overview` returns the totals. You’ll change the mode to `directory` when you look up a name.
+4. Ten parameter fields are created. Use the names in the table to set their types, defaults, and descriptions. Set **page\_number** to **Integer** here too. The default **overview** returns the totals. You’ll change the mode to **directory** when you look up a name.
 
     | Parameter | Type | Default | Description |
     | --- | --- | --- | --- |
-    | `query_mode` | String | `overview` | overview for coverage/counts; directory to find employee IDs/names; summary for SQL-aggregated spending. No policy assessment. |
-    | `group_by` | String | `month` | For summary: month, category, department, region, employee, or month_category. Other modes ignore this valid default. |
-    | `evidence_version` | String | `INITIAL` | One immutable evidence snapshot: INITIAL or VERIFIED. Never combine their totals. |
-    | `start_date` | String | `2026-05-01` | Inclusive expense date YYYY-MM-DD. First expense date: May 1, 2026. |
-    | `end_date` | String | `2026-10-31` | Inclusive expense date YYYY-MM-DD. Last expense date: October 31, 2026. |
-    | `employee_id` | String | `ALL` | ALL or one exact employee ID from the user or directory. Never guess an ambiguous name. |
-    | `department` | String | `ALL` | ALL or Sales, Consulting, Engineering, Customer Success, Finance, Operations; case insensitive. |
-    | `region` | String | `ALL` | ALL or North America, Europe, Asia Pacific, Latin America; case insensitive. |
-    | `search` | String | `ALL` | ALL for no name filter; otherwise a case-insensitive employee ID/name substring. Return ambiguous matches for clarification. |
-    | `page_number` | Integer | `1` | Integer page starting at 1; 25 groups or people per page. Read total_matching_groups and fetch further pages when needed. Scope totals repeat and must be used once. |
+    | **query\_mode** | String | **overview** | overview for coverage/counts; directory to find employee IDs/names; summary for SQL-aggregated spending. No policy assessment. |
+    | **group\_by** | String | **month** | For summary: month, category, department, region, employee, or month\_category. Other modes ignore this valid default. |
+    | **evidence\_version** | String | **INITIAL** | One immutable evidence snapshot: INITIAL or VERIFIED. Never combine their totals. |
+    | **start\_date** | String | **2026-05-01** | Inclusive expense date YYYY-MM-DD. First expense date: May 1, 2026. |
+    | **end\_date** | String | **2026-10-31** | Inclusive expense date YYYY-MM-DD. Last expense date: October 31, 2026. |
+    | **employee\_id** | String | **ALL** | ALL or one exact employee ID from the user or directory. Never guess an ambiguous name. |
+    | **department** | String | **ALL** | ALL or Sales, Consulting, Engineering, Customer Success, Finance, Operations; case insensitive. |
+    | **region** | String | **ALL** | ALL or North America, Europe, Asia Pacific, Latin America; case insensitive. |
+    | **search** | String | **ALL** | ALL for no name filter; otherwise a case-insensitive employee ID/name substring. Return ambiguous matches for clarification. |
+    | **page\_number** | Integer | **1** | Integer page starting at 1; 25 groups or people per page. Read total\_matching\_groups and fetch further pages when needed. Scope totals repeat and must be used once. |
 
-5. Open **Test** and select **Submit** with the defaults. When a result row appears, scroll across it and check `scope_claim_count` (5,000), `scope_employee_count` (100), and `scope_total_amount` (USD 568,394.55). These are the totals for all employees from May through October in the INITIAL snapshot. The example below shows a successful result from an earlier run.
+5. Open **Test** and select **Submit** with the defaults. When a result row appears, scroll across it and check **scope\_claim\_count** (5,000), **scope\_employee\_count** (100), and **scope\_total\_amount** (USD 568,394.55). These are the totals for all employees from May through October in the INITIAL snapshot.
 
     ![Earlier successful expense overview showing the claim count, employee count, and claimed amount](images/test-expense-overview.jpg)
-
-    If **Failed to fetch results** appears and the panel stays empty, check the Spark cluster, the ten parameter defaults, and the 25-row limit. Record the error and continue to the formatter. The optional data-check notebook in the setup lab lets you verify the underlying totals separately.
-
-    ![Spending overview test with the workshop defaults entered and a fetch error in place of a result](images/expense-overview-test-error.jpg)
 
 ## Task 6: Add a Custom Tool to Format A2UI Output
 
 We would like the agent to produce rich output, such as the ability to include charts and visualizations in its responses to analytics questions. The following custom tool will allow the agent to respond to queries with A2UI formatted output.
 
-1. On the canvas, hover over the executor’s **Tools** badge. Click its plus sign, then select **Custom Tool** in **Add Node**. Open the new `CUSTOM_1` node and rename it `expense_dashboard`. The executor should show **Tools (5)**.
+1. On the canvas, hover over the executor’s **Tools** badge. Click its plus sign, then select **Custom Tool** in **Add Node**. Open the new **CUSTOM\_1** node and rename it **expense\_dashboard**. The executor should show **Tools (5)**.
 
     ![The custom expense dashboard tool connected to the executor](images/connect-expense-dashboard.jpg)
 
-2. Download the [expense formatter ZIP](files/expense-a2ui-tool.zip?download=1). On the **Package** tab, choose **Select a file or drop one here** and upload the ZIP as downloaded. On **Parameters**, check that **Tools** shows **1/1 enabled** and the packaged tool `expense_review_dashboard` is selected. On the canvas, the node is named `expense_dashboard`. In Playground traces, it appears as `expense_dashboard.tool`.
+2. Download the [expense formatter ZIP](files/expense-a2ui-tool.zip?download=1). On the **Package** tab, choose **Select a file or drop one here** and upload the ZIP as downloaded. On **Parameters**, check that **Tools** shows **1/1 enabled** and the packaged tool **expense\_review\_dashboard** is selected.
 
     ![Parameters tab showing the ZIP contents and the enabled expense_review_dashboard tool, version 1.4.6](images/formatter-package.jpg)
 
-3. Open **Test**, enter `PREVIEW` in **review_json**, and select **Submit**. The preview returns A2UI text describing a chart and a table with two example claims totaling USD 80.00. Agent Hub renders the chart and table.
+3. Open **Test**, enter **PREVIEW** in **review\_json**, and select **Submit**. The preview returns A2UI text describing a chart and a table with two example claims totaling USD 80.00. The chart and table will not render in this test or the playground, but will later in Agent Hub.
 
     ![Formatter test showing the PREVIEW input and A2UI response in Test results](images/formatter-test.jpg)
 
@@ -462,11 +449,13 @@ We would like the agent to produce rich output, such as the ability to include c
 
 Now that you have created an executor agent with guardrails, tools, and a chat trigger you are ready to test it in the Playground.
 
-1. Confirm the executor shows **Tools (5)**. Check that `expense_db`, `expense_policy_db`, `review_response`, `expense_explore`, and `expense_dashboard` are connected. The final agent diagram should look like the image below.
+1. Confirm the executor shows **Tools (5)**. Check that **expense\_db**, **expense\_policy\_db**, **review\_response**, **expense\_explore**, and **expense\_dashboard** are connected. The final agent diagram should look like the image below.
 
     ![The expense agent flow with all five tools connected to the executor](images/five-tool-flow.jpg)
 
 2. Select **Playground** above the canvas. The editor may briefly show **Deploying** while it prepares the session. Use the **Create New Session** plus button beside **Select session** to start a fresh conversation when needed.
+
+    ![The expense agent flow with all five tools connected to the executor](images/five-tool-flow-playground.jpg)
 
 3. Paste the request below into **Ask a question** and select **Send**. You’re asking for one email covering all of Jordan’s October claims.
 
@@ -476,31 +465,33 @@ Now that you have created an executor agent with guardrails, tools, and a chat t
     </copy>
     ```
 
-4. In **Test details**, select **Show traces**. Expand your request and then `expense_review.workflow`. Expand each **tools.task** row. The claims, policy, draft, and formatter calls should appear in order as `expense_db.tool`, `expense_policy_db.tool`, `review_response.tool`, and `expense_dashboard.tool`. Select a tool. On **Info**, expand **Input** and **Output** separately.
+4. View the **Test details**. Expand your request and then **expense\_review.workflow**. Expand each **tools.task** row. The claims, policy, draft, and formatter calls should appear in order as **expense\_db.tool**, **expense\_policy\_db.tool**, **review\_response.tool**, and **expense\_dashboard.tool**. Select a tool. On **Info**, expand **Input** and **Output** separately.
 
     ![Playground trace with the first tool selected, Input expanded, and Output available below](images/initial-review-trace.jpg)
 
-5. Compare Jordan’s review and draft with the expected results below. If the formatter returns `[INVALID_CONFIG] Missing rows; Missing policy_source`, inspect its **Input**. In `review_json`, `rows` and `policy_source` belong at the top level alongside `findings`. Check the executor instructions in Task 1, step 9. Treat the review as incomplete if the formatter reports an error and no complete review or draft is returned.
+5. Compare Jordan’s review and draft with the expected results below.
 
     | Claim or result | Expected finding |
     | --- | --- |
-    | Review scope | Jordan Rivera (`E100`), October 1–31, 2026, `INITIAL`. Seven claims total USD 565.00. |
-    | `C1001` | The USD 75 meal is at the daily limit. Look for **No issue found in the evaluated rule**, even though the claim was flagged for review. |
-    | `C1002` and `C1003` | **Supported violation** of the daily limit. The two meals total USD 80.00 against a USD 75.00 limit. Look for one shared USD 5.00 excess and an action to address it. |
-    | `C1004` | **Needs information**. The hotel upgrade has no recorded preapproval reference. Ask for the approval record. |
-    | `C1005` | **Supported violation**. The USD 18 taxi claim has a confirmed absent receipt. Even at that amount, the policy requires an itemized receipt. |
-    | `C1006` | **No issue found in the evaluated rule** applies to both the standard rental class (`RENTAL-01`) and the verified cost-effective transport (`GROUND-01`). |
-    | `C1007` | **Needs information**. The receipt is attached. Its itemization and the cost-effectiveness of the transport still need checking. |
-    | Email | One **Draft - not sent** addressed to `jordan.rivera@example.com`, with the supported findings and questions for Jordan. |
+    | Review scope | Jordan Rivera (**E100**), October 1–31, 2026, **INITIAL**. Seven claims total USD 565.00. |
+    | **C1001** | The USD 75 meal is at the daily limit. Look for **No issue found in the evaluated rule**, even though the claim was flagged for review. |
+    | **C1002** and **C1003** | **Supported violation** of the daily limit. The two meals total USD 80.00 against a USD 75.00 limit. Look for one shared USD 5.00 excess and an action to address it. |
+    | **C1004** | **Needs information**. The hotel upgrade has no recorded preapproval reference. Ask for the approval record. |
+    | **C1005** | **Supported violation**. The USD 18 taxi claim has a confirmed absent receipt. Even at that amount, the policy requires an itemized receipt. |
+    | **C1006** | **No issue found in the evaluated rule** applies to both the standard rental class (**RENTAL-01**) and the verified cost-effective transport (**GROUND-01**). |
+    | **C1007** | **Needs information**. The receipt is attached. Its itemization and the cost-effectiveness of the transport still need checking. |
+    | Email | One **Draft - not sent** addressed to **jordan.rivera@example.com**, with the supported findings and questions for Jordan. |
 
     ![Corrected Jordan review with all seven claims and the unsent email draft](images/jordan-corrected-review.jpg)
 
-    If the answer ends partway through the claims table, reopen the conversation and check whether it contains all seven claims and the full draft. The example below ends at `C10` and omits the email. Use the formatter trace in step 4 to inspect the error.
+    If the answer ends partway through the claims table, refresh the page to reopen the conversation and check whether it contains all seven claims and the full draft. The example below ends at **C10** and omits the email. Use the formatter trace in step 4 to inspect the error.
 
     ![Incomplete Jordan review ending midway through the first claim, with no email draft](images/jordan-incomplete-review.jpg)
 
 
 6. Choose the icon to **Create New Session**. Wait until the new session name appears before entering the following request. Use **Send**.
+
+    ![Incomplete Jordan review ending midway through the first claim, with no email draft](images/jordan-incomplete-review.jpg)
 
     ```text
     <copy>
@@ -508,13 +499,11 @@ Now that you have created an executor agent with guardrails, tools, and a chat t
     </copy>
     ```
 
-7. In **Test details**, expand the request, `expense_review.workflow`, and its **tools.task** rows. In the two `expense_db.tool` calls, check the date (`2026-10-10`) and the input snapshots (`INITIAL`, then `VERIFIED`). In **Output**, find `C1004`. Both rows should show USD 240.00. INITIAL has `UNKNOWN` preapproval and no reference. VERIFIED has `APPROVED` and reference `APR-2026-1004`. Check the `expense_policy_db.tool` output for `LODGE-01`, then compare the agent’s explanation with those records.
+7. In **Test details**, expand the request, **expense\_review.workflow**, and its **tools.task** rows to review them
 
     ![October 10 comparison trace with INITIAL and VERIFIED claims calls and the policy lookup](images/compare-approval-trace.jpg)
 
-8. Start a new session and send the monthly spending question below. In the `expense_explore.tool` trace, look for `query_mode = summary` and `group_by = month`. The tool can use its saved defaults for the search filter, dates, and evidence version, so these may be absent from **Input**. In **Output**, check for six months totaling 5,000 claims and USD 568,394.55.
-
-    Open **Output** for `expense_dashboard.tool`. A successful formatter call returns A2UI chart and table content. If it reports `[TOOL_EXECUTION_ERROR] 'findings'`, the summary input is missing its top-level `findings` field. Check the summary-mode instructions in Task 1, step 9. Record the formatter error even if the chat displays a chart with the correct totals.
+8. Start a new session and send the monthly spending question below. This question is answered with an A2UI formatted visualization, which will render when displayed in the Agent Hub, but is hard to read in the playground.
 
     ```text
     <copy>
@@ -532,7 +521,7 @@ Now that you have created an executor agent with guardrails, tools, and a chat t
     </copy>
     ```
 
-    The directory contains two employees named Alex Morgan. Look for both choices, `E2008 — Alex Morgan` and `E2009 — Alex Morgan`, followed by a question asking which ID to review. If a response asks you to choose without listing the IDs, ask it to show both matches from the directory.
+    The directory contains two employees named Alex Morgan. Look for both choices, **E2008 — Alex Morgan** and **E2009 — Alex Morgan**, followed by a question asking which ID to review. If a response asks you to choose without listing the IDs, ask it to show both matches from the directory.
 
     ![Expense agent offering E2008 in Asia Pacific and E2009 in Latin America before asking which Alex Morgan to review](images/alex-directory-choices.jpg)
 

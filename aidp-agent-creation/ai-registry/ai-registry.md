@@ -20,7 +20,7 @@ Estimated Time: 25–35 minutes
 
 ## Task 1: Prepare Agent Card and Deploy the Expense Agent
 
-1. From the homepage, select **Agents** then `expense_agent`. In the upper-right toolbar, select the card icon immediately to the left of **Deploy**. The **Edit agent card** dialog opens.
+1. From the homepage, select **Agents** then **expense\_agent**. In the upper-right toolbar, select the card icon immediately to the left of **Deploy**. The **Edit agent card** dialog opens.
 
     ![Agent metadata icon in the expense project toolbar](images/expense-metadata-button.jpg)
 
@@ -36,16 +36,16 @@ Estimated Time: 25–35 minutes
 
     | Skill name | Skill ID | Description | Tags |
     | --- | --- | --- | --- |
-    | `Review expense claims` | `review_expenses` | `Check employee claims against the ACME expense policy and draft a follow-up email.` | `expenses, policy` |
-    | `Summarize expense spending` | `summarize_expenses` | `Summarize claimed spending by month, category, department, region, or employee.` | `expenses, analytics` |
+    | **Review expense claims** | **review\_expenses** | **Check employee claims against the ACME expense policy and draft a follow-up email.** | **expenses, policy** |
+    | **Summarize expense spending** | **summarize\_expenses** | **Summarize claimed spending by month, category, department, region, or employee.** | **expenses, analytics** |
 
     ![Agent card with expense claim review and spending summary skills](images/expense-card-skills.jpg)
 
-4. Select **Deploy**. For **Active AI Compute**, choose `workshop_ai_compute` from your workspace. Keep the other defaults and select **Deploy**.
+4. Select **Deploy**. For **Active AI Compute**, choose **workshop\_ai\_compute** from your workspace. Keep the other defaults and select **Deploy**.
 
     ![Expense agent deployment with the active workshop AI compute](images/deploy-expense-agent.jpg)
 
-5. When deployment completes, open **Details** and check for **DEPLOYED**. If deployment fails, return to **Flow** and reopen the five tools. In `expense_dashboard`, confirm that the formatter ZIP and **1/1 enabled** appear on **Package**. Reattach the ZIP if that tab is empty, reopen the project to verify it persisted, and deploy again. The agent card URL identifies the agent and lists its skills. The chat and A2A endpoints let clients send requests to the deployed agent.
+5. When deployment completes, open **Details** and check for **DEPLOYED**. If deployment fails, return to **Flow** and reopen the five tools. In **expense\_dashboard**, confirm that the formatter ZIP and **1/1 enabled** appear on **Package**. Reattach the ZIP if that tab is empty, reopen the project to verify it persisted, and deploy again. The agent card URL identifies the agent and lists its skills. The chat and A2A endpoints let clients send requests to the deployed agent.
 
     ![Deployed expense agent Details with its agent card, chat, and A2A endpoints; environment-specific URL portions obscured](images/expense-deployment-details.jpg)
 
@@ -59,7 +59,7 @@ Estimated Time: 25–35 minutes
 
 ## Task 2: Prepare Agent Card and Deploy the Weekly Business Review Agent
 
-1. Open the `WeeklyBusinessReview` agent. In the upper-right toolbar, select the card icon immediately to the left of **Deploy**. The **Edit agent card** dialog opens.
+1. Open the **WeeklyBusinessReview** agent. In the upper-right toolbar, select the card icon immediately to the left of **Deploy**. The **Edit agent card** dialog opens.
 
 2. Add the following **Name**,  **Description**, and **Version** to the agent card.
 
@@ -73,9 +73,9 @@ Estimated Time: 25–35 minutes
 
     | Skill name | Skill ID | Description | Tags |
     | --- | --- | --- | --- |
-    | `Review weekly sales and renewals` | `weekly_business_review` | `Summarize a regional Enterprise pipeline and identify the accounts behind renewal exposure.` | `pipeline, renewals` |
+    | **Review weekly sales and renewals** | **weekly\_business\_review** | **Summarize a regional Enterprise pipeline and identify the accounts behind renewal exposure.** | **pipeline, renewals** |
 
-4. Select **Deploy**. For **Active AI Compute**, choose `workshop_ai_compute`. Keep the other defaults, select **Deploy**, and wait for deployment to complete.
+4. Select **Deploy**. For **Active AI Compute**, choose **workshop\_ai\_compute**. Keep the other defaults, select **Deploy**, and wait for deployment to complete.
 
     ![Weekly Business Review deployment with the active workshop AI compute](images/deploy-weekly-agent.jpg)
 
@@ -89,7 +89,7 @@ Estimated Time: 25–35 minutes
 
     ![Register menu with the Agent registration option](images/register-menu.jpg)
 
-3. Keep **Local Agent** selected. Check that the preselected workspace is the one where you built both agents (`Lab_workspace` in the workshop environment). Select `expense_agent`, wait for **Next** to become available, and select it.
+3. Keep **Local Agent** selected. Check that the preselected workspace is the one where you built both agents (**Lab\_workspace** in the workshop environment). Select **expense\_agent**, wait for **Next** to become available, and select it.
 
     ![Local agent registration with the expense project selected](images/register-expense-project.jpg)
 
@@ -97,7 +97,7 @@ Estimated Time: 25–35 minutes
 
     ![Registration preview of Expense Review Agent and its skills](images/register-expense-preview.jpg)
 
-5. Select **Register**, then **Agent**. In the same workspace, choose `WeeklyBusinessReview` and select **Next**. Check the preview for **Weekly Business Review Agent** and its weekly sales and renewals skill, then select **Register**.
+5. Select **Register**, then **Agent**. In the same workspace, choose **WeeklyBusinessReview** and select **Next**. Check the preview for **Weekly Business Review Agent** and its weekly sales and renewals skill, then select **Register**.
 
     ![Weekly Business Review local agent ready to register, with card version, description, and skill](images/register-weekly-agent.jpg)
 

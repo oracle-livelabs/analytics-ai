@@ -36,7 +36,7 @@ Estimated Time: 30 minutes
 
     ![Registered Expense Review Agent and Weekly Business Review Agent in the Hub agent picker](images/choose-registered-agent.jpg)
 
-3. To let Agent Hub choose an agent, start with an empty composer and no agent selected. Paste the question below and send it. If a request to invoke **Expense Review Agent** appears, approve it. To direct a request to that agent yourself, choose it from **Attach** and look for the `@Expense Review Agent` chip before sending.
+3. To let Agent Hub choose an agent, start with an empty composer and no agent selected. Paste the question below and send it. If a request to invoke **Expense Review Agent** appears, approve it. To direct a request to that agent yourself, choose it from **Attach** and look for the **@Expense Review Agent** chip before sending.
 
     ```text
     <copy>
@@ -54,11 +54,11 @@ Estimated Time: 30 minutes
 
     In the San Jose reservation, the Registry listed both agents. Expense and sales chats, including a plain-text sales question, returned the error shown below. If your direct retry also fails, record the prompt, time, region, and message for [workshop support](mailto:livelabs-help-analytics_us@oracle.com).
 
-    To check the business answers in the same reservation, return to AIDP, select **Agents**, and open the project’s **Playground**. Choose **Create New Session**, wait for a session name, and send the question there. Use `expense_agent` for steps 3–6 and 11, and `WeeklyBusinessReview` for steps 7–10. If Playground displays A2UI text, check the values in the grid data or ask for the same figures in plain text.
+    To check the business answers in the same reservation, return to AIDP, select **Agents**, and open the project’s **Playground**. Choose **Create New Session**, wait for a session name, and send the question there. Use **expense\_agent** for steps 3–6 and 11, and **WeeklyBusinessReview** for steps 7–10. If Playground displays A2UI text, check the values in the grid data or ask for the same figures in plain text.
 
     ![San Jose Agent Hub returning Chat runtime error on the expense review and its monthly spending follow-up](images/expense-chat-runtime-error.jpg)
 
-    When a reply arrives, check it against the source data. Maya Chen (`E2000`) has one INITIAL claim on October 6, `X2026-00287`, for USD 245.00. The receipt is attached and itemized. The upgrade preapproval is `UNKNOWN`, so the review should ask for the approval record.
+    When a reply arrives, check it against the source data. Maya Chen (**E2000**) has one INITIAL claim on October 6, **X2026-00287**, for USD 245.00. The receipt is attached and itemized. The upgrade preapproval is **UNKNOWN**, so the review should ask for the approval record.
 
     The completed Hub dashboards in this task were captured in a December 3 reservation. Compare the claim IDs, dates, and totals beside each example with the reply in your own chat.
 
@@ -92,7 +92,7 @@ Estimated Time: 30 minutes
 
     ![Example of the completed North America dashboard with USD 10.8 million in pipeline and USD 6.15 million in at-risk renewals](images/weekly-na-pipeline.jpg)
 
-    If you are using Playground, ask `In plain text, show the North America Enterprise weekly business review for July 27 to August 2, 2026. Include pipeline, opportunities and at-risk renewals.` Check the three accounts behind the total. Account A contributes USD 2.40 million, H contributes USD 1.95 million, and B contributes USD 1.80 million.
+    If you are using Playground, ask **In plain text, show the North America Enterprise weekly business review for July 27 to August 2, 2026. Include pipeline, opportunities and at-risk renewals.** Check the three accounts behind the total. Account A contributes USD 2.40 million, H contributes USD 1.95 million, and B contributes USD 1.80 million.
 
     ![North America July sales and renewal figures returned in the San Jose Playground](images/weekly-july-playground.jpg)
 
@@ -120,7 +120,7 @@ Estimated Time: 30 minutes
 
     ![Example of the August APAC renewal dashboard with Account G remaining at risk](images/weekly-apac-august-renewals.jpg)
 
-11. For an optional employee-directory test, start a new chat with **Expense Review Agent**. Ask `Review the October 2026 expenses for Alex Morgan using INITIAL evidence.` Two employees match. The agent should offer **E2008** and **E2009** and ask which one to review.
+11. For an optional employee-directory test, start a new chat with **Expense Review Agent**. Ask **Review the October 2026 expenses for Alex Morgan using INITIAL evidence.** Two employees match. The agent should offer **E2008** and **E2009** and ask which one to review.
 
 
 ## Task 2: Explore Agent Hub
