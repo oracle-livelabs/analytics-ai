@@ -20,15 +20,15 @@ Estimated Time: 30 minutes
 
 ## Task 1: Access the Agent Hub and Ask Questions
 
-1. Return to the homepage of your AIDP instance. Find the tile that says **Experience Agent Hub** and select **Open Agent Hub**. You may be prompted to sign in, use the same credentials you sue to sign into OCI.
+1. Return to the homepage of your AIDP instance. Find the tile that says **Experience Agent Hub** and select **Open Agent Hub**. You may be prompted to sign in, use the same credentials you use to sign in to OCI.
 
     ![AIDP home page with the Experience Agent Hub tile and Open Agent Hub button](images/open-agent-hub.jpg)
 
-2. The Agent Hub chat interface will open. Select the badge icon to review the approval modes. **Ask for approval** means Agent Hub will ask your approval before invoking a specific agent.. **Approve for me** allows Agent Hub to invoke registered agents without your specific pre-approval. The microphone icon lets you provide audio input.
+2. The Agent Hub chat interface will open. Select the badge icon to review the approval modes. **Ask for approval** means Agent Hub will ask your approval before invoking a specific agent. **Approve for me** allows Agent Hub to invoke registered agents without your specific pre-approval. The microphone icon lets you provide audio input.
 
     ![Approval menu in the Agent Hub chat composer showing both approval modes](images/hub-chat-controls.jpg)
 
-    To select an agent directly, open select the plus icon and choose **Choose an agent**. In **Agents Suggestions**, select a registered agent to add its name to the composer. **Upload files** is also available in the Attach menu.
+    To select an agent directly, select the plus icon and choose **Choose an agent**. Select a registered agent to add its name. **Upload files** is also available in the Attach menu.
 
     ![Registered Expense Review Agent and Weekly Business Review Agent in the Hub agent picker](images/choose-registered-agent.jpg)
 
@@ -119,18 +119,18 @@ Now to further explore the Agent Hub features.
 
     ![Topics tab showing zero topics and the Add Topic button](images/hub-registry-topics.jpg)
 
-3. Select your **Administration** in the bottom corner.
+3. Select your **Administration** in the bottom corner. This is optional and only accessible if you are an Agent Hub admin.
 
     ![Profile menu with the Administration option](images/hub-administration-menu.jpg)
 
-4. The **Orchestrator Setup** section allows you, as an Agent Hub Admin, to update the setting used for the orchestrator agent that delegates rquests to your agents. Settings include the region and model used for the orchestrator, as well as the guardrails.
+4. The **Orchestrator Setup** section allows you, as an Agent Hub Admin, to update the setting used for the orchestrator agent that delegates requests to your agents. Settings include the region and model used for the orchestrator, as well as the guardrails.
 
-Under **Topic Permissions** you can set who can create and manage topics.
+    Under **Topic Permissions** you can set who can create and manage topics.
 
     ![Orchestrator setup with runtime, guardrail, and topic permissions controls and a configuration loading warning](images/hub-administration-settings.jpg)
 
 
-You have now finished this LiveLab covering agent creation in AIDP! Feel free to continue experiementing with creating, customizing, testing, deplpying, and calling agents through the agent hub.
+You have now finished this LiveLab covering agent creation in AIDP! Feel free to continue experimenting with creating, customizing, testing, deploying, and calling agents through Agent Hub.
 
 ## Learn More
 

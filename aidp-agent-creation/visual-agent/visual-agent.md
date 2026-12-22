@@ -26,7 +26,7 @@ Estimated Time: 1 hour
 
     ![Create an agent project with Visual builder and AI compute](images/create-expense-project.jpg)
 
-2. The agent visual builder will open. Look at the top right of the page for your AI compute name and **(ACTIVE)**. If the project opens with **Error getting Agent**, select **Retry**. You can also return to **Agents** and reopen **expense\_agent**.
+2. The agent Visual Builder will open. Look at the top right of the page for your AI compute name and **(ACTIVE)**. If the project opens with **Error getting Agent**, select **Retry**. You can also return to **Agents** and reopen **expense\_agent**.
 
     ![Empty Visual Builder canvas with the active workshop AI compute selected](images/empty-canvas.jpg)
 
@@ -151,7 +151,7 @@ You will configure a SQL tool giving the agent access to the employee expense da
 
     ![Max rows to return enabled and set to 20 for the claims query](images/claims-row-limit.jpg)
 
-7. You should now see five parameters. Find each of the in the table below, then enter its type, default, and description. AIDP may create **page\_number** as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
+7. You should now see five parameters. Find each of them in the table below, then enter its type, default, and description. AIDP may create **page\_number** as a String. Change it to **Integer** so the query can step through the results 20 rows at a time.
 
     | Parameter | Type | Default | Description |
     | --- | --- | --- | --- |
@@ -213,7 +213,7 @@ This RAG tool retrieves the policy passages the executor uses when reviewing cla
 
 9. Select **Close (X)** at the top right to return to the canvas.
 
-## Task 4: Add a Prompt tool to Draft the Employee Email
+## Task 4: Add a Prompt Tool to Draft the Employee Email
 
 The prompt tool will be used to compile an email to an employee after expenses have been reviewed.
 
@@ -491,7 +491,7 @@ Now that you have created an executor agent with guardrails, tools, and a chat t
 
 6. Choose the icon to **Create New Session**. Wait until the new session name appears before entering the following request. Use **Send**.
 
-    ![Incomplete Jordan review ending midway through the first claim, with no email draft](images/jordan-incomplete-review.jpg)
+    ![Incomplete Jordan review ending midway through the first claim, with no email draft](images/jordan-incomplete-review-session.jpg)
 
     ```text
     <copy>
@@ -499,11 +499,11 @@ Now that you have created an executor agent with guardrails, tools, and a chat t
     </copy>
     ```
 
-7. In **Test details**, expand the request, **expense\_review.workflow**, and its **tools.task** rows to review them
+7. In **Test details**, expand the request, **expense\_review.workflow**, and its **tools.task** rows to review them.
 
     ![October 10 comparison trace with INITIAL and VERIFIED claims calls and the policy lookup](images/compare-approval-trace.jpg)
 
-8. Start a new session and send the monthly spending question below. This question is answered with an A2UI formatted visualization, which will render when displayed in the Agent Hub, but is hard to read in the playground.
+8. Start a new session and send the monthly spending question below. This question is answered with an A2UI formatted visualization, which will render when displayed in the Agent Hub, but is hard to read in the Playground.
 
     ```text
     <copy>

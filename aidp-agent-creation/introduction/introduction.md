@@ -6,7 +6,7 @@ Oracle AI Data Platform (AIDP) is a data platform designed to support the entire
 
 In this lab, you will work through that entire agent lifecycle. Using pre-prepared data assets, you will create agents through the Visual Builder and Code Builder. After testing the agents, you will deploy them, register them, and invoke them through the Agent Hub.
 
-This workshop is intended to show you the basics of agent creation in AIDP, and showcase how effectively it supports each step of the agent lifecycle.
+This workshop is intended to show you the basics of agent creation in AIDP and showcase how effectively it supports each step of the agent lifecycle.
 
 Estimated Workshop Time: 3 hours
 

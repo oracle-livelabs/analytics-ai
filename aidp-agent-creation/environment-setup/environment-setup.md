@@ -2,13 +2,13 @@
 
 ## Introduction
 
-In this lab, you’ll access your AI Data Platform instance then prepare the data your agents will use. The files used to create the tables and volume can be downloaded [here](files/lab-1-data-and-policy.zip?download=1).
+In this lab, you’ll access your AI Data Platform instance and prepare the data your agents will use. The files used to create the tables and volume can be downloaded [here](files/lab-1-data-and-policy.zip?download=1).
 
 Estimated Time: 30 minutes
 
 ### Objectives
 
-- Access your AIDP instance
+- Access your AIDP instance.
 - Find the workspace, AI compute, and Spark cluster.
 - Create the **agent\_data\_assets** standard catalog with the **acme\_expenses** and **sales\_review** schemas.
 - Upload the expense claims, employee directory, pipeline, and renewal records as managed tables.
@@ -28,7 +28,7 @@ Estimated Time: 30 minutes
 
     ![Reservation Information showing Launch OCI, the masked password, and the assigned region and compartment](images/reservation-launch-oci.jpg)
 
-    In the Console header, check to make sure the region matches the one listed in your reservation information. If it does not,open the region menu and select the region from your reservation.
+    In the Console header, check to make sure the region matches the one listed in your reservation information. If it does not, open the region menu and select the region from your reservation.
 
     ![OCI region menu with US West (San Jose) selected](images/oci-region-menu.jpg)
 
@@ -167,11 +167,7 @@ Download the [Lab 1 data ZIP](files/lab-1-data-and-policy.zip?download=1) and un
 
 1. Return to the **agent\_data\_assets** catalog and open the **sales\_review** schema.
 
-TODO ADD IMAGE
-
 2. Select **Add to schema** and **Table**. Choose **Managed** and **Parquet**, then upload **pipeline\_by\_stage.parquet**. When the preview shows the stage, pipeline amount, and opportunity count properly, enter **pipeline\_by\_stage** for **Table name**. Add a description and select **Create**.
-
-TODO ADD IMAGE
 
 3. Repeat the same table creation process with **renewal\_accounts.parquet**, using **Managed** and **Parquet** again. This time the preview shows accounts, annual recurring revenue (ARR), and risk levels. Name the table **renewal\_accounts**, add a description, and select **Create**.
 

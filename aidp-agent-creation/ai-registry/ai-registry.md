@@ -2,9 +2,9 @@
 
 ## Introduction
 
-You have now developed agents in both the Visual Builder and Code Builder and tested them in the playground. In this lab, you’ll describe their capabilities on agent cards, deploy the agents, and register them for use in Agent Hub.
+You have now developed agents in both the Visual Builder and Code Builder and tested them in the Playground. In this lab, you’ll describe their capabilities on agent cards, deploy the agents, and register them for use in Agent Hub.
 
-AI Registry controls user access to registered agents. Users who are given access through the AI Registry can use an agent in the Agent Hub. Ai Registry can register agents deployed in AIDP, as well as external agents deployed elsewhere as long as they support the A2A protocol and publish an agent card.
+AI Registry controls user access to registered agents. Users who are given access through the AI Registry can use an agent in the Agent Hub. AI Registry can register agents deployed in AIDP, as well as external agents deployed elsewhere as long as they support the A2A protocol and publish an agent card.
 
 Estimated Time: 25–35 minutes
 
@@ -24,7 +24,7 @@ Estimated Time: 25–35 minutes
 
     ![Agent metadata icon in the expense project toolbar](images/expense-metadata-button.jpg)
 
-2. Add the following **Name**,  **Description**, and **Version** to the agent card.
+2. Add the following **Name**, **Description**, and **Version** to the agent card.
 
     | Name | Description | Version |
     | --- | --- | --- |
@@ -49,7 +49,7 @@ Estimated Time: 25–35 minutes
 
     ![Deployed expense agent Details with its agent card, chat, and A2A endpoints; environment-specific URL portions obscured](images/expense-deployment-details.jpg)
 
-6. Open **Sessions** to view interactions users have with the agent. Change the **Deployment** option from test to toggle between playground and production sessions. You can also use the **Metrics** tab to view token and performance metrics for playground and production sessions.
+6. Open **Sessions** to view interactions users have with the agent. Change the **Deployment** option from test to toggle between Playground and production sessions. You can also use the **Metrics** tab to view token and performance metrics for Playground and production sessions.
 
     ![Expense agent Sessions tab showing the endpoint origin of recorded interactions](images/expense-sessions.jpg)
 
@@ -57,7 +57,7 @@ Estimated Time: 25–35 minutes
 
 1. Open the **WeeklyBusinessReview** agent. In the upper-right toolbar, select the card icon immediately to the left of **Deploy**. The **Edit agent card** dialog opens.
 
-2. Add the following **Name**,  **Description**, and **Version** to the agent card.
+2. Add the following **Name**, **Description**, and **Version** to the agent card.
 
     | Name | Description | Version |
     | --- | --- | --- |
@@ -81,7 +81,7 @@ Estimated Time: 25–35 minutes
 
     ![The Agents tab in AI Registry](images/registry-agents.jpg)
 
-2. Select **Register** in the top right corner, then **Agent**. 
+2. Select **Register** in the top right corner, then **Agent**.
 
     ![Register menu with the Agent registration option](images/register-menu.jpg)
 
